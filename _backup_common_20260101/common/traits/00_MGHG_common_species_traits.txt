@@ -1,0 +1,4154 @@
+#########################
+############起始特质
+#########################
+#高潮迭起
+trait_easy_to_climax = {
+	cost = 2
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_remove_beneficial_genetic_traits = yes
+		}
+		else = {
+			always = yes
+		}
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	opposites = { "trait_difficult_to_climax" }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		GYNOID
+		GYNOID_ROBOT
+		SUCCUBUS
+		SLIME
+		ANGEL_F
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output lust_crystal species }
+
+	modifier = {
+		whore_jobs_bonus_workforce_mult = 0.15
+	}
+	slave_cost = {
+		energy = 400
+	}
+	ai_weight = {
+		weight = 2
+	}
+	assembly_score = {
+		modifier = {
+			add = 1.5
+			from = { has_harlots_designation = yes }
+		}
+	}
+
+}
+
+#难以高潮
+trait_difficult_to_climax = {
+	cost = -2
+	category = normal
+	species_potential_add = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_do_advanced_gene_modding = yes
+		}
+		is_monster_girl = yes
+	}
+	opposites = { "trait_easy_to_climax" }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		ANGEL
+		GYNOID
+		GYNOID_ROBOT
+		SLIME
+		ANGEL_F
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+
+	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen vampire zombie_girl dragon elf_girl golem inf_girl pop_output lust_crystal species }
+	modifier = {
+		whore_jobs_bonus_workforce_mult = -0.15
+	}
+	slave_cost = {
+		energy = -400
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#受虐体质
+trait_masochistic_constitution = {
+	cost = 1
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_remove_beneficial_genetic_traits = yes
+		}
+		else = {
+			always = yes
+		}
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	opposites = { "trait_sadism_constitution" }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN}
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+
+	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output best_slaves species }
+	modifier = {
+		sexual_salve_jobs_bonus_workforce_mult = 0.1
+		pop_cat_worker_bonus_workforce_mult = 0.05
+		pop_amenities_usage_mult = 0.3
+		lust_psionic_species = 1
+	}
+	slave_cost = {
+		energy = 200
+	}
+	ai_weight = {
+		weight = 2
+	}
+	assembly_score = {
+		modifier = {
+			add = 1
+			from = {
+				has_sex_slaves_designation = yes
+			}
+		}
+	}
+}
+
+#性虐狂
+trait_sadism_constitution = {
+	cost = 1
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_remove_beneficial_genetic_traits = yes
+		}
+		else = {
+			always = yes
+		}
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	opposites = { "trait_masochistic_constitution" }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+
+	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output species }
+	modifier = {
+		pop_cat_specialist_bonus_workforce_mult = 0.05
+		pop_cat_worker_bonus_workforce_mult = -0.1
+		species_leader_exp_gain = 0.15
+		lust_psionic_species = 1
+	}
+	slave_cost = {
+		energy = 200
+	}
+	ai_weight = {
+		weight = 2
+	}
+	assembly_score = {
+		modifier = {
+			add = 0.5
+			from = {
+				OR = {
+					has_lewd_princesses_designation = yes
+					has_research_designation = yes
+					has_unity_designation = yes
+					has_factory_designation = yes
+					has_foundry_designation = yes
+					has_industrial_designation = yes
+					has_trade_designation = yes
+				}
+			}
+		}
+	}
+
+}
+
+#小家碧玉
+trait_meek_harlots = {
+	cost = 3
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_remove_beneficial_genetic_traits = yes
+		}
+		else = {
+			always = yes
+		}
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	opposites = { "trait_haughty_harlots" "trait_thrifty" }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+
+	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl trade species }
+	modifier = {
+		erotic_trader_jobs_bonus_workforce_mult = 0.4
+	}
+	slave_cost = {
+		energy = 600
+	}
+	assembly_score = {
+		modifier = {
+			add = 2
+			from = {
+				has_trade_designation = yes
+			}
+		}
+	}
+	ai_weight = {
+		weight = 2
+	}
+
+}
+
+#金枝玉叶
+trait_haughty_harlots = {
+	cost = -1
+	category = normal
+	species_potential_add = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_do_advanced_gene_modding = yes
+		}
+		is_monster_girl = yes
+	}
+	opposites = { "trait_meek_harlots" }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+
+	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output trade species }
+	modifier = {
+		erotic_trader_jobs_bonus_workforce_mult = 0.1
+		whore_jobs_bonus_workforce_mult = -0.15
+	}
+	slave_cost = {
+		energy = -200
+	}
+	ai_weight = {
+		weight = 2
+	}
+	assembly_score = {
+		modifier = {
+			add = 1
+			from = {
+				has_trade_designation = yes
+			}
+		}
+	}
+
+}
+
+#雌小鬼
+trait_female_imps = {
+	cost = -3
+	category = normal
+	species_potential_add = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_do_advanced_gene_modding = yes
+		}
+		is_monster_girl = yes
+	}
+	opposites = { "trait_hive_mind" "trait_machine_unit" "trait_meek_harlots" "trait_haughty_harlots" "trait_psycho_girl" }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+
+	forbidden_ethics = {
+		ethic_gestalt_consciousness
+	}
+	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl ethic_attraction empire_size species }
+
+	modifier = {
+		pop_government_ethic_attraction = -0.3
+		species_empire_size_mult = 0.05
+	}
+	slave_cost = {
+		energy = -600
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#淫乱
+trait_promiscuous = {
+	cost = 2
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_remove_beneficial_genetic_traits = yes
+		}
+		else = {
+			always = yes
+		}
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	opposites = { "trait_hesitant" "trait_emotionless" }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+
+	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl ethic_attraction empire_size species }
+	modifier = {
+		harlot_jobs_bonus_workforce_mult = 0.1
+		lust_psionic_species = 1
+		pop_amenities_usage_mult = 0.1
+	}
+	slave_cost = {
+		energy = 400
+	}
+	assembly_score = {
+		modifier = {
+			add = 1
+			from = {
+				has_harlots_designation = yes
+			}
+		}
+	}
+	ai_weight = {
+		weight = 2
+	}
+
+}
+
+#闷骚
+trait_hesitant = {
+	cost = -2
+	category = normal
+	species_potential_add = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_do_advanced_gene_modding = yes
+		}
+		is_monster_girl = yes
+	}
+	opposites = { "trait_promiscuous" "trait_emotionless" }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+
+	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output species }
+	modifier = {
+		harlot_jobs_bonus_workforce_mult = -0.1
+	}
+	slave_cost = {
+		energy = -400
+	}
+	ai_weight = {
+		weight = 2
+	}
+
+}
+
+#性爱冷漠
+trait_emotionless = {
+	cost = -4
+	category = normal
+	species_potential_add = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_do_advanced_gene_modding = yes
+		}
+		is_monster_girl = yes
+	}
+	opposites = { "trait_promiscuous" "trait_hesitant" }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+
+	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output species }
+	modifier = {
+		harlot_jobs_bonus_workforce_mult = -0.15
+		lust_psionic_species = -1
+	}
+	slave_cost = {
+		energy = -800
+	}
+	ai_weight = {
+		weight = 2
+	}
+
+}
+
+#色情天才
+trait_erotic_genius = {
+	cost = 3
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_remove_beneficial_genetic_traits = yes
+		}
+		else = {
+			always = yes
+		}
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	opposites = { "trait_dull_dog" }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+
+	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output species }
+	modifier = {
+		erotic_researcher_jobs_bonus_workforce_mult = 0.15
+	}
+	slave_cost = {
+		energy = 600
+	}
+	assembly_score = {
+		modifier = {
+			add = 2
+			from = {
+				has_research_designation = yes
+			}
+		}
+	}
+	ai_weight = {
+		weight = 2
+	}
+
+}
+
+#不解风情
+trait_dull_dog = {
+	cost = -2
+	category = normal
+	species_potential_add = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_do_advanced_gene_modding = yes
+		}
+		is_monster_girl = yes
+	}
+	opposites = { "trait_erotic_genius" }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+
+	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output research leader species }
+	modifier = {
+		erotic_researcher_jobs_bonus_workforce_mult = -0.05
+		species_leader_exp_gain = -0.1
+	}
+	slave_cost = {
+		energy = -600
+	}
+	ai_weight = {
+		weight = 2
+	}
+
+}
+
+#贴身玩具
+trait_close_toy = {
+	cost = 1
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_remove_beneficial_genetic_traits = yes
+		}
+		else = {
+			always = yes
+		}
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN}
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+	tags = { positive organic lamia slime angel angel_fallen succubus vampire dragon elf_girl golem inf_girl upkeep species }
+	forbidden_ethics = {
+		ethic_gestalt_consciousness
+	}
+	modifier = {
+		planet_pops_consumer_goods_upkeep_mult = 0.1
+		pop_happiness = 0.1
+	}
+	slave_cost = {
+		energy = 200
+	}
+	ai_weight = {
+		weight = 2
+	}
+
+}
+
+#嗜精癖
+trait_spermophilia = {
+	cost = -1
+	category = normal
+	species_potential_add = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_do_advanced_gene_modding = yes
+		}
+		is_monster_girl = yes
+	}
+	allowed_archetypes = { BIOLOGICAL KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+	}
+	tags = { negative organic lamia slime angel angel_fallen succubus vampire dragon elf_girl upkeep amenities species }
+	modifier = {
+		planet_pops_food_upkeep_mult = 0.2
+		pop_amenities_usage_mult = -0.1
+	}
+	slave_cost = {
+		energy = -200
+	}
+	ai_weight = {
+		weight = 2
+	}
+
+}
+
+#嫖客
+trait_whorer = {
+	cost = 2
+	category = normal
+	species_potential_add = {
+		always = yes
+	}
+	species_possible_remove = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_remove_beneficial_genetic_traits = yes
+		}
+		else = {
+			always = yes
+		}
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl production unity species }
+	forbidden_ethics = {
+		ethic_gestalt_consciousness
+	}
+	randomized = no
+	opposites = { trait_hesitant trait_hive_mind trait_machine_unit }
+	custom_tooltip_with_modifiers = whorer_tooltip
+
+	resources = {
+		category = planet_pops
+		produces = {
+			unity = 0.2
+			mult = planet.value:whorer_unity_produces
+		}
+	}
+
+	slave_cost = {
+		energy = 400
+	}
+
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#病娇
+trait_psycho_girl = {
+	cost = -3
+	category = normal
+	species_potential_add = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_do_advanced_gene_modding = yes
+		}
+		is_monster_girl = yes
+	}
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl empire_size pop_output unity species }
+	modifier = {
+		species_empire_size_mult = 0.1
+		erotic_bureaucrat_jobs_bonus_workforce_mult = -0.1
+	}
+	slave_cost = {
+		energy = -600
+	}
+	ai_weight = {
+		weight = 2
+	}
+
+}
+
+#淫能感知
+trait_erotic_perception = {
+	cost = 1
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_remove_beneficial_genetic_traits = yes
+		}
+		else = {
+			always = yes
+		}
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl empire_size pop_output unity leader species }
+	randomized = no
+	custom_tooltip_with_modifiers = erotic_perception_tooltip
+
+	slave_cost = {
+		energy = 200
+	}
+
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#淫能合成
+trait_sex_energy_synthesis = {
+	cost = 2
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_growth habitability species }
+	custom_tooltip_with_modifiers = sex_energy_synthesis_tooltip
+	modifier = {
+		pc_nuked_habitability = 0.1
+	}
+	triggered_planet_growth_habitability_modifier = {
+		potential = {
+			planet = {
+				is_planet_class = pc_nuked
+			}
+		}
+		logistic_growth_mult = 0.1
+	}
+	slave_cost = {
+		energy = 400
+	}
+	assembly_score = {
+		modifier = {
+			add = 1
+			from = { is_planet_class = pc_nuked }
+		}
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#扶她
+trait_futanari = {
+	cost = 2
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_remove_beneficial_genetic_traits = yes
+		}
+		else = {
+			always = yes
+		}
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+	tags = { positive organic lamia slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_growth food amenities species }
+	randomized = no
+
+	modifier = {
+		planet_erotic_farmers_food_produces_mult = 0.15
+		logistic_growth_mult = 0.05
+		pop_amenities_usage_mult = 0.1
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			species = {
+				is_archetype = BIOLOGICAL
+			}
+		}
+		pop_livestock_bonus_workforce_mult = 0.05
+		pop_ejaculators_bonus_workforce_mult = 0.2
+	}
+
+	slave_cost = {
+		energy = 400
+	}
+	assembly_score = {
+		modifier = {
+			add = 1.5
+			from = {
+				has_farming_designation = yes
+			}
+		}
+	}
+
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#排卵困难
+trait_ovulation_difficulty = {
+	cost = -3
+	category = normal
+	species_potential_add = {
+		can_do_advanced_gene_modding = yes
+		is_monster_girl = yes
+	}
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+	tags = { negative organic lamia slime angel angel_fallen succubus vampire dragon elf_girl golem inf_girl pop_growth amenities species }
+	modifier = {
+		logistic_growth_mult = -0.1
+		pop_amenities_usage_mult = 0.1
+	}
+	slave_cost = {
+		energy = -600
+	}
+	ai_weight = {
+		weight = 2
+	}
+
+}
+
+#精神脆弱
+trait_mental_fragility = {
+	cost = -2
+	category = normal
+	species_potential_add = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_do_advanced_gene_modding = yes
+		}
+		is_monster_girl = yes
+	}
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN}
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire dragon elf_girl golem inf_girl pop_output best_slaves species }
+	modifier = {
+		sexual_salve_jobs_bonus_workforce_mult = -0.1
+		species_leader_exp_gain = -0.1
+	}
+
+	slave_cost = {
+		energy = -400
+	}
+	ai_weight = {
+		weight = 2
+	}
+
+}
+
+#性瘾
+trait_sex_addicts = {
+	cost = -2
+	category = normal
+	species_potential_add = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_do_advanced_gene_modding = yes
+		}
+		is_monster_girl = yes
+	}
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		ANGEL
+		ANGEL_F
+		SLIME
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+	tags = { negative organic lamia slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_growth amenities leader species }
+	modifier = {
+		pop_amenities_usage_mult = 0.25
+		species_leader_exp_gain = -0.25
+		logistic_growth_mult = 0.1
+		lust_psionic_species = 1
+	}
+	slave_cost = {
+		energy = -400
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#柔韧身躯
+trait_flexible_sex_body = {
+	cost = 2
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_remove_beneficial_genetic_traits = yes
+		}
+		else = {
+			always = yes
+		}
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	allowed_archetypes = { BIOLOGICAL MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+	}
+	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl army housing pop_output species }
+	modifier = {
+		army_health = 0.2
+		pop_housing_usage_mult = -0.1
+		harlot_jobs_bonus_workforce_mult = 0.05
+	}
+	slave_cost = {
+		energy = 400
+	}
+	assembly_score = {
+		modifier = {
+			add = 0.5
+			from = {
+				has_harlots_designation = yes
+				has_sex_slaves_designation = yes
+			}
+		}
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#娇嫩肌肤
+trait_delicate_sex_skin = {
+	cost = -2
+	category = normal
+	species_potential_add = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_do_advanced_gene_modding = yes
+		}
+		is_monster_girl = yes
+	}
+	allowed_archetypes = { BIOLOGICAL MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+	}
+	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl army pop_output species }
+	modifier = {
+		harlot_jobs_bonus_workforce_mult = 0.05
+		pop_cat_worker_bonus_workforce_mult = -0.05
+		army_health = -0.4
+	}
+	slave_cost = {
+		energy = -400
+	}
+	assembly_score = {
+		modifier = {
+			add = 0.5
+			from = {
+				has_harlots_designation = yes
+				has_sex_slaves_designation = yes
+			}
+		}
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#淫液泗流
+trait_much_love_liquid = {
+	cost = -2
+	category = normal
+	species_potential_add = {
+		can_do_advanced_gene_modding = yes
+		is_monster_girl = yes
+	}
+	allowed_archetypes = { BIOLOGICAL KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+	}
+	modifier = {
+		planet_pops_lust_crystal_produces_mult = 0.1
+		planet_pops_food_upkeep_mult = 0.1
+		pc_desert_habitability = -0.15
+		pc_arid_habitability = -0.15
+		pc_savannah_habitability = -0.15
+	}
+	slave_cost = {
+		energy = -400
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#丰沛母乳
+trait_abundant_milk = {
+	cost = 1
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	allowed_archetypes = { BIOLOGICAL KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		DRAGON
+		ELF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+	}
+	resources = {
+		category = planet_pops
+		produces = {
+			food = 0.1
+		}
+	}
+	modifier = {
+		logistic_growth_mult = 0.1
+		planet_monster_girl_pops_food_produces_add = 0.1
+		pop_amenities_usage_mult = 0.1
+	}
+	slave_cost = {
+		energy = 200
+	}
+	ai_weight = {
+		weight = 2
+	}
+
+}
+
+#延迟满足
+trait_gratification_delay = {
+	cost = 2
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output amenities housing species }
+	modifier = {
+		erotic_bureaucrat_jobs_bonus_workforce_mult = 0.1
+		pop_amenities_usage_mult = -0.1
+		pop_housing_usage_mult = -0.05
+	}
+	slave_cost = {
+		energy = 400
+	}
+	assembly_score = {
+		modifier = {
+			add = 1
+			from = {
+				has_unity_designation = yes
+			}
+		}
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#淫能体液
+trait_lust_humor = {
+	cost = 2
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	allowed_archetypes = { BIOLOGICAL KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+	}
+	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl production lust_crystal species }
+
+	resources = {
+		category = planet_pops
+		produces = {
+			lust_crystal = 0.2
+		}
+	}
+
+	modifier = {
+		planet_pops_lust_crystal_produces_add = 0.2
+	}
+
+	slave_cost = {
+		energy = 400
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#侍奉者
+trait_sex_servant = {
+	cost = 3
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_remove_beneficial_genetic_traits = yes
+		}
+		else = {
+			always = yes
+		}
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	allowed_archetypes = {
+		BIOLOGICAL LITHOID MACHINE ROBOT KANSEN
+	}
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output amenities empire_size species }
+	opposites = { trait_whorer trait_hesitant trait_female_imps trait_haughty_harlots }
+	modifier = {
+		erotic_trader_jobs_bonus_workforce_mult = -0.25
+		species_empire_size_mult = -0.2
+		pop_amenities_usage_mult = -0.1
+		erotic_bureaucrat_jobs_bonus_workforce_mult = 0.1
+	}
+	slave_cost = {
+		energy = 600
+	}
+	assembly_score = {
+		modifier = {
+			add = 1
+			from = {
+				has_unity_designation = yes
+			}
+		}
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#性器饰品
+trait_sexual_accessories = {
+	cost = 1
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_remove_beneficial_genetic_traits = yes
+		}
+		else = {
+			always = yes
+		}
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+	forbidden_ethics = {
+		ethic_gestalt_consciousness
+	}
+	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output trade upkeep happiness species }
+	opposites = { trait_hive_mind }
+	modifier = {
+		influential_jobs_bonus_workforce_mult = 0.1
+		sexual_salve_jobs_bonus_workforce_mult = 0.1
+		erotic_trader_jobs_bonus_workforce_mult = 0.1
+		planet_pops_consumer_goods_upkeep_mult = 0.1
+	}
+	assembly_score = {
+		modifier = {
+			add = 1
+			from = {
+				has_unity_designation = yes
+			}
+		}
+		modifier = {
+			add = 1
+			from = {
+				has_sex_slaves_designation = yes
+			}
+		}
+	}
+	slave_cost = {
+		energy = 200
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#崇尚巨根
+trait_big_dick_worship = {
+	cost = -1
+	category = normal
+	species_potential_add = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_do_advanced_gene_modding = yes
+		}
+		is_monster_girl = yes
+	}
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl leader amenities species }
+	custom_tooltip_with_modifiers = trait_big_dick_worship_tooltip
+	modifier = {
+		species_leader_exp_gain = 0.1
+		leader_lifespan_add = -10
+		pop_amenities_usage_mult = 0.15
+	}
+	slave_cost = {
+		energy = -200
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#性爱角斗士
+trait_sex_gladiator = {
+	cost = -2
+	category = normal
+	species_potential_add = {
+		if = {
+			limit = {
+				is_robotic = no
+			}
+			can_do_advanced_gene_modding = yes
+		}
+		is_monster_girl = yes
+	}
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		GYNOID
+		GYNOID_ROBOT
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		GOLEM
+		INF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_GYNOID
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_GOLEM
+		SPECIES_TRAIT_INF_GIRL
+	}
+	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output leader species }
+	opposites = {
+		trait_meek_harlots trait_haughty_harlots trait_hesitant trait_masochistic_constitution trait_sex_servant
+	}
+	modifier = {
+		species_leader_exp_gain = 0.2
+		harlot_jobs_bonus_workforce_mult= -0.2
+	}
+	slave_cost = {
+		energy = -400
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#催情腺体
+trait_aphrodisiac_gland = {
+	cost = 3
+	category = normal
+	species_potential_add = {
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	allowed_archetypes = { BIOLOGICAL KANSEN }
+	species_class = {
+		LAMIA
+		SLIME
+		ANGEL
+		ANGEL_F
+		SUCCUBUS
+		VAMPIRE
+		ZOMBIE
+		DRAGON
+		ELF_GIRL
+		Azur_Lane_R
+		Azur_Lane_k
+	}
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+		SPECIES_TRAIT_SLIME
+		SPECIES_TRAIT_ANGEL
+		SPECIES_TRAIT_SUCCUBUS
+		SPECIES_TRAIT_VAMPIRE
+		SPECIES_TRAIT_ANGEL_F
+		SPECIES_TRAIT_DRAGON
+		SPECIES_TRAIT_ELF_GIRL
+	}
+	tags = { positive organic lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl pop_output pop_growth species }
+	modifier = {
+		logistic_growth_mult = 0.1
+		harlot_jobs_bonus_workforce_mult = 0.05
+	}
+	slave_cost = {
+		energy = 200
+	}
+	assembly_score = {
+		modifier = {
+			add = 0.5
+			from = {
+				OR = {
+					has_harlots_designation = yes
+					has_sex_slaves_designation = yes
+				}
+			}
+		}
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#########################
+############机娘特质
+#########################
+#女仆机器人
+trait_history_Gynoid_maid = {
+	cost = 0
+	category = robotic
+
+	allowed_archetypes = { MACHINE }
+
+	species_class = { GYNOID }
+
+	tags = { positive machine Gynoid pop_output species background }
+
+	species_potential_add = {
+		always = no
+	}
+
+	species_possible_remove = {
+		always = no
+	}
+
+	opposites = {
+		"trait_robot_history_warbot"
+		"trait_robot_history_artbot"
+		"trait_robot_history_explorebot"
+		"trait_robot_history_researchbot"
+		"trait_robot_history_resourcebot"
+		"trait_robot_history_chatbot"
+		"trait_history_Gynoid_harlot"
+		"trait_histroy_Gynoid_energy"
+		"trait_history_Gynoid_sex"
+		"trait_history_Gynoid_birth"
+	}
+
+	modifier = {
+		whore_jobs_bonus_workforce_mult = 0.05
+	}
+	assembly_score = {
+		modifier = {
+			add = 0.5
+			from = {
+				has_harlots_designation = yes
+			}
+		}
+	}
+	slave_cost = {
+		energy = 750
+	}
+}
+
+#性爱机器人
+trait_history_Gynoid_harlot = {
+	cost = 0
+	category = robotic
+
+	allowed_archetypes = { MACHINE }
+
+	species_class = { GYNOID }
+	tags = { positive machine Gynoid pop_output species background }
+
+	species_potential_add = {
+		always = no
+	}
+
+	species_possible_remove = {
+		always = no
+	}
+
+	opposites = {
+		"trait_robot_history_warbot"
+		"trait_robot_history_artbot"
+		"trait_robot_history_explorebot"
+		"trait_robot_history_researchbot"
+		"trait_robot_history_resourcebot"
+		"trait_robot_history_chatbot"
+		"trait_history_Gynoid_maid"
+		"trait_histroy_Gynoid_energy"
+		"trait_history_Gynoid_sex"
+		"trait_history_Gynoid_birth"
+	}
+
+	modifier = {
+		harlot_jobs_bonus_workforce_mult = 0.03
+	}
+	assembly_score = {
+		modifier = {
+			add = 0.5
+			from = {
+				has_harlots_designation = yes
+			}
+		}
+	}
+	slave_cost = {
+		energy = 750
+	}
+}
+
+#淫能制造机
+trait_histroy_Gynoid_energy = {
+	cost = 0
+	category = robotic
+
+	allowed_archetypes = { MACHINE }
+
+	species_class = { GYNOID }
+
+	tags = { positive machine Gynoid upkeep species background }
+
+	species_potential_add = {
+		always = no
+	}
+
+	species_possible_remove = {
+		always = no
+	}
+
+	opposites = {
+		"trait_robot_history_warbot"
+		"trait_robot_history_artbot"
+		"trait_robot_history_explorebot"
+		"trait_robot_history_researchbot"
+		"trait_robot_history_resourcebot"
+		"trait_robot_history_chatbot"
+		"trait_history_Gynoid_maid"
+		"trait_history_Gynoid_harlot"
+		"trait_history_Gynoid_sex"
+		"trait_history_Gynoid_birth"
+	}
+
+	modifier = {
+		planet_pops_lust_crystal_produces_mult = 0.1
+		planet_pops_lust_crystal_upkeep_mult = -0.15
+	}
+	slave_cost = {
+		energy = 750
+	}
+}
+
+#性癖数据库
+trait_history_Gynoid_sex = {
+	cost = 0
+	category = robotic
+
+	allowed_archetypes = { MACHINE }
+
+	species_class = { GYNOID }
+
+	tags = { positive machine Gynoid pop_output research species background }
+
+	species_potential_add = {
+		always = no
+	}
+
+	species_possible_remove = {
+		always = no
+	}
+
+	opposites = {
+		"trait_robot_history_warbot"
+		"trait_robot_history_artbot"
+		"trait_robot_history_explorebot"
+		"trait_robot_history_researchbot"
+		"trait_robot_history_resourcebot"
+		"trait_robot_history_chatbot"
+		"trait_history_Gynoid_maid"
+		"trait_history_Gynoid_harlot"
+		"trait_histroy_Gynoid_energy"
+		"trait_history_Gynoid_birth"
+	}
+
+	modifier = {
+		erotic_researcher_jobs_bonus_workforce_mult = 0.03
+	}
+	assembly_score = {
+		modifier = {
+			add = 0.5
+			from = {
+				has_research_designation = yes
+			}
+		}
+	}
+	slave_cost = {
+		energy = 750
+	}
+}
+
+#代孕机器人
+trait_history_Gynoid_birth = {
+	cost = 0
+	category = robotic
+
+	allowed_archetypes = { MACHINE }
+
+	tags = { positive machine Gynoid pop_growth species background }
+
+	species_class = { GYNOID }
+
+	species_potential_add = {
+		always = no
+	}
+
+	species_possible_remove = {
+		always = no
+	}
+
+	opposites = {
+		"trait_robot_history_warbot"
+		"trait_robot_history_artbot"
+		"trait_robot_history_explorebot"
+		"trait_robot_history_researchbot"
+		"trait_robot_history_resourcebot"
+		"trait_robot_history_chatbot"
+		"trait_history_Gynoid_maid"
+		"trait_history_Gynoid_harlot"
+		"trait_histroy_Gynoid_energy"
+		"trait_history_Gynoid_sex"
+	}
+
+	modifier = {
+		planet_pop_assembly_mult = 0.03
+	}
+	slave_cost = {
+		energy = 750
+	}
+}
+
+#古代机娘
+trait_history_Gynoid_ancient = {
+	cost = 0
+	category = robotic
+
+	allowed_archetypes = { ROBOT }
+
+	tags = { positive machine Gynoid_robot pop_output upkeep species background }
+
+	species_class = { GYNOID_ROBOT }
+
+	species_potential_add = {
+		from = {
+			is_monster_girl = yes
+			has_origin = origin_mechanists
+		}
+	}
+
+	species_possible_remove = {
+		always = yes
+	}
+
+	opposites = {}
+
+	modifier = {
+		pop_bonus_workforce_mult = 0.1
+		planet_pop_assembly_mult = 0.15
+		planet_pops_upkeep_mult = 0.2
+	}
+	assembly_score = {
+		base = 2
+	}
+	slave_cost = {
+		energy = 800
+	}
+}
+
+#快速修复模板
+trait_MGHG_fast_template = {
+	cost = 1
+	category = robotic
+	allowed_archetypes = { MACHINE ROBOT }
+	species_class = { GYNOID GYNOID_ROBOT }
+
+	tags = { positive machine Gynoid Gynoid_robot army species }
+
+	modifier = {
+		army_health = 0.4
+		armies_cost_mult = 0.05
+		armies_upkeep_mult = -0.25
+	}
+	slave_cost = {
+		energy = 200
+	}
+	assembly_score = {
+		modifier = {
+			add = 1
+		}
+	}
+}
+
+#赛博储精罐
+trait_MGHG_semen_jar = {
+	cost = 1
+	category = robotic
+	allowed_archetypes = { MACHINE ROBOT }
+	species_class = { GYNOID GYNOID_ROBOT }
+
+	tags = { positive machine Gynoid Gynoid_robot army species }
+
+	modifier = {
+		harlot_jobs_bonus_workforce_mult = 0.05
+		pop_amenities_usage_mult = -0.1
+		planet_pops_upkeep_mult = 0.05
+	}
+	slave_cost = {
+		energy = 200
+	}
+	assembly_score = {
+		modifier = {
+			add = 0.5
+			from = {
+				OR = {
+					has_harlots_designation = yes
+					has_sex_slaves_designation = yes
+				}
+			}
+		}
+	}
+}
+
+#白模
+trait_MGHG_white_mold = {
+	cost = 1
+	category = robotic
+	allowed_archetypes = { MACHINE ROBOT }
+	species_class = { GYNOID GYNOID_ROBOT }
+	tags = { positive machine Gynoid Gynoid_robot army species }
+	opposites = {
+		"trait_robot_custom_made"
+		"trait_robot_mass_produced"
+	}
+	modifier = {
+		planet_pop_assembly_mult = 0.2
+		planet_pops_energy_upkeep_mult = 0.05
+	}
+	slave_cost = {
+		energy = 200
+	}
+	assembly_score = {
+		modifier = {
+			add = 1
+		}
+	}
+}
+
+#淫能超频
+trait_sexual_energy_verclocking = {
+	cost = 3
+	category = robotic
+	allowed_archetypes = { MACHINE ROBOT }
+	species_class = { GYNOID GYNOID_ROBOT }
+	tags = { positive machine Gynoid Gynoid_robot pop_output species }
+	custom_tooltip = trait_sexual_energy_verclocking_tooltip
+	triggered_pop_group_modifier = {
+		potential = {
+			exists = planet
+			planet = {
+				NOT = { has_deficit = lust_crystal }
+			}
+		}
+		pop_bonus_workforce_mult = 0.1
+	}
+	slave_cost = {
+		energy = 600
+	}
+	assembly_score = {
+		base = 1.5
+	}
+}
+
+#########################
+############高级特质
+#########################
+#淫能亲和
+trait_sexual_energy_affinity = {
+	cost = 1
+	category = normal
+	species_potential_add = {
+		from = {
+			is_monster_girl = yes
+		}
+		is_sexual_energy_affinity = no
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	sorting_priority = 25
+
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	tags = { positive organic pop_output upkeep species }
+	initial = no
+	randomized = no
+
+	triggered_planet_growth_habitability_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_ascension_perk = ap_live_long_and_prosper
+			}
+		}
+		logistic_growth_mult = 0.2
+		bonus_pop_growth_mult = 0.2
+	}
+
+	custom_tooltip_with_modifiers = trait_sexual_energy_affinity_tooltip
+
+	triggered_pop_group_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				OR = {
+					has_valid_civic = civic_sexual_energy_diffusion
+					has_valid_civic = civic_sexual_energy_diffusion_corporate
+				}
+			}
+		}
+		pop_bonus_workforce_mult = 0.05
+		pop_happiness = 0.05
+	}
+
+	resources = {
+		category = planet_pops
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.2
+		}
+	}
+
+	modifier = {
+		pop_bonus_workforce_mult = 0.05
+		planet_pops_lust_crystal_upkeep_add = 0.2
+	}
+
+	assembly_score = {
+		base = 0.5
+	}
+	slave_cost = {
+		energy = 600
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#淫能亲和机械
+trait_sexual_energy_affinity_robot = {
+	cost = 1
+	category = robotic
+	species_potential_add = {
+		from = {
+			is_monster_girl = yes
+			has_technology = tech_lust_electronic_brain
+		}
+		is_monster_girl = no
+	}
+	species_possible_remove = {
+		always = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	sorting_priority = 25
+
+	allowed_archetypes = { ROBOT }
+	tags = { positive machine pop_output upkeep species }
+	initial = no
+	randomized = no
+
+	triggered_planet_growth_habitability_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_ascension_perk = ap_live_long_and_prosper
+			}
+		}
+		planet_pop_assembly_mult = 0.2
+	}
+
+	resources = {
+		category = planet_pops
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.2
+		}
+	}
+
+	modifier = {
+		pop_bonus_workforce_mult = 0.05
+		planet_pops_lust_crystal_upkeep_add = 0.2
+	}
+
+	assembly_score = {
+		base = 0.5
+	}
+	slave_cost = {
+		energy = 600
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+###########################
+############基因飞升超级特质
+###########################
+#密集排卵
+trait_intensive_ovulation = {
+	cost = 2
+	category = advanced_genetic
+	species_potential_add = {
+		can_do_advanced_gene_modding = yes
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	initial = no
+	randomized = no
+	advanced_trait = yes
+	opposites = { "trait_slow_breeders" "trait_ovulation_difficulty" }
+	allowed_archetypes = { BIOLOGICAL KANSEN }
+	tags = { positive organic pop_growth upkeep species genetic_ascension }
+	modifier = {
+		logistic_growth_mult = 0.4
+		planet_pops_upkeep_mult = 0.2
+	}
+	slave_cost = {
+		energy = 800
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#超乳
+trait_gigantic_breasts = {
+	cost = 2
+	category = advanced_genetic
+	species_potential_add = {
+		can_do_advanced_gene_modding = yes
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	initial = no
+	randomized = no
+	advanced_trait = yes
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	tags = { positive organic pop_output species genetic_ascension }
+	custom_tooltip_with_modifiers = gigantic_breasts_tooltip
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		harlot_jobs_bonus_workforce_mult = 0.01
+		mult = planet.value:gigantic_breasts_mult
+	}
+	slave_cost = {
+		energy = 800
+	}
+	assembly_score = {
+		modifier = {
+			add = 1.5
+			from = {
+				OR = {
+					has_harlots_designation = yes
+					has_sex_slaves_designation = yes
+				}
+			}
+		}
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#巨根扶她
+trait_huge_penis_futa = {
+	cost = 1
+	category = advanced_genetic
+	species_potential_add = {
+		can_do_advanced_gene_modding = yes
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	initial = no
+	randomized = no
+	advanced_trait = yes
+	opposites = { "trait_futanari" "trait_hidden_futa" }
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	tags = { positive organic pop_growth amenities food species genetic_ascension }
+	modifier = {
+		planet_erotic_farmers_food_produces_mult = 0.3
+		logistic_growth_mult = 0.1
+		pop_amenities_usage_mult = 0.2
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			species = {
+				is_archetype = BIOLOGICAL
+			}
+		}
+		pop_livestock_bonus_workforce_mult = 0.1
+		pop_ejaculators_bonus_workforce_mult = 0.4
+	}
+	assembly_score = {
+		modifier = {
+			add = 2
+			from = {
+				has_farming_designation = yes
+			}
+		}
+	}
+	slave_cost = {
+		energy = 400
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#处女生育
+trait_virgin_birth = {
+	cost = 2
+	category = advanced_genetic
+	species_potential_add = {
+		can_do_advanced_gene_modding = yes
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	initial = no
+	randomized = no
+	advanced_trait = yes
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	tags = { positive organic pop_growth species genetic_ascension }
+
+	custom_tooltip_with_modifiers = trait_virgin_birth_tooltip
+
+	opposites = { trait_plantoid_budding trait_lithoid_budding }
+
+	triggered_planet_pop_group_modifier_for_species = {
+		potential = {
+			exists = planet
+			planet = {
+				NOT = { has_deficit = lust_crystal }
+			}
+		}
+		divide_over_pop_groups = no
+		bonus_pop_growth = 0.04
+	}
+
+	slave_cost = {
+		energy = 800
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#共生级群交
+trait_group_sex_symbiosis = {
+	cost = 3
+	category = advanced_genetic
+	species_potential_add = {
+		can_do_advanced_gene_modding = yes
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	initial = no
+	randomized = no
+	advanced_trait = yes
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	tags = { positive organic pop_growth species genetic_ascension }
+	opposites = { trait_solitary }
+
+	modifier = {
+		pop_housing_usage_mult = -0.75
+		pop_amenities_usage_mult = 0.15
+	}
+	slave_cost = {
+		energy = 1200
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#细胞快感网络
+trait_cellular_pleasure_network = {
+	cost = 3
+	category = advanced_genetic
+	species_potential_add = {
+		can_do_advanced_gene_modding = yes
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	initial = no
+	randomized = no
+	advanced_trait = yes
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	tags = { positive organic pop_output leader species genetic_ascension }
+
+	modifier = {
+		pop_bonus_workforce_mult = 0.05
+		species_leader_exp_gain = 0.2
+	}
+	slave_cost = {
+		energy = 1200
+	}
+	assembly_score = {
+		base = 1
+	}
+	ai_weight = {
+		weight = 2
+	}
+}
+
+#DNA捕获
+trait_captured_DNA = {
+	cost = 2
+	category = advanced_genetic
+	species_potential_add = {
+		can_do_advanced_gene_modding = yes
+		is_monster_girl = yes
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	initial = no
+	randomized = no
+	advanced_trait = yes
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	tags = { positive organic pop_output research species genetic_ascension }
+	custom_tooltip_with_modifiers = captured_DNA_tooltip
+	triggered_pop_group_modifier = {
+		potential = {
+			always = yes
+		}
+		erotic_researcher_jobs_bonus_workforce_mult = 0.1
+		mult = planet.value:captured_DNA_mult
+	}
+	assembly_score = {
+		modifier = {
+			add = 3
+			from = {
+				has_research_designation = yes
+			}
+		}
+	}
+	slave_cost = {
+		energy = 800
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+###########################
+############淫欲飞升超级特质
+###########################
+#媚毒
+trait_obscene_poison = {
+	cost = 2
+	category = advanced_genetic
+	species_potential_add = {
+		is_monster_girl = yes
+		from = { has_ascension_perk = ap_lust_incarnation }
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	initial = no
+	randomized = no
+	advanced_trait = yes
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	tags = { positive organic pop_output species genetic_ascension }
+	modifier = {
+		pop_bonus_workforce_mult = 0.05
+		harlot_jobs_bonus_workforce_mult = 0.1
+	}
+	assembly_score = {
+		base = 1
+		modifier = {
+			add = 1
+			from = {
+				OR = {
+					has_harlots_designation = yes
+					has_sex_slaves_designation = yes
+				}
+			}
+		}
+	}
+	slave_cost = {
+		energy = 1200
+	}
+	ai_weight = {
+		weight = 0
+	}
+
+}
+
+#触手共生
+trait_tentacle_symbiosis = {
+	cost = 1
+	category = advanced_genetic
+	species_potential_add = {
+		is_monster_girl = yes
+		from = { has_ascension_perk = ap_lust_incarnation }
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	initial = no
+	randomized = no
+	advanced_trait = yes
+	allowed_archetypes = { BIOLOGICAL KANSEN }
+	tags = { positive organic amenities upkeep species genetic_ascension }
+	modifier = {
+		pop_amenities_usage_mult = -0.4
+		planet_pops_food_upkeep_mult = 0.1
+	}
+
+	slave_cost = {
+		energy = 600
+	}
+	ai_weight = {
+		weight = 0
+	}
+
+}
+
+#巨大娘
+trait_girl_megalization = {
+	cost = 5
+	category = advanced_genetic
+	species_potential_add = {
+		is_monster_girl = yes
+		from = { has_ascension_perk = ap_lust_incarnation }
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	initial = no
+	randomized = no
+	advanced_trait = yes
+	opposites = { "trait_weak" }
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	tags = { positive organic pop_output upkeep amenities housing empire_size army species genetic_ascension }
+	modifier = {
+		pop_bonus_workforce_mult = 0.5
+		pop_cat_worker_bonus_workforce_mult = 0.5
+		planet_pops_produces_mult = 1
+		planet_pops_upkeep_mult = 1
+		pop_housing_usage_mult = 1
+		pop_amenities_usage_mult = 1
+		species_empire_size_mult = 1
+		army_damage_mult = 3
+		army_health = 3
+		army_collateral_damage_mult = 1
+		leader_skill_add = 3
+		leaders_upkeep_mult = 1
+	}
+	slave_cost = {
+		energy = 3000
+	}
+	assembly_score = {
+		base = 5
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#爱液催化酶
+trait_love_liquid_hydrogenase = {
+	cost = 3
+	category = advanced_genetic
+	species_potential_add = {
+		is_monster_girl = yes
+		from = { has_ascension_perk = ap_lust_incarnation }
+	}
+	species_possible_remove = {
+		can_remove_beneficial_genetic_traits = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	initial = no
+	randomized = no
+	advanced_trait = yes
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	tags = { positive organic production upkeep rare_resource species genetic_ascension }
+
+	resources = {
+		category = planet_pops
+		produces = {
+			alloys = 0.2
+			volatile_motes = 0.02
+			exotic_gases = 0.02
+			rare_crystals = 0.02
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.5
+		}
+	}
+	modifier = {
+		planet_pops_alloys_produces_add = 0.2
+		planet_pops_volatile_motes_produces_add = 0.02
+		planet_pops_exotic_gases_produces_add = 0.02
+		planet_pops_rare_crystals_produces_add = 0.02
+		planet_pops_lust_crystal_upkeep_add = 0.5
+	}
+	slave_cost = {
+		energy = 1200
+	}
+	ai_weight = {
+		weight = 0
+	}
+
+}
+
+###########################
+############义体飞升通用特质
+###########################
+#排卵促进器
+trait_ovulation_promoter = {
+	cost = 2
+	category = cyborg
+	species_potential_add = {
+		is_monster_girl = yes
+		has_trait = trait_cybernetic
+	}
+	species_possible_remove = {
+		always = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	initial = no
+	randomized = no
+	allowed_archetypes = { BIOLOGICAL KANSEN }
+	tags = { positive organic pop_growth amenities species cybernetic }
+	modifier = {
+		logistic_growth_mult = 0.15
+		pop_amenities_usage_mult = -0.1
+	}
+	slave_cost = {
+		energy = 800
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#电子贞操锁
+trait_MGHG_electronic_chastity_lock = {
+	cost = 2
+	category = cyborg
+	species_potential_add = {
+		is_monster_girl = yes
+		OR = {
+			has_trait = trait_cybernetic
+			is_robotic = yes
+		}
+	}
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	tags = { positive organic pop_output empire_size species cybernetic }
+	initial = no
+	randomized = no
+	modifier = {
+		worker_and_simple_drone_cat_bonus_workforce_mult = 0.05
+		species_empire_size_mult = -0.1
+	}
+	assembly_score = {
+		modifier = {
+			add = 0.5
+			from = {
+				OR = {
+					has_farming_designation = yes
+					has_generator_designation = yes
+					has_mining_designation = yes
+					has_rural_designation = yes
+				}
+			}
+		}
+	}
+	slave_cost = {
+		energy = 800
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#快速修复模板
+trait_MGHG_fast_template_cyber = {
+	cost = 1
+	category = cyborg
+	species_potential_add = {
+		is_monster_girl = yes
+		has_trait = trait_cybernetic
+	}
+	species_possible_remove = {
+		always = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	initial = no
+	randomized = no
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+
+	tags = { positive organic army species cybernetic }
+
+	modifier = {
+		army_health = 0.4
+		armies_cost_mult = 0.05
+		armies_upkeep_mult = -0.25
+	}
+
+	slave_cost = {
+		energy = 200
+	}
+	assembly_score = {
+		modifier = {
+			add = 1
+		}
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#赛博储精罐
+trait_MGHG_semen_jar_cyber = {
+	cost = 1
+	category = cyborg
+	species_potential_add = {
+		is_monster_girl = yes
+		has_trait = trait_cybernetic
+	}
+	species_possible_remove = {
+		always = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	initial = no
+	randomized = no
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+
+	tags = { positive organic pop_output amenities upkeep species cybernetic }
+	modifier = {
+		harlot_jobs_bonus_workforce_mult = 0.05
+		pop_amenities_usage_mult = -0.1
+		planet_pops_upkeep_mult = 0.05
+	}
+	slave_cost = {
+		energy = 200
+	}
+	assembly_score = {
+		modifier = {
+			add = 0.5
+			from = {
+				OR = {
+					has_harlots_designation = yes
+					has_sex_slaves_designation = yes
+				}
+			}
+		}
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#吸精皮肤
+trait_semen_absorbed_skin = {
+	cost = 2
+	category = cyborg
+	species_potential_add = {
+		is_monster_girl = yes
+		has_trait = trait_cybernetic
+	}
+	species_possible_remove = {
+		always = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	initial = no
+	randomized = no
+	allowed_archetypes = { BIOLOGICAL KANSEN }
+
+	tags = { positive organic pop_output pop_growth upkeep species cybernetic }
+	modifier = {
+		harlot_jobs_bonus_workforce_mult = 0.05
+		logistic_growth_mult = 0.1
+		planet_pops_food_upkeep_mult = -0.1
+	}
+	slave_cost = {
+		energy = 800
+	}
+	assembly_score = {
+		modifier = {
+			add = 0.5
+			from = {
+				OR = {
+					has_harlots_designation = yes
+					has_sex_slaves_designation = yes
+				}
+			}
+		}
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#代谢回收
+trait_etabolic_recycling = {
+	cost = 2
+	category = cyborg
+	species_potential_add = {
+		is_monster_girl = yes
+		has_trait = trait_cybernetic
+	}
+	species_possible_remove = {
+		always = yes
+	}
+	species_possible_merge_remove = {
+		always = yes
+	}
+	initial = no
+	randomized = no
+	allowed_archetypes = { BIOLOGICAL KANSEN }
+
+	tags = { positive organic upkeep species cybernetic }
+	modifier = {
+		planet_pops_upkeep_mult = -0.15
+		planet_pops_lust_crystal_upkeep_mult = -0.25
+	}
+	slave_cost = {
+		energy = 800
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+###########################
+############光荣进化超级特质
+###########################
+#先进性器模组
+trait_advanced_sex_organ_module = {
+	cost = 4
+	category = cyborg
+	species_potential_add = {
+		can_do_super_robot_modding = yes
+	}
+	initial = no
+	randomized = no
+	allowed_archetypes = { BIOLOGICAL LITHOID ROBOT MACHINE KANSEN }
+
+	tags = { positive pop_output species cybernetic }
+	modifier = {
+		pop_bonus_workforce_mult = 0.1
+		harlot_jobs_bonus_workforce_mult = 0.1
+	}
+	assembly_score = {
+		base = 1
+		modifier = {
+			add = 1
+			from = {
+				OR = {
+					has_harlots_designation = yes
+					has_sex_slaves_designation = yes
+				}
+			}
+		}
+	}
+	slave_cost = {
+		energy = 2000
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#先进情欲电脑
+trait_advanced_erotic_computer = {
+	cost = 4
+	category = robotic
+	species_potential_add = {
+		can_do_super_robot_modding = yes
+	}
+	initial = no
+	randomized = no
+	allowed_archetypes = { ROBOT MACHINE }
+
+	tags = { positive machine pop_output research species modularity }
+	modifier = {
+		pop_bonus_workforce_mult = 0.1
+		erotic_researcher_jobs_bonus_workforce_mult = 0.1
+	}
+	assembly_score = {
+		base = 1
+		modifier = {
+			add = 1
+			from = {
+				has_research_designation = yes
+			}
+		}
+	}
+	slave_cost = {
+		energy = 2000
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#机械生殖
+trait_MGHG_self_replication = {
+	cost = 2
+	category = robotic
+	species_potential_add = {
+		can_do_super_robot_modding = yes
+	}
+	initial = no
+	randomized = no
+	allowed_archetypes = { ROBOT MACHINE }
+
+	tags = { positive machine pop_growth upkeep species modularity }
+	modifier = {
+		planet_pop_assembly_mult = 0.4
+		planet_pops_energy_upkeep_mult = 0.3
+	}
+	slave_cost = {
+		energy = 1000
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#超固体稳态皮肤
+trait_MGHG_super_solid_skin = {
+	cost = 2
+	category = cyborg
+	species_potential_add = {
+		can_do_super_robot_modding = yes
+	}
+	initial = no
+	randomized = no
+	allowed_archetypes = { BIOLOGICAL LITHOID ROBOT MACHINE KANSEN }
+
+	tags = { positive pop_output species cybernetic }
+	modifier = {
+		harlot_jobs_bonus_workforce_mult = 0.15
+		pop_cat_specialist_bonus_workforce_mult = 0.2
+		pop_cat_worker_bonus_workforce_mult = -0.2
+	}
+	assembly_score = {
+		modifier = {
+			add = 2
+			from = {
+				OR = {
+					has_lewd_princesses_designation = yes
+					has_research_designation = yes
+					has_unity_designation = yes
+					has_industrial_designation = yes
+					has_foundry_designation = yes
+					has_factory_designation = yes
+					has_trade_designation = yes
+				}
+			}
+		}
+		modifier = {
+			add = 1.5
+			from = {
+				OR = {
+					has_harlots_designation = yes
+					has_sex_slaves_designation = yes
+				}
+			}
+		}
+	}
+	slave_cost = {
+		energy = 1000
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#永久高潮电路
+trait_MGHG_estrous_circuit = {
+	cost = 2
+	category = robotic
+	species_potential_add = {
+		can_do_super_robot_modding = yes
+		from = {
+			is_gestalt = no
+		}
+	}
+	initial = no
+	randomized = no
+	allowed_archetypes = { ROBOT MACHINE }
+
+	tags = { positive machine pop_output happiness upkeep species modularity }
+	modifier = {
+		pop_bonus_workforce_mult = 0.05
+		pop_happiness = 0.1
+		planet_pops_consumer_goods_upkeep_mult = 0.1
+	}
+	assembly_score = {
+		base = 0.5
+	}
+	slave_cost = {
+		energy = 1000
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#外接性爱电路
+trait_external_sexual_route = {
+	cost = 2
+	category = robotic
+	species_potential_add = {
+		can_do_super_robot_modding = yes
+	}
+	initial = no
+	randomized = no
+	allowed_archetypes = { ROBOT MACHINE }
+
+	tags = { positive machine pop_output research species modularity }
+	modifier = {
+		pop_bonus_workforce_mult = 0.05
+		erotic_physicist_jobs_bonus_workforce_mult = 0.15
+	}
+	assembly_score = {
+		base = 0.5
+		modifier = {
+			add = 1
+			from = {
+				has_research_designation = yes
+			}
+		}
+	}
+	slave_cost = {
+		energy = 1000
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#性爱记录材料
+trait_sexual_recording_materials = {
+	cost = 2
+	category = robotic
+	species_potential_add = {
+		can_do_super_robot_modding = yes
+	}
+	initial = no
+	randomized = no
+	allowed_archetypes = { ROBOT MACHINE }
+
+	tags = { positive machine pop_output upkeep species modularity }
+	modifier = {
+		pop_bonus_workforce_mult = 0.05
+		harlot_jobs_bonus_workforce_mult = 0.15
+		planet_pops_sr_living_metal_upkeep_add = 0.01
+	}
+	resources = {
+		category = planet_pops
+		upkeep = {
+			sr_living_metal = 0.01
+		}
+	}
+	assembly_score = {
+		base = 0.5
+		modifier = {
+			add = 1.5
+			from = {
+				OR = {
+					has_harlots_designation = yes
+					has_sex_slaves_designation = yes
+				}
+			}
+		}
+	}
+	slave_cost = {
+		energy = 1000
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#########################
+############事件特质
+#########################
+#虚境居者
+trait_shroud_residents = {
+	cost = 0
+	sorting_priority = 25
+
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+
+	tags = { positive organic upkeep habitability species special psionic }
+	species_class = { LAMIA ANGEL SLIME SUCCUBUS VAMPIRE ANGEL_F DRAGON Azur_Lane_R Azur_Lane_k }
+
+	triggered_pop_group_modifier = {
+		potential = {
+			exists = planet
+			planet = {
+				is_planet_class = pc_lust_shrouded
+			}
+		}
+		pop_bonus_workforce_mult = 0.25
+	}
+
+	custom_tooltip_with_modifiers = trait_shroud_residents_tooltip
+
+	resources = {
+		category = planet_pops
+		upkeep = {
+			sr_zro = 0.1
+		}
+	}
+
+	modifier = {
+		pc_lust_shrouded_habitability = 1
+		planet_pops_sr_zro_upkeep_add = 0.1
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			exists = planet
+			planet = {
+				is_planet_class = pc_lust_shrouded
+			}
+		}
+		telepath_jobs_bonus_workforce_mult = 0.02
+		mult = species.value:lust_psionic_level_job_gain
+	}
+
+	assembly_score = {
+		modifier = {
+			add = 2.5
+			from = {
+				is_planet_class = pc_lust_shrouded
+			}
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+}
+
+#情欲虚境偏好
+trait_pc_lust_shrouded_preference = {
+	cost = 0
+	icon = "gfx/interface/icons/traits/trait_shroud_residents.dds"
+	allowed_archetypes = { BIOLOGICAL PRESAPIENT LITHOID Azur_Lane_R Azur_Lane_k }
+
+	tags = { positive organic habitability species special psionic }
+	species_potential_add = {
+		always = no
+	}
+	modifier = {
+		pc_lust_shrouded_habitability = 1
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
+
+##合成人魔物娘
+trait_cyber_Gynoid = {
+	cost = 0
+	sorting_priority = 20
+
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	allowed_archetypes = { ROBOT }
+	species_class = { GYNOID_ROBOT }
+
+	tags = { positive machine pop_output species special synthetic }
+
+	modifier = {
+		harlot_jobs_bonus_workforce_mult = 0.1
+	}
+
+	assembly_score = {
+		base = 0.5
+	}
+
+	slave_cost = {
+		energy = 500
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+}
+
+##全生体化机娘
+trait_biochemical_Gynoid = {
+	cost = 0
+	sorting_priority = 21
+
+	initial = no
+	randomized = no
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	allowed_archetypes = { MACHINE ROBOT }
+	species_class = { GYNOID GYNOID_ROBOT }
+
+	tags = { positive machine pop_output species leader special synthetic }
+
+	modifier = {
+		pop_bonus_workforce_mult = 0.1
+		species_leader_exp_gain = 0.3
+	}
+
+	assembly_score = {
+		base = 1
+	}
+
+	slave_cost = {
+		energy = 1200
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+
+}
+
+trait_son_of_Nurgler = {
+	cost = 0
+
+	initial = no
+	randomized = no
+	sorting_priority = 15
+
+	species_potential_add = {
+		if = {
+			limit = {
+				is_machine_monster_girl = yes
+			}
+			has_trait = trait_biochemical_Gynoid
+		}
+		else = {
+			is_organic_monster_girl = yes
+		}
+		from = {
+			has_technology = tech_lewd_princess_gene_extension
+			any_owned_species = {
+				is_same_species = owner_main_species
+				has_trait = trait_son_of_Nurgler
+			}
+		}
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		if = {
+			limit = {
+				is_machine_monster_girl = yes
+			}
+			has_trait = trait_biochemical_Gynoid
+		}
+		else = {
+			is_organic_monster_girl = yes
+		}
+		from = {
+			has_technology = tech_lewd_princess_gene_extension
+			any_owned_species = {
+				is_same_species = owner_main_species
+				has_trait = trait_son_of_Nurgler
+			}
+		}
+	}
+
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+
+	tags = { positive organic pop_growth leader amenities upkeep species special}
+
+	modifier = {
+		leader_lifespan_add = 7
+		logistic_growth_mult = 0.07
+		bonus_pop_growth_mult = 0.07
+		pop_amenities_usage_mult = -0.07
+		planet_pops_food_upkeep_mult = 0.07
+		lust_psionic_species = 1
+	}
+
+	slave_cost = {
+		energy = 500
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+trait_gift_from_aoi = {
+	cost = 3
+
+	initial = no
+	randomized = no
+	sorting_priority = 20
+
+	species_potential_add = {
+		is_monster_girl = yes
+		from = {
+			OR = {
+				has_technology = tech_cell_synthetic_worker
+				is_robot_empire = yes
+			}
+			has_country_flag = gift_from_aoi
+		}
+	}
+	species_possible_remove = {
+		from = {
+			OR = {
+				has_technology = tech_cell_synthetic_worker
+				is_robot_empire = yes
+			}
+		}
+	}
+	species_possible_merge_add = {
+		is_monster_girl = yes
+		from = {
+			OR = {
+				has_technology = tech_cell_synthetic_worker
+				is_robot_empire = yes
+			}
+			has_country_flag = gift_from_aoi
+		}
+	}
+
+	allowed_archetypes = { MACHINE ROBOT }
+	species_class = { GYNOID GYNOID_ROBOT }
+
+	tags = { positive machine pop_output upkeep species special}
+
+	modifier = {
+		pop_bonus_workforce_mult = 0.1
+		planet_pops_upkeep_mult = -0.2
+	}
+
+	assembly_score = {
+		base = 1
+	}
+
+	slave_cost = {
+		energy = 2400
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+trait_gift_from_nidehogg = {
+	cost = 3
+
+	initial = no
+	randomized = no
+	sorting_priority = 20
+
+	species_potential_add = {
+		is_monster_girl = yes
+		is_same_species = owner_main_species
+		from = {
+			has_technology = tech_lust_powerer_gene_analysis
+			has_country_flag = gift_from_nidehogg
+		}
+	}
+	species_possible_remove = {
+		from = {
+			has_technology = tech_lust_powerer_gene_analysis
+		}
+	}
+	species_possible_merge_add = {
+		is_monster_girl = yes
+		is_same_species = owner_main_species
+		from = {
+			has_technology = tech_lust_powerer_gene_analysis
+			has_country_flag = gift_from_nidehogg
+		}
+	}
+
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+
+	tags = { positive organic pop_output upkeep species special}
+
+	modifier = {
+		pop_bonus_workforce_mult = 0.1
+		logistic_growth_mult = 0.2
+		bonus_pop_growth_mult = 0.2
+	}
+
+	assembly_score = {
+		base = 1
+	}
+
+	slave_cost = {
+		energy = 3200
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+trait_Ayapana_interest = {
+	cost = 0
+
+	initial = no
+	randomized = no
+	sorting_priority = 25
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	allowed_archetypes = { BIOLOGICAL LITHOID ROBOT MACHINE KANSEN }
+
+	tags = { positive pop_output pop_growth empire_size amenities upkeep species special}
+
+	modifier = {
+		pc_nuked_habitability = 1
+		pop_bonus_workforce_mult = 1
+		founder_species_growth_mult = 1
+		species_empire_size_mult = -1
+		pop_amenities_usage_mult = 1
+		planet_pops_lust_crystal_upkeep_mult = 1
+	}
+
+	assembly_score = {
+		base = 10
+	}
+
+	slave_cost = {
+		energy = 500
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#永恒挚爱
+trait_eternal_love = {
+	cost = 0
+
+	initial = no
+	randomized = no
+	sorting_priority = 20
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	allowed_archetypes = { BIOLOGICAL KANSEN }
+
+	tags = { positive organic pop_output upkeep species special}
+
+	modifier = {
+		pop_sex_bio_trophy_bonus_workforce_mult = 1
+		planet_pops_consumer_goods_upkeep_mult = 1
+	}
+
+	slave_cost = {
+		energy = 0
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#龙奴
+trait_slave_for_dragon = {
+	cost = 0
+
+	initial = no
+	randomized = no
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = yes
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+	sorting_priority = 15
+
+	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+
+	tags = { positive organic empire_size species special}
+	opposites = { trait_dragon }
+
+	custom_tooltip_with_modifiers = trait_slave_for_dragon_tooltip
+
+	triggered_pop_group_modifier = {
+		potential = {
+			exists = owner
+			exists = planet
+		}
+		species_empire_size_mult = -0.1
+		mult = planet.value:num_ruler_dragon
+	}
+
+	slave_cost = {
+		energy = 0
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}
+
+#极品性奴
+trait_best_slave = {
+	cost = 30
+
+	initial = no
+	randomized = no
+	sorting_priority = 24
+	species_potential_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+
+	tags = { positive special}
+
+	forced_happiness = yes
+
+	custom_tooltip_with_modifiers = trait_best_slave_tooltip
+
+	triggered_planet_growth_habitability_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_pop_assembly_reduction = 1
+	}
+
+	modifier = {
+		pop_bonus_workforce_mult = 9
+		planet_pops_upkeep_mult = 3
+		pop_housing_usage_mult = -1
+		pop_environment_tolerance = 1
+		species_empire_size_mult = 9
+		pop_amenities_usage_add = 12
+		army_damage_mult = -9
+		army_health = 9
+		pop_political_power = -10
+	}
+
+	slave_cost = {
+		energy = 0
+	}
+
+	assembly_score = {
+		modifier = {
+			factor = 0
+			always = yes
+		}
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}

@@ -29,7 +29,6 @@
 #	}
 #	ai_playable = {}							# Similar to "playable", for AI
 #}
-
 #性爱祈祷
 civic_sex_pray = {
 	potential = {
@@ -45,10 +44,14 @@ civic_sex_pray = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
+				value = SAINT_F
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		ethics = {
@@ -68,20 +71,17 @@ civic_sex_pray = {
 				text = civic_tooltip_spiritualist
 				value = ethic_spiritualist
 				value = ethic_fanatic_spiritualist
+				value = ethic_absolute_spiritualist
 			}
 		}
 	}
 	modifier = {
-		erotic_bureaucrat_jobs_bonus_workforce_mult = 0.4
+		pop_courtesan_bonus_workforce_mult = 0.4
 		ship_speed_mult = 0.25
 		ship_windup_mult = -0.25
-		ship_shield_mult = 0.1
 		add_attunement_the_composer_of_strands = @civic_attunement1
 	}
 	alternate_civic_version = civic_sex_pray_corporate
-	leader_background_job_weight = {
-		erotic_priest = 100
-	}
 	random_weight = {
 		base = 10
 		modifier = {
@@ -104,10 +104,14 @@ civic_sex_brain_can = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
+				value = SAINT_F
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		ethics = {
@@ -123,19 +127,15 @@ civic_sex_brain_can = {
 	}
 	possible = {}
 	modifier = {
-		all_technology_research_speed = 0.15
+		all_technology_research_speed = 0.1
 		num_tech_alternatives_add = 1
-		intel_decryption_add = 1
-		intel_encryption_add = 1
+		job_erotic_physicist_automated_workforce_mult = 0.25
+		job_erotic_biologist_automated_workforce_mult = 0.25
+		job_erotic_engineer_automated_workforce_mult = 0.25
 		bonus_automated_workforce_mult = 0.5
 		add_attunement_the_instrument_of_desire = @civic_attunement1
 	}
 	alternate_civic_version = civic_sex_brain_can_corporate
-	leader_background_job_weight = {
-		erotic_physicist = 50
-		erotic_biologist = 50
-		erotic_engineer = 50
-	}
 	random_weight = {
 		base = 10
 		modifier = {
@@ -160,10 +160,14 @@ civic_love_juice_refiner = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
+				value = SAINT_F
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		ethics = {
@@ -187,13 +191,79 @@ civic_love_juice_refiner = {
 		add_attunement_the_instrument_of_desire = @civic_attunement1
 	}
 	alternate_civic_version = civic_love_juice_refiner_corporate
-	leader_background_job_weight = {
-		erotic_chemist = 100
-		erotic_translucer = 100
-		erotic_gas_refiner = 100
-	}
 	random_weight = {
 		base = 10
+	}
+}
+
+#迷人妖妇
+civic_temptress = {
+	description = "civic_temptress_effect"
+	potential = {
+		species_class = {
+			OR = {
+				value = LAMIA
+				value = ANGEL
+				value = SLIME
+				value = SUCCUBUS
+				value = VAMPIRE
+				value = ANGEL_F
+				value = DRAGON
+				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
+				value = GOLEM
+				value = INF_GIRL
+				value = SAINT_F
+				value = Azur_Lane_R
+				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
+			}
+		}
+		ethics = {
+			NOT = {
+				value = ethic_gestalt_consciousness
+			}
+		}
+		authority = {
+			NOT = {
+				value = auth_corporate
+			}
+		}
+	}
+	possible = {
+		ethics = {
+			OR = {
+				text = civic_tooltip_fan_xenophile
+				value = ethic_fanatic_xenophile
+				value = ethic_absolute_xenophile
+			}
+		}
+		civics = {
+			NOT = {
+				value = civic_tankbound
+			}
+		}
+	}
+	alternate_civic_version = civic_temptress_corporate
+	modification = {
+		add = {
+			has_technology = tech_courtesan
+		}
+		remove = {
+			custom_tooltip = {
+				fail_text = NOT_BE_SUBJECT
+				NOT = { exists = overlord }
+			}
+		}
+	}
+	modifier = {
+		country_job_courtesan_add = @building_static_jobs_high
+		planet_courtesan_upkeep_mult = -0.25
+		add_attunement_the_cradle_of_souls = @civic_attunement1
+	}
+	random_weight = {
+		base = 20
 	}
 }
 
@@ -216,89 +286,19 @@ civic_lamia_diplomacy = {
 	}
 	possible = {}
 	modifier = {
-		envoys_add = 2
-		diplo_action_acceptance_add = 20
-		country_trust_cap_add = 100
-		country_trust_growth = 0.2
-		federation_experience_add = 2
-		envoy_improve_relations_mult = 0.5
-		country_border_friction_mult = -1
-		planet_courtesan_influence_produces_add = 0.1
-		diplomacy_influence_upkeep_mult = -0.9
+		envoys_add = 4
+		envoy_improve_relations_mult = 1
+		diplomacy_influence_upkeep_mult = -0.8
+		country_starbase_influence_cost_mult = -0.8
+		empire_size_systems_mult = -0.8
+		refugee_attraction = 1
+		ideological_faction_attraction_mult = 0.25
 		add_attunement_the_cradle_of_souls = @civic_attunement1
-	}
-	leader_background_job_weight = {
-		courtesan = 100
 	}
 	random_weight = {
 		base = 20
 	}
 	alternate_civic_version = civic_lamia_diplomacy_corporate
-}
-
-#迷人妖妇
-civic_temptress = {
-	description = "civic_temptress_effect"
-	potential = {
-		species_class = {
-			OR = {
-				value = LAMIA
-				value = ANGEL
-				value = SLIME
-				value = SUCCUBUS
-				value = VAMPIRE
-				value = ANGEL_F
-				value = DRAGON
-				value = ELF_GIRL
-				value = GOLEM
-				value = INF_GIRL
-				value = Azur_Lane_R
-				value = Azur_Lane_k
-			}
-		}
-		ethics = {
-			NOT = {
-				value = ethic_gestalt_consciousness
-			}
-		}
-		authority = {
-			NOT = {
-				value = auth_corporate
-			}
-		}
-	}
-	possible = {
-		ethics = {
-			value = ethic_fanatic_xenophile
-		}
-		civics = {
-			NOT = {
-				value = civic_tankbound
-			}
-		}
-	}
-	alternate_civic_version = civic_temptress_corporate
-	modification = {
-		add = {
-			has_technology = tech_courtesan
-		}
-		remove = {
-			custom_tooltip = {
-				fail_text = NOT_BE_SUBJECT
-				NOT = { exists = overlord }
-			}
-		}
-	}
-	modifier = {
-		job_courtesan_per_pop = 0.05
-		add_attunement_the_cradle_of_souls = @civic_attunement1
-	}
-	leader_background_job_weight = {
-		courtesan = 100
-	}
-	random_weight = {
-		base = 20
-	}
 }
 
 #性爱圣徒
@@ -317,10 +317,14 @@ civic_sex_saint = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
+				value = SAINT_F
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		ethics = {
@@ -336,7 +340,11 @@ civic_sex_saint = {
 	}
 	possible = {
 		ethics = {
-			value = ethic_fanatic_spiritualist
+			OR = {
+				text = civic_tooltip_fan_spiritualist
+				value = ethic_fanatic_spiritualist
+				value = ethic_absolute_spiritualist
+			}
 		}
 	}
 	modification = yes
@@ -344,11 +352,9 @@ civic_sex_saint = {
 	modifier = {
 		pop_ethic_spiritualist_attraction_mult = 0.25
 		species_leader_exp_gain = 0.25
+		country_job_courtesan_add = @building_static_jobs_ultra_high
+		planet_courtesan_consumer_goods_upkeep_mult = -0.25
 		add_attunement_the_composer_of_strands = @civic_attunement1
-	}
-	leader_background_job_weight = {
-		erotic_high_priest = 100
-		erotic_priest = 100
 	}
 	random_weight = {
 		base = 20
@@ -379,14 +385,7 @@ civic_divine_ethnic_group = {
 		empire_size_pops_mult = -0.1
 		planet_angle_pops_unity_produces_add = 0.5
 		lust_psionic_additional = 1
-		add_attunement_the_instrument_of_desire = @civic_attunement1
 		add_attunement_the_composer_of_strands = @civic_attunement1
-		add_attunement_the_eater_of_worlds = @civic_attunement1
-		add_attunement_the_cradle_of_souls = @civic_attunement1
-	}
-	leader_background_job_weight = {
-		erotic_high_priest = 100
-		erotic_priest = 100
 	}
 	random_weight = {
 		base = 20
@@ -409,10 +408,14 @@ civic_stews = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
+				value = SAINT_F
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		ethics = {
@@ -435,15 +438,12 @@ civic_stews = {
 	}
 	modification = yes
 	modifier = {
-		whore_jobs_bonus_workforce_mult = 0.1
+		pop_whore_bonus_workforce_mult = 0.2
 		pop_call_girl_bonus_workforce_mult = 0.1
+		planet_whores_upkeep_mult = -0.2
 		add_attunement_the_cradle_of_souls = @civic_attunement1
 	}
 	alternate_civic_version = civic_stews_corporate
-	leader_background_job_weight = {
-		whore = 100
-		call_girl = 100
-	}
 	random_weight = {
 		base = 20
 	}
@@ -463,8 +463,11 @@ civic_love_semen = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		ethics = {
@@ -477,6 +480,11 @@ civic_love_semen = {
 				value = auth_corporate
 			}
 		}
+		origin = {
+			NOT = {
+				value = origin_forever_cruise
+			}
+		}
 	}
 	possible = {
 		ethics = {
@@ -484,11 +492,13 @@ civic_love_semen = {
 				text = civic_tooltip_xenophile
 				value = ethic_xenophile
 				value = ethic_fanatic_xenophile
+				value = ethic_absolute_xenophile
 			}
 			NOR = {
 				text = civic_tooltip_not_egalitarian
 				value = ethic_egalitarian
 				value = ethic_fanatic_egalitarian
+				value = ethic_absolute_egalitarian
 			}
 		}
 	}
@@ -520,10 +530,14 @@ civic_lust_psionic_fire ={
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
+				value = SAINT_F
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		ethics = {
@@ -549,6 +563,7 @@ civic_lust_psionic_fire ={
 				text = civic_tooltip_not_materialist
 				value = ethic_materialist
 				value = ethic_fanatic_materialist
+				value = ethic_absolute_materialist
 			}
 		}
 		civics = {
@@ -582,7 +597,8 @@ civic_lust_psionic_fire ={
 		logistic_growth_mult = -0.5
 		pop_cat_worker_happiness = -0.25
 		pop_cat_civilian_happiness = -0.25
-		pop_cat_slave_happiness = -0.5
+		pop_slave_happiness = -0.5
+		refugee_attraction = -0.5
 		add_attunement_the_eater_of_worlds = @civic_attunement1
 	}
 	random_weight = {
@@ -598,7 +614,6 @@ civic_sexual_energy_diffusion = {
 			OR = {
 				value = LAMIA
 				value = ANGEL
-				value = GYNOID
 				value = GYNOID_ROBOT
 				value = SLIME
 				value = SUCCUBUS
@@ -606,10 +621,14 @@ civic_sexual_energy_diffusion = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
+				value = SAINT_F
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		ethics = {
@@ -629,6 +648,7 @@ civic_sexual_energy_diffusion = {
 				text = civic_tooltip_not_xenophobe
 				value = ethic_xenophobe
 				value = ethic_fanatic_xenophobe
+				value = ethic_absolute_xenophobe
 			}
 		}
 	}
@@ -661,10 +681,14 @@ civic_whore_intern = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
+				value = SAINT_F
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		ethics = {
@@ -688,18 +712,10 @@ civic_whore_intern = {
 	modification = yes
 	alternate_civic_version = civic_whore_intern_corporate
 	modifier = {
-		planet_whores_physics_research_produces_add = 1
-		planet_whores_society_research_produces_add = 1
-		planet_whores_engineering_research_produces_add = 1
-		planet_whores_consumer_goods_upkeep_add = 1
+		planet_erotic_physicists_physics_research_produces_add = 0.5
+		planet_erotic_biologists_society_research_produces_add = 0.5
+		planet_erotic_engineers_engineering_research_produces_add = 0.5
 		add_attunement_the_instrument_of_desire = @civic_attunement1
-	}
-	leader_background_job_weight = {
-		whore = 100
-		call_girl = 100
-		erotic_physicist = 50
-		erotic_biologist = 50
-		erotic_engineer = 50
 	}
 	random_weight = {
 		base = 20
@@ -721,10 +737,14 @@ civic_sex_power_exchange = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
+				value = SAINT_F
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		ethics = {
@@ -744,11 +764,7 @@ civic_sex_power_exchange = {
 	modifier = {
 		country_enclave_capacity_add = 2
 		country_subject_acceptance_add = 100
-		monthly_loyalty_from_subjects = 5
-		country_trust_growth = 0.1
-		spy_network_daily_value_mult = 1
 		intel_decryption_add = 3
-		federation_experience_add = 1
 		add_attunement_the_instrument_of_desire = @civic_attunement1
 	}
 	random_weight = {
@@ -772,10 +788,14 @@ civic_sexual_skill_premium = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
+				value = SAINT_F
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		ethics = {
@@ -793,14 +813,9 @@ civic_sexual_skill_premium = {
 	modification = yes
 	alternate_civic_version = civic_sexual_skill_premium
 	modifier = {
-		planet_lorette_produces_mult = 0.2
-		planet_whores_trade_produces_mult = 0.2
+		pop_lorette_bonus_workforce_mult = 0.1
+		pop_call_girl_bonus_workforce_mult = 0.1
 		add_attunement_the_cradle_of_souls = @civic_attunement1
-	}
-	leader_background_job_weight = {
-		whore = 100
-		call_girl = 100
-		lorette = 50
 	}
 	random_weight = {
 		base = 20
@@ -822,10 +837,14 @@ civic_oppressive_pervert = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
+				value = SAINT_F
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		ethics = {
@@ -841,7 +860,11 @@ civic_oppressive_pervert = {
 	}
 	possible = {
 		ethics = {
-			value = ethic_fanatic_authoritarian
+			OR = {
+				text = civic_tooltip_fan_authoritarian
+				value = ethic_fanatic_authoritarian
+				value = ethic_absolute_authoritarian
+			}
 		}
 		civics = {
 			NOR = {
@@ -850,6 +873,8 @@ civic_oppressive_pervert = {
 				value = civic_agrarian_idyll
 				value = civic_environmentalist
 				value = civic_tankbound
+				value = civic_civil_education
+				value = civic_dystopian_society
 			}
 		}
 	}
@@ -864,39 +889,19 @@ civic_oppressive_pervert = {
 			ruler = {
 				has_trait = leader_trait_masochism_3
 			}
-			count_owned_leader = {
-				limit = {
-					is_councilor = yes
-					OR = {
-						has_trait = leader_trait_masochism
-						has_trait = leader_trait_masochism_2
-						has_trait = leader_trait_masochism_3
-					}
-				}
-				count >= 5
-			}
 		}
 		remove = {
 			always = yes
 		}
 	}
 	modifier = {
-		job_erotic_politician_add = @building_static_jobs_low
-		planet_crime_mult = 0.5
-		pop_cat_ruler_happiness = 0.3
-		pop_cat_specialist_happiness = 0.15
-		pop_cat_worker_happiness = -1
-		pop_cat_civilian_happiness = -1
-		pop_cat_criminal_happiness = -0.8
+		country_job_erotic_politician_add = @building_static_jobs_low
+		pop_cat_ruler_happiness = 0.1
+		refugee_attraction = -0.25
 		add_attunement_the_instrument_of_desire = @civic_attunement1
 	}
 	random_weight = {
 		base = 20
-	}
-	leader_background_job_weight = {
-		erotic_politician = 100
-		erotic_police = 100
-		criminal = 25
 	}
 
 	swap_type = {
@@ -924,10 +929,14 @@ civic_lust_marks_maker = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
+				value = SAINT_F
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		ethics = {
@@ -947,12 +956,22 @@ civic_lust_marks_maker = {
 				text = civic_tooltip_not_egalitarian
 				value = ethic_egalitarian
 				value = ethic_fanatic_egalitarian
+				value = ethic_absolute_egalitarian
+			}
+			NOR = {
+				text = civic_tooltip_not_materialist
+				value = ethic_materialist
+				value = ethic_fanatic_materialist
+				value = ethic_absolute_materialist
 			}
 		}
 	}
 	modification = {
 		add = {
-			always = no
+			OR = {
+				has_technology = tech_lust_psionic_theory
+				has_technology = tech_lust_powerer_gene_analysis
+			}
 		}
 		remove = {
 			always = yes
@@ -981,10 +1000,14 @@ civic_self_eat = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
+				value = SAINT_F
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		ethics = {
@@ -1022,6 +1045,7 @@ civic_self_eat = {
 
 #选妃传统
 civic_concubine_choose = {
+	description = civic_concubine_choose_effect
 	potential = {
 		species_class = {
 			OR = {
@@ -1035,10 +1059,13 @@ civic_concubine_choose = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		ethics = {
@@ -1111,10 +1138,14 @@ civic_love_in_brothel = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
+				value = SAINT_F
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		ethics = {
@@ -1133,6 +1164,7 @@ civic_love_in_brothel = {
 			OR = {
 				value = ethic_egalitarian
 				value = ethic_fanatic_egalitarian
+				value = ethic_absolute_egalitarian
 			}
 		}
 		civics = {
@@ -1144,14 +1176,137 @@ civic_love_in_brothel = {
 	alternate_civic_version = civic_love_in_brothel_corporate
 	modification = yes
 	modifier = {
-		job_call_girl_per_pop = 0.04
-		planet_whores_unity_produces_add = 1
-		planet_sex_slaves_unity_produces_add = 1
+		job_call_girl_add = @building_static_jobs_high
+		planet_whores_unity_produces_add = 0.5
+		planet_sex_slaves_unity_produces_add = 0.5
 		add_attunement_the_cradle_of_souls = @civic_attunement1
 	}
-	leader_background_job_weight = {
-		whore = 100
-		call_girl = 100
-		professional_sexual_slave = 100
+}
+
+#淫思分享
+civic_lust_idea_sharing = {
+	description = civic_lust_idea_sharing_effect
+	potential = {
+		species_class = {
+			OR = {
+				value = LAMIA
+				value = ANGEL
+				value = GYNOID
+				value = GYNOID_ROBOT
+				value = SLIME
+				value = SUCCUBUS
+				value = VAMPIRE
+				value = ANGEL_F
+				value = DRAGON
+				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
+				value = GOLEM
+				value = INF_GIRL
+				value = SAINT_F
+				value = Azur_Lane_R
+				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
+			}
+		}
+		ethics = {
+			NOT = {
+				value = ethic_gestalt_consciousness
+			}
+		}
+		authority = {
+			NOT = {
+				value = auth_corporate
+			}
+		}
+	}
+	possible = {
+		ethics = {
+			OR = {
+				text = civic_tooltip_fan_materialist
+				value = ethic_fanatic_materialist
+				value = ethic_absolute_materialist
+			}
+		}
+	}
+	modification = yes
+	modifier = {
+		planet_erotic_researchers_unity_produces_add = 1
+		num_tech_alternatives_add = 1
+		monster_girl_tech_chance_mult = 1
+		add_attunement_the_instrument_of_desire = @civic_attunement1
+	}
+	random_weight = {
+		base = 5
+	}
+	ai_weight = {
+		base = 5
+	}
+}
+
+#上位痴女
+civic_dominant_nympho = {
+	description = civic_dominant_nympho_effect
+	potential = {
+		species_class = {
+			OR = {
+				value = LAMIA
+				value = ANGEL
+				value = GYNOID
+				value = GYNOID_ROBOT
+				value = SLIME
+				value = SUCCUBUS
+				value = VAMPIRE
+				value = ANGEL_F
+				value = DRAGON
+				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
+				value = GOLEM
+				value = INF_GIRL
+				value = SAINT_F
+				value = Azur_Lane_R
+				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
+			}
+		}
+		ethics = {
+			NOT = {
+				value = ethic_gestalt_consciousness
+			}
+		}
+		authority = {
+			NOT = {
+				value = auth_corporate
+			}
+		}
+	}
+	possible = {
+		ethics = {
+			OR = {
+				text = civic_tooltip_fan_militarist
+				value = ethic_fanatic_militarist
+				value = ethic_absolute_militarist
+			}
+			NOR = {
+				text = civic_tooltip_not_xenophobe
+				value = ethic_xenophobe
+				value = ethic_fanatic_xenophobe
+				value = ethic_absolute_xenophobe
+			}
+		}
+	}
+	modification = yes
+	modifier = {
+		starbase_shipyard_build_speed_mult = 0.5
+		country_claim_influence_cost_mult = -0.25
+		armies_cost_mult = -0.25
+		add_attunement_the_eater_of_worlds = @civic_attunement1
+	}
+	random_weight = {
+		base = 5
+	}
+	ai_weight = {
+		base = 5
 	}
 }

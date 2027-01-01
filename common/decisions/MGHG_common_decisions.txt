@@ -1,6 +1,7 @@
 #加速淫能化
 decision_lust_job_fast = {
 	owned_planets_only = yes
+	sound = MGHG_blowjob_short_1
 	resources = {
 		category = decisions
 		cost = {
@@ -48,9 +49,8 @@ decision_lust_job_fast = {
 	allow = {
 		custom_tooltip_fail = {
 			text = decision_lust_job_fast_fail
-			days_passed > 0
 			NOT = {
-				has_planet_flag = has_lust_job_fast
+				has_carrier_flag = has_lust_job_fast
 			}
 			OR = {
 				if = {
@@ -60,36 +60,48 @@ decision_lust_job_fast = {
 							has_active_building = building_sexual_energy_resource_center_2
 						}
 					}
-					OR = {
-						check_modifier_value = {
-							modifier = job_technician_add
-							value > 0
+					if = {
+						limit = {
+							owner = {
+								is_gestalt = no
+							}
 						}
-						check_modifier_value = {
-							modifier = job_technician_drone_add
-							value > 0
+						OR = {
+							check_modifier_value = {
+								modifier = job_technician_add
+								value > 0
+							}
+							check_modifier_value = {
+								modifier = job_farmer_add
+								value > 0
+							}
+							check_modifier_value = {
+								modifier = job_miner_add
+								value > 0
+							}
 						}
-						check_modifier_value = {
-							modifier = job_farmer_add
-							value > 0
-						}
-						check_modifier_value = {
-							modifier = job_agri_drone_add
-							value > 0
-						}
-						check_modifier_value = {
-							modifier = job_miner_add
-							value > 0
-						}
-						check_modifier_value = {
-							modifier = job_mining_drone_add
-							value > 0
+					}
+					else = {
+						OR = {
+							check_modifier_value = {
+								modifier = job_technician_drone_add
+								value > 0
+							}
+							check_modifier_value = {
+								modifier = job_agri_drone_add
+								value > 0
+							}
+							check_modifier_value = {
+								modifier = job_mining_drone_add
+								value > 0
+							}
 						}
 					}
 				}
 				else = {
 					always = no
 				}
+
 				if = {
 					limit = {
 						OR = {
@@ -97,28 +109,40 @@ decision_lust_job_fast = {
 							has_active_building = building_sexual_industrial_facility_2
 						}
 					}
-					OR = {
-						check_modifier_value = {
-							modifier = job_foundry_add
-							value > 0
+					if = {
+						limit = {
+							owner = {
+								is_gestalt = no
+							}
 						}
-						check_modifier_value = {
-							modifier = job_fabricator_add
-							value > 0
+						OR = {
+							check_modifier_value = {
+								modifier = job_foundry_add
+								value > 0
+							}
+							check_modifier_value = {
+								modifier = job_artisan_add
+								value > 0
+							}
 						}
-						check_modifier_value = {
-							modifier = job_artisan_add
-							value > 0
-						}
-						check_modifier_value = {
-							modifier = job_artisan_drone_add
-							value > 0
+					}
+					else = {
+						OR = {
+							check_modifier_value = {
+								modifier = job_fabricator_add
+								value > 0
+							}
+							check_modifier_value = {
+								modifier = job_artisan_drone_add
+								value > 0
+							}
 						}
 					}
 				}
 				else = {
 					always = no
 				}
+
 				if = {
 					limit = {
 						OR = {
@@ -159,11 +183,48 @@ decision_lust_job_fast = {
 							modifier = job_politician_add
 							value > 0
 						}
+						check_modifier_value = {
+							modifier = job_healthcare_add
+							value > 0
+						}
+						if = {
+							limit = {
+								owner = {
+									is_twisted_experimenters_empire = yes
+								}
+							}
+							OR = {
+								check_modifier_value = {
+									modifier = job_test_subject_add
+									value > 0
+								}
+								check_modifier_value = {
+									modifier = job_experiment_engineer_add
+									value > 0
+								}
+							}
+						}
+						else = {
+							always = no
+						}
+						if = {
+							limit = {
+								has_toxic_baths_building = yes
+							}
+							check_modifier_value = {
+								modifier = job_bath_attendant_add
+								value > 0
+							}
+						}
+						else = {
+							always = no
+						}
 					}
 				}
 				else = {
 					always = no
 				}
+
 				if = {
 					limit = {
 						has_building = building_order_brothel
@@ -182,6 +243,7 @@ decision_lust_job_fast = {
 				else = {
 					always = no
 				}
+
 				if = {
 					limit = {
 						has_active_building = building_lust_crystal_center
@@ -215,11 +277,48 @@ decision_lust_job_fast = {
 							modifier = job_calculator_engineer_add
 							value > 0
 						}
+						check_modifier_value = {
+							modifier = job_spawning_drone_add
+							value > 0
+						}
+						if = {
+							limit = {
+								owner = {
+									is_twisted_experimenters_empire = yes
+								}
+							}
+							OR = {
+								check_modifier_value = {
+									modifier = job_test_subject_drone_add
+									value > 0
+								}
+								check_modifier_value = {
+									modifier = job_experiment_engineer_drone_add
+									value > 0
+								}
+							}
+						}
+						else = {
+							always = no
+						}
+						if = {
+							limit = {
+								has_toxic_baths_building = yes
+							}
+							check_modifier_value = {
+								modifier = job_bath_attendant_machine_add
+								value > 0
+							}
+						}
+						else = {
+							always = no
+						}
 					}
 				}
 				else = {
 					always = no
 				}
+
 				if = {
 					limit = {
 						OR = {
@@ -241,6 +340,7 @@ decision_lust_job_fast = {
 				else = {
 					always = no
 				}
+
 				if = {
 					limit = {
 						has_active_building = building_lust_prosthesis_guidance_center
@@ -265,7 +365,7 @@ decision_lust_job_fast = {
 	effect = {
 		custom_tooltip = decision_lust_job_fast_tt
 		hidden_effect = {
-			set_timed_planet_flag = {
+			set_timed_carrier_flag = {
 				flag = has_lust_job_fast
 				days = 1
 			}
@@ -276,29 +376,36 @@ decision_lust_job_fast = {
 						has_active_building = building_sexual_energy_resource_center_2
 					}
 				}
-				change_variable = {
-					which = num_job_technician
-					value = planet.modifier:job_technician_add
+				if = {
+					limit = {
+						owner = { is_gestalt = no }
+					}
+					change_variable = {
+						which = num_job_technician
+						value = colony.modifier:job_technician_add
+					}
+					change_variable = {
+						which = num_job_farmer
+						value = colony.modifier:job_farmer_add
+					}
+					change_variable = {
+						which = num_job_miner
+						value = colony.modifier:job_miner_add
+					}
 				}
-				change_variable = {
-					which = num_job_technician_drone
-					value = planet.modifier:job_technician_drone_add
-				}
-				change_variable = {
-					which = num_job_farmer
-					value = planet.modifier:job_farmer_add
-				}
-				change_variable = {
-					which = num_job_agri_drone
-					value = planet.modifier:job_agri_drone_add
-				}
-				change_variable = {
-					which = num_job_miner
-					value = planet.modifier:job_miner_add
-				}
-				change_variable = {
-					which = num_job_mining_drone
-					value = planet.modifier:job_mining_drone_add
+				else = {
+					change_variable = {
+						which = num_job_technician_drone
+						value = colony.modifier:job_technician_drone_add
+					}
+					change_variable = {
+						which = num_job_agri_drone
+						value = colony.modifier:job_agri_drone_add
+					}
+					change_variable = {
+						which = num_job_mining_drone
+						value = colony.modifier:job_mining_drone_add
+					}
 				}
 			}
 			if = {
@@ -308,21 +415,28 @@ decision_lust_job_fast = {
 						has_active_building = building_sexual_industrial_facility_2
 					}
 				}
-				change_variable = {
-					which = num_job_foundry
-					value = planet.modifier:job_foundry_add
+				if = {
+					limit = {
+						owner = { is_gestalt = no }
+					}
+					change_variable = {
+						which = num_job_foundry
+						value = colony.modifier:job_foundry_add
+					}
+					change_variable = {
+						which = num_job_artisan
+						value = colony.modifier:job_artisan_add
+					}
 				}
-				change_variable = {
-					which = num_job_fabricator
-					value = planet.modifier:job_fabricator_add
-				}
-				change_variable = {
-					which = num_job_artisan
-					value = planet.modifier:job_artisan_add
-				}
-				change_variable = {
-					which = num_job_artisan_drone
-					value = planet.modifier:job_artisan_drone_add
+				else = {
+					change_variable = {
+						which = num_job_fabricator
+						value = colony.modifier:job_fabricator_add
+					}
+					change_variable = {
+						which = num_job_artisan_drone
+						value = colony.modifier:job_artisan_drone_add
+					}
 				}
 			}
 			if = {
@@ -334,35 +448,87 @@ decision_lust_job_fast = {
 				}
 				change_variable = {
 					which = num_job_bureaucrat
-					value = planet.modifier:job_bureaucrat_add
+					value = colony.modifier:job_bureaucrat_add
 				}
 				change_variable = {
 					which = num_job_trader
-					value = planet.modifier:job_trader_add
+					value = colony.modifier:job_trader_add
 				}
 				change_variable = {
 					which = num_job_physicist
-					value = planet.modifier:job_physicist_add
+					value = colony.modifier:job_physicist_add
 				}
 				change_variable = {
 					which = num_job_biologist
-					value = planet.modifier:job_biologist_add
+					value = colony.modifier:job_biologist_add
 				}
 				change_variable = {
 					which = num_job_engineer
-					value = planet.modifier:job_engineer_add
+					value = colony.modifier:job_engineer_add
 				}
 				change_variable = {
 					which = num_job_entertainer
-					value = planet.modifier:job_entertainer_add
+					value = colony.modifier:job_entertainer_add
 				}
 				change_variable = {
 					which = num_job_enforcer
-					value = planet.modifier:job_enforcer_add
+					value = colony.modifier:job_enforcer_add
+				}
+				change_variable = {
+					which = num_job_dystopian_enforcer
+					value = colony.modifier:job_dystopian_enforcer_add
 				}
 				change_variable = {
 					which = num_job_politician
-					value = planet.modifier:job_politician_add
+					value = colony.modifier:job_politician_add
+				}
+				change_variable = {
+					which = num_job_professor
+					value = colony.modifier:job_professor_add
+				}
+				change_variable = {
+					which = num_job_healthcare
+					value = colony.modifier:job_healthcare_add
+				}
+				if = {
+					limit = {
+						owner = {
+							is_twisted_experimenters_empire = yes
+						}
+					}
+					change_variable = {
+						which = num_job_test_subject
+						value = colony.modifier:job_test_subject_add
+					}
+					change_variable = {
+						which = num_job_experiment_engineer
+						value = colony.modifier:job_experiment_engineer_add
+					}
+				}
+				if = {
+					limit = {
+						has_toxic_baths_building = yes
+					}
+					change_variable = {
+						which = num_job_bath_attendant
+						value = colony.modifier:job_bath_attendant_add
+					}
+				}
+				if = {
+					limit = {
+						owner = {
+							has_origin = origin_forever_cruise
+							NOT = { has_country_flag = forever_cruise_over }
+						}
+					}
+					change_variable = {
+						which = num_job_cruise_passenger
+						value = colony.modifier:job_cruise_passenger_add
+					}
+					change_variable = {
+						which = num_job_cruise_crew_overseer
+						value = colony.modifier:job_cruise_crew_overseer_add
+					}
 				}
 			}
 			if = {
@@ -371,11 +537,11 @@ decision_lust_job_fast = {
 				}
 				change_variable = {
 					which = num_job_knight_commander
-					value = planet.modifier:job_knight_commander_add
+					value = colony.modifier:job_knight_commander_add
 				}
 				change_variable = {
 					which = num_job_knight
-					value = planet.modifier:job_knight_add
+					value = colony.modifier:job_knight_add
 				}
 			}
 			if = {
@@ -384,31 +550,75 @@ decision_lust_job_fast = {
 				}
 				change_variable = {
 					which = num_job_coordinator
-					value = planet.modifier:job_coordinator_add
+					value = colony.modifier:job_coordinator_add
 				}
 				change_variable = {
 					which = num_job_bio_trophy
-					value = planet.modifier:job_bio_trophy_add
+					value = colony.modifier:job_bio_trophy_add
 				}
 				change_variable = {
 					which = num_job_logistics_drone
-					value = planet.modifier:job_logistics_drone_add
+					value = colony.modifier:job_logistics_drone_add
 				}
 				change_variable = {
 					which = num_job_patrol_drone
-					value = planet.modifier:job_patrol_drone_add
+					value = colony.modifier:job_patrol_drone_add
 				}
 				change_variable = {
 					which = num_job_calculator_physicist
-					value = planet.modifier:job_calculator_physicist_add
+					value = colony.modifier:job_calculator_physicist_add
 				}
 				change_variable = {
 					which = num_job_calculator_biologist
-					value = planet.modifier:job_calculator_biologist_add
+					value = colony.modifier:job_calculator_biologist_add
 				}
 				change_variable = {
 					which = num_job_calculator_engineer
-					value = planet.modifier:job_calculator_engineer_add
+					value = colony.modifier:job_calculator_engineer_add
+				}
+				change_variable = {
+					which = num_job_spawning_drone
+					value = colony.modifier:job_spawning_drone_add
+				}
+				if = {
+					limit = {
+						owner = {
+							is_twisted_experimenters_empire = yes
+						}
+					}
+					change_variable = {
+						which = num_job_test_subject_drone
+						value = colony.modifier:job_test_subject_drone_add
+					}
+					change_variable = {
+						which = num_job_experiment_engineer_drone
+						value = colony.modifier:job_experiment_engineer_drone_add
+					}
+				}
+				if = {
+					limit = {
+						has_toxic_baths_building = yes
+					}
+					change_variable = {
+						which = num_job_bath_attendant_machine
+						value = colony.modifier:job_bath_attendant_machine_add
+					}
+				}
+				if = {
+					limit = {
+						owner = {
+							has_origin = origin_forever_cruise
+							NOT = { has_country_flag = forever_cruise_over }
+						}
+					}
+					change_variable = {
+						which = num_job_cruise_passenger
+						value = colony.modifier:job_cruise_passenger_add
+					}
+					change_variable = {
+						which = num_job_cruise_crew_overseer_drone
+						value = colony.modifier:job_cruise_crew_overseer_drone_add
+					}
 				}
 			}
 			if = {
@@ -420,11 +630,11 @@ decision_lust_job_fast = {
 				}
 				change_variable = {
 					which = num_job_soldier
-					value = planet.modifier:job_soldier_add
+					value = colony.modifier:job_soldier_add
 				}
 				change_variable = {
 					which = num_job_warrior_drone
-					value = planet.modifier:job_warrior_drone_add
+					value = colony.modifier:job_warrior_drone_add
 				}
 			}
 			if = {
@@ -433,32 +643,36 @@ decision_lust_job_fast = {
 				}
 				change_variable = {
 					which = num_job_augmentor
-					value = planet.modifier:job_augmentor_add
+					value = colony.modifier:job_augmentor_add
 				}
 				change_variable = {
 					which = num_job_augmentor_drone
-					value = planet.modifier:job_augmentor_drone_add
+					value = colony.modifier:job_augmentor_drone_add
 				}
 			}
 		}
 	}
-
+	
 	ai_weight = {
 		weight = 5
 	}
 
 }
 
-####虚境降临
+##虚境降临
 decision_shroud_coming = {
+	sound = MGHG_blowjob_short_2
 	resources = {
 		category = decisions
 		cost = {
 			influence = 50
-			lust_crystal = 10000
-			best_slaves = 1000
-			sr_dark_matter = 10
-			sr_lewd_princess = 1
+		}
+		cost = {
+			lust_crystal = 50
+			best_slaves = 5
+			sr_dark_matter = 0.05
+			sr_lewd_princess = 0.005
+			mult = value:lust_shroud_coming_cost
 		}
 	}
 	prerequisites = { tech_lust_subspace_stabilization }
@@ -474,28 +688,18 @@ decision_shroud_coming = {
 		}
 		NOR = {
 			is_planet_class = pc_shrouded
-			is_planet_class = pc_lust_shrouded
+			is_lust_shrouded_planet = yes
 		}
 	}
 	allow = {
 		OR = {
-			is_planet_class = pc_desert
-			is_planet_class = pc_arid
-			is_planet_class = pc_savannah
-			is_planet_class = pc_tropical
-			is_planet_class = pc_continental
-			is_planet_class = pc_ocean
-			is_planet_class = pc_tundra
-			is_planet_class = pc_arctic
-			is_planet_class = pc_alpine
-			is_planet_class = pc_gas_giant
-			is_planet_class = pc_molten
-			is_planet_class = pc_frozen
-			is_planet_class = pc_barren
-			is_planet_class = pc_barren_cold
-			is_planet_class = pc_toxic
+			habitable_planet = yes
+			is_planet_class = pc_hive
+			is_planet_class = pc_machine
+			is_planet_class = pc_nanotech
 			is_planet_class = pc_nuked
-			is_planet_class = pc_gaia
+			uninhabitable_regular_planet = yes
+			is_planet_class = pc_gas_giant
 		}
 	}
 	effect = {
@@ -537,12 +741,14 @@ decision_shroud_coming = {
 
 #情欲开拓
 decision_lust_shroud_coming = {
+	sound = MGHG_blowjob_short_3
 	resources = {
 		category = decisions
 		cost = {
-			unity = 2000
-			sr_lewd_princess = 4
-			sr_zro = 600
+			unity = 20
+			sr_lewd_princess = 0.025
+			sr_zro = 15
+			mult = value:lust_shroud_coming_cost
 		}
 	}
 	potential = {
@@ -562,7 +768,7 @@ decision_lust_shroud_coming = {
 		custom_tooltip = decision_lust_shroud_coming.tool
 		change_pc_lust_shrouded = yes
 	}
-
+	
 	ai_weight = {
 		weight = 0
 	}
@@ -572,6 +778,7 @@ decision_lust_shroud_coming = {
 #播撒泽珞
 decision_sow_zro = {
 	owned_planets_only = yes
+	sound = MGHG_short_1
 	resources = {
 		category = decisions
 		cost = {
@@ -581,21 +788,21 @@ decision_sow_zro = {
 		}
 	}
 	potential = {
-		is_planet_class = pc_lust_shrouded
+		is_lust_shrouded_planet = yes
 		owner = {
 			has_ascension_perk = ap_shroud_residents
 		}
 	}
 	allow = {
 		count_deposits = {
-			count <= planet.trigger:planet_size
+			count <= colony.trigger:planet_size
 			type = d_zro_seed
 		}
 	}
 	effect = {
 		add_deposit = d_zro_seed
 	}
-
+	
 	ai_weight = {
 		weight = 5
 	}
@@ -606,6 +813,7 @@ decision_sow_zro = {
 decision_sexual_energy_robotic_assimilation = {
 	owned_planets_only = yes
 	enactment_time = 360
+	sound = MGHG_blowjob_short_4
 	resources = {
 		category = decisions
 		cost = {
@@ -656,7 +864,7 @@ decision_sexual_energy_robotic_assimilation = {
 						}
 					}
 				}
-				weighted_random_owned_pop_group = {
+				random_owned_pop_group = {
 					limit = {
 						is_sapient = yes
 						species = {
@@ -718,13 +926,15 @@ decision_sexual_energy_robotic_assimilation = {
 			}
 		}
 	}
-
+	
 	ai_weight = {
 		weight = 10
 	}
 }
 
 decision_sexual_energy_robotic_assimilation_country = {
+	sound = MGHG_blowjob_short_1
+	icon = decision_sexual_energy_robotic_assimilation
 	owned_planets_only = yes
 	enactment_time = 360
 	resources = {
@@ -840,7 +1050,7 @@ decision_sexual_energy_robotic_assimilation_country = {
 			}
 		}
 	}
-
+	
 	ai_weight = {
 		weight = 10
 	}
@@ -850,6 +1060,7 @@ decision_sexual_energy_robotic_assimilation_country = {
 decision_lewd_princess_computer = {
 	owned_planets_only = yes
 	enactment_time = 360
+	sound = MGHG_blowjob_short_2
 	resources = {
 		category = decisions
 		cost = {
@@ -866,11 +1077,11 @@ decision_lewd_princess_computer = {
 	}
 	allow= {
 		OR = {
+			is_planet_class = pc_ark
 			is_planet_class = pc_machine
 			is_planet_class = pc_city
 			is_planet_class = pc_ringworld_habitable
 		}
-
 	}
 	effect = {
 		add_deposit = d_lewd_princess_computer
@@ -883,6 +1094,7 @@ decision_lewd_princess_computer = {
 #AI研究淫能结晶
 decision_research_lust_crystal = {
 	owned_planets_only = yes
+	sound = MGHG_short_2
 	potential = {
 		owner = {
 			is_ai = yes
@@ -903,7 +1115,7 @@ decision_research_lust_crystal = {
 			}
 		}
 	}
-
+	
 	ai_weight = {
 		weight = 1000
 		modifier = {
@@ -922,6 +1134,7 @@ decision_research_lust_crystal = {
 #AI享用极品性奴
 decision_research_best_slaves = {
 	owned_planets_only = yes
+	sound = MGHG_short_3
 	potential = {
 		owner = {
 			is_monster_girl = no
@@ -941,7 +1154,7 @@ decision_research_best_slaves = {
 			}
 		}
 	}
-
+	
 	ai_weight = {
 		weight = 1000
 		modifier = {
@@ -960,6 +1173,7 @@ decision_research_best_slaves = {
 #AI享用处子淫姬
 decision_research_lewd_princess = {
 	owned_planets_only = yes
+	sound = MGHG_short_4
 	potential = {
 		owner = {
 			is_monster_girl = no
@@ -982,7 +1196,7 @@ decision_research_lewd_princess = {
 			}
 		}
 	}
-
+	
 	ai_weight = {
 		weight = 1000
 		modifier = {
@@ -1002,6 +1216,7 @@ decision_research_lewd_princess = {
 decision_Gynoid_module = {
 	owned_planets_only = yes
 	enactment_time = 360
+	sound = MGHG_blowjob_short_3
 	prerequisites = {
 		tech_cell_synthetic_worker
 	}
@@ -1151,13 +1366,15 @@ decision_Gynoid_module = {
 			}
 		}
 	}
-
+	
 	ai_weight = {
 		weight = 10
 	}
 }
 
 decision_Gynoid_module_country = {
+	sound = MGHG_blowjob_short_4
+	icon = decision_Gynoid_module
 	owned_planets_only = yes
 	enactment_time = 360
 	prerequisites = {
@@ -1312,7 +1529,7 @@ decision_Gynoid_module_country = {
 			}
 		}
 	}
-
+	
 	ai_weight = {
 		weight = 10
 	}
@@ -1322,6 +1539,7 @@ decision_Gynoid_module_country = {
 decision_monster_girl_gene_express = {
 	owned_planets_only = yes
 	enactment_time = 360
+	sound = MGHG_blowjob_short_1
 	potential = {
 		owner = {
 			is_monster_girl = yes
@@ -1332,6 +1550,10 @@ decision_monster_girl_gene_express = {
 		any_owned_pop_group = {
 			has_trait = trait_sexual_energy_affinity
 			NOT = { has_trait = trait_dickman }
+			NAND = {
+				is_species_class = SAINT
+				has_trait = trait_empress_blessing
+			}
 			OR = {
 				is_enslaved = no
 				owner = {
@@ -1443,10 +1665,32 @@ decision_monster_girl_gene_express = {
 							}
 						}
 					}
-					gene_express_to_dragon = {
+					gene_express_to_elf = {
 						weighted_random_owned_pop_group = {
 							limit = {
 								is_species_class = ELF_GIRL
+								is_sapient = yes
+							}
+							species = {
+								save_event_target_as = monster_girl_gene_express_species
+							}
+						}
+					}
+					gene_express_to_fox = {
+						weighted_random_owned_pop_group = {
+							limit = {
+								is_species_class = FOX
+								is_sapient = yes
+							}
+							species = {
+								save_event_target_as = monster_girl_gene_express_species
+							}
+						}
+					}
+					gene_express_to_alraune = {
+						weighted_random_owned_pop_group = {
+							limit = {
+								is_species_class = ALRAUNE
 								is_sapient = yes
 							}
 							species = {
@@ -1476,6 +1720,39 @@ decision_monster_girl_gene_express = {
 							}
 						}
 					}
+					gene_express_to_Azur_Lane_R_girl = {
+						weighted_random_owned_pop_group = {
+							limit = {
+								is_species_class = Azur_Lane_R
+								is_sapient = yes
+							}
+							species = {
+								save_event_target_as = monster_girl_gene_express_species
+							}
+						}
+					}
+					gene_express_to_Azur_Lane_k_girl = {
+						weighted_random_owned_pop_group = {
+							limit = {
+								is_species_class = Azur_Lane_k
+								is_sapient = yes
+							}
+							species = {
+								save_event_target_as = monster_girl_gene_express_species
+							}
+						}
+					}
+					gene_express_to_Azur_Lane_camp_k_girl = {
+						weighted_random_owned_pop_group = {
+							limit = {
+								is_species_class = Azur_Lane_camp_k
+								is_sapient = yes
+							}
+							species = {
+								save_event_target_as = monster_girl_gene_express_species
+							}
+						}
+					}
 					default = {
 						owner_main_species = {
 							save_event_target_as = monster_girl_gene_express_species
@@ -1493,6 +1770,10 @@ decision_monster_girl_gene_express = {
 					limit = {
 						has_trait = trait_sexual_energy_affinity
 						NOT = { has_trait = trait_dickman }
+						NAND = {
+							is_species_class = SAINT
+							has_trait = trait_empress_blessing
+						}
 					}
 					change_species = event_target:monster_girl_gene_express_species
 				}
@@ -1502,7 +1783,11 @@ decision_monster_girl_gene_express = {
 					limit = {
 						has_trait = trait_sexual_energy_affinity
 						NOT = { has_trait = trait_dickman }
-						NOT = { is_pop_category = slave }
+						NAND = {
+							is_species_class = SAINT
+							has_trait = trait_empress_blessing
+						}
+						is_enslaved = no
 					}
 					change_species = event_target:monster_girl_gene_express_species
 				}
@@ -1512,6 +1797,11 @@ decision_monster_girl_gene_express = {
 					limit = {
 						species = {
 							is_monster_girl = no
+							NOT = { has_trait = trait_dickman }
+							NAND = {
+								is_species_class = SAINT
+								has_trait = trait_empress_blessing
+							}
 						}
 						NOR = {
 							is_leader_tier = leader_tier_legendary
@@ -1524,13 +1814,15 @@ decision_monster_girl_gene_express = {
 			}
 		}
 	}
-
+	
 	ai_weight = {
 		weight = 10
 	}
 }
 
 decision_monster_girl_gene_express_country = {
+	sound = MGHG_blowjob_short_2
+	icon = decision_monster_girl_gene_express
 	owned_planets_only = yes
 	enactment_time = 360
 	potential = {
@@ -1667,10 +1959,65 @@ decision_monster_girl_gene_express_country = {
 							}
 						}
 					}
+					gene_express_to_fox = {
+						weighted_random_owned_pop_group = {
+							limit = {
+								is_species_class = FOX
+								is_sapient = yes
+							}
+							species = {
+								save_event_target_as = monster_girl_gene_express_species
+							}
+						}
+					}
+					gene_express_to_alraune = {
+						weighted_random_owned_pop_group = {
+							limit = {
+								is_species_class = ALRAUNE
+								is_sapient = yes
+							}
+							species = {
+								save_event_target_as = monster_girl_gene_express_species
+							}
+						}
+					}
 					gene_express_to_golem = {
 						weighted_random_owned_pop_group = {
 							limit = {
 								is_species_class = GOLEM
+								is_sapient = yes
+							}
+							species = {
+								save_event_target_as = monster_girl_gene_express_species
+							}
+						}
+					}
+					gene_express_to_Azur_Lane_R_girl = {
+						weighted_random_owned_pop_group = {
+							limit = {
+								is_species_class = Azur_Lane_R
+								is_sapient = yes
+							}
+							species = {
+								save_event_target_as = monster_girl_gene_express_species
+							}
+						}
+					}
+					gene_express_to_Azur_Lane_k_girl = {
+						weighted_random_owned_pop_group = {
+							limit = {
+								is_species_class = Azur_Lane_k
+								is_sapient = yes
+							}
+							species = {
+								save_event_target_as = monster_girl_gene_express_species
+							}
+						}
+					}
+					gene_express_to_Azur_Lane_camp_k_girl = {
+						weighted_random_owned_pop_group = {
+							limit = {
+								is_species_class = Azur_Lane_camp_k
 								is_sapient = yes
 							}
 							species = {
@@ -1701,7 +2048,7 @@ decision_monster_girl_gene_express_country = {
 						limit = {
 							has_trait = trait_sexual_energy_affinity
 							NOT = { has_trait = trait_dickman }
-							NOT = { is_pop_category = slave }
+							is_enslaved = no
 						}
 						change_species = event_target:monster_girl_gene_express_species
 					}
@@ -1722,7 +2069,7 @@ decision_monster_girl_gene_express_country = {
 			}
 		}
 	}
-
+	
 	ai_weight = {
 		weight = 10
 	}
@@ -1732,6 +2079,7 @@ decision_monster_girl_gene_express_country = {
 decision_build_sexual_energy_database = {
 	owned_planets_only = yes
 	enactment_time = 90
+	sound = MGHG_blowjob_short_3
 	prerequisites = {
 		tech_sex_neural_network_algorithm
 	}
@@ -1760,6 +2108,8 @@ decision_build_sexual_energy_database = {
 
 #移除淫能数据库
 decision_remove_sexual_energy_database = {
+	sound = MGHG_blowjob_short_4
+	icon = decision_build_sexual_energy_database
 	owned_planets_only = yes
 	enactment_time = 90
 	potential = {
@@ -1796,6 +2146,7 @@ decision_remove_sexual_energy_database = {
 decision_lamia_Gynoid_module = {
 	owned_planets_only = yes
 	enactment_time = 120
+	sound = MGHG_blowjob_short_1
 	prerequisites = {
 		tech_synthetic_lamia
 	}
@@ -1830,7 +2181,7 @@ decision_lamia_Gynoid_module = {
 			}
 		}
 	}
-
+	
 	ai_weight = {
 		weight = 10
 	}
@@ -1839,6 +2190,7 @@ decision_lamia_Gynoid_module = {
 decision_angel_Gynoid_module = {
 	owned_planets_only = yes
 	enactment_time = 120
+	sound = MGHG_blowjob_short_2
 	prerequisites = {
 		tech_synthetic_angel
 	}
@@ -1871,7 +2223,7 @@ decision_angel_Gynoid_module = {
 			}
 		}
 	}
-
+	
 	ai_weight = {
 		weight = 10
 	}
@@ -1880,6 +2232,7 @@ decision_angel_Gynoid_module = {
 decision_slime_Gynoid_module = {
 	owned_planets_only = yes
 	enactment_time = 120
+	sound = MGHG_blowjob_short_3
 	prerequisites = {
 		tech_synthetic_slime
 	}
@@ -1912,7 +2265,7 @@ decision_slime_Gynoid_module = {
 			}
 		}
 	}
-
+	
 	ai_weight = {
 		weight = 10
 	}
@@ -1922,8 +2275,10 @@ decision_slime_Gynoid_module = {
 decision_upload_lewd_princess = {
 	owned_planets_only = yes
 	enactment_time = 30
+	sound = MGHG_blowjob_short_4
 	potential = {
 		is_capital = yes
+		exists = owner
 		owner = {
 			is_gestalt = yes
 			has_lewd_princess_tech = yes
@@ -2141,6 +2496,7 @@ decision_upload_lewd_princess = {
 decision_The_Embrace = {
 	owned_planets_only = yes
 	enactment_time = 145
+	sound = MGHG_blowjob_short_1
 	resources = {
 		category = decisions
 		cost = {
@@ -2151,14 +2507,20 @@ decision_The_Embrace = {
 	}
 	potential = {
 		owner = {
-			is_species_class = VAMPIRE
+			is_monster_girl_species = {
+				SPECIES = VAMPIRE
+			}
 		}
 	}
 	prerequisites = {
 		tech_lust_powerer_gene_analysis
 	}
 	show_tech_unlock_if = {
-		is_species_class = VAMPIRE
+		owner = {
+			is_monster_girl_species = {
+				SPECIES = VAMPIRE
+			}
+		}
 	}
 	allow = {
 		any_owned_pop_group = {
@@ -2202,6 +2564,7 @@ decision_The_Embrace = {
 
 decision_fabricated_book_22 = {
 	owned_planets_only = yes
+	sound = MGHG_short_1
 	resources = {
 		category = decisions
 		cost = {
@@ -2217,7 +2580,7 @@ decision_fabricated_book_22 = {
 	}
 	effect = {
 		custom_tooltip = decision_fabricated_book_22.tool
-
+		
 		owner = {
 			add_resource = {
 				unity = 10
@@ -2231,6 +2594,7 @@ decision_fabricated_book_22 = {
 
 decision_fabricated_book_24 = {
 	owned_planets_only = yes
+	sound = MGHG_short_2
 	resources = {
 		category = decisions
 		cost = {
@@ -2246,7 +2610,6 @@ decision_fabricated_book_24 = {
 	}
 	effect = {
 		custom_tooltip = decision_fabricated_book_24.tool
-
 		owner = {
 			every_owned_pop_group = {
 				if = {
@@ -2257,20 +2620,12 @@ decision_fabricated_book_24 = {
 					}
 					change_species = owner_main_species
 				}
-				if = {
-					limit = {
-						NOT = {
-							pop_group_has_ethic = ethic_spiritualist
-						}
-					}
-					pop_change_ethic = {
-						ethic = ethic_spiritualist
-						percentage = 1
-					}
+				pop_group_set_ethic = {
+					ETHIC = spiritualist
 				}
 			}
 			remove_country_flag = fabricated_book_24
-			every_owned_planet = {
+			every_owned_colony = {
 				add_planet_devastation = -100
 				repair_all_buildings = yes
 			}
@@ -2281,6 +2636,7 @@ decision_fabricated_book_24 = {
 
 decision_fabricated_book_25 = {
 	owned_planets_only = yes
+	sound = MGHG_short_3
 	resources = {
 		category = decisions
 		cost = {
@@ -2295,7 +2651,7 @@ decision_fabricated_book_25 = {
 	}
 	effect = {
 		custom_tooltip = decision_fabricated_book_25.tool
-
+		
 		owner = {
 			remove_country_flag = fabricated_book_25
 			if = {
@@ -2305,51 +2661,23 @@ decision_fabricated_book_25 = {
 				if = {
 					limit = {
 						has_technology = tech_lust_grinder
-						country_use_lewd_princess = yes
+						country_use_sr_lewd_princess = yes
 					}
-					root.solar_system = {
-						create_fleet = {
-							effect = {
-								set_owner = root.owner
-								while = {
-									count = 80
-									create_ship = {
-										name = "NAME_Fucking_spear"
-										design = "NAME_Fucking_spear5"
-									}
-								}
-								set_location = {
-									target = root
-									distance = 10
-									angle = random
-								}
-							}
-						}
+					create_decision_ship = {
+						NAME = NAME_Fucking_spear
+						DESIGN = NAME_Fucking_spear5
+						NUM = 80
 					}
 				}
 				else_if = {
 					limit = {
-						country_use_lewd_princess = yes
+						country_use_sr_lewd_princess = yes
 						has_technology = tech_battleships
 					}
-					root.solar_system = {
-						create_fleet = {
-							effect = {
-								set_owner = root.owner
-								while = {
-									count = 20
-									create_ship = {
-										name = "NAME_Fucking_spear"
-										design = "NAME_Fucking_spear5"
-									}
-								}
-								set_location = {
-									target = root
-									distance = 10
-									angle = random
-								}
-							}
-						}
+					create_decision_ship = {
+						NAME = NAME_Fucking_spear
+						DESIGN = NAME_Fucking_spear5
+						NUM = 20
 					}
 				}
 				else_if = {
@@ -2357,93 +2685,37 @@ decision_fabricated_book_25 = {
 						country_use_best_slaves = yes
 						has_technology = tech_cruisers
 					}
-					root.solar_system = {
-						create_fleet = {
-							effect = {
-								set_owner = root.owner
-								while = {
-									count = 20
-									create_ship = {
-										name = "NAME_Fucking_spear"
-										design = "NAME_Fucking_spear4"
-									}
-								}
-								set_location = {
-									target = root
-									distance = 10
-									angle = random
-								}
-							}
-						}
+					create_decision_ship = {
+						NAME = NAME_Fucking_spear
+						DESIGN = NAME_Fucking_spear4
+						NUM = 20
 					}
 				}
 				else_if = {
 					limit = {
 						has_technology = tech_destroyers
 					}
-					root.solar_system = {
-						create_fleet = {
-							effect = {
-								set_owner = root.owner
-								while = {
-									count = 20
-									create_ship = {
-										name = "NAME_Fucking_spear"
-										design = "NAME_Fucking_spear3"
-									}
-								}
-								set_location = {
-									target = root
-									distance = 10
-									angle = random
-								}
-							}
-						}
+					create_decision_ship = {
+						NAME = NAME_Fucking_spear
+						DESIGN = NAME_Fucking_spear3
+						NUM = 20
 					}
 				}
 				else_if = {
 					limit = {
 						has_technology = tech_corvettes
 					}
-					root.solar_system = {
-						create_fleet = {
-							effect = {
-								set_owner = root.owner
-								while = {
-									count = 20
-									create_ship = {
-										name = "NAME_Fucking_spear"
-										design = "NAME_Fucking_spear2"
-									}
-								}
-								set_location = {
-									target = root
-									distance = 10
-									angle = random
-								}
-							}
-						}
+					create_decision_ship = {
+						NAME = NAME_Fucking_spear
+						DESIGN = NAME_Fucking_spear2
+						NUM = 20
 					}
 				}
 				else = {
-					root.solar_system = {
-						create_fleet = {
-							effect = {
-								set_owner = root.owner
-								while = {
-									count = 20
-									create_ship = {
-										name = "NAME_Fucking_spear"
-										design = "NAME_Fucking_spear1"
-									}
-								}
-								set_location = {
-									target = root
-									distance = 10
-									angle = random
-								}
-							}
-						}
+					create_decision_ship = {
+						NAME = NAME_Fucking_spear
+						DESIGN = NAME_Fucking_spear1
+						NUM = 20
 					}
 				}
 			}
@@ -2451,51 +2723,24 @@ decision_fabricated_book_25 = {
 				if = {
 					limit = {
 						has_technology = tech_lust_grinder_bio
-						country_use_lewd_princess = yes
+						country_use_sr_lewd_princess = yes
 					}
-					root.solar_system = {
-						create_fleet = {
-							effect = {
-								set_owner = root.owner
-								while = {
-									count = 80
-									create_ship = {
-										name = "NAME_Fucking_spear"
-										design = "NAME_Fucking_spear5_bio"
-									}
-								}
-								set_location = {
-									target = root
-									distance = 10
-									angle = random
-								}
-							}
-						}
+					create_decision_ship = {
+						NAME = NAME_Fucking_spear
+						DESIGN = NAME_Fucking_spear5_bio
+						NUM = 80
 					}
 				}
 				else_if = {
 					limit = {
-						country_use_lewd_princess = yes
+						country_use_sr_lewd_princess = yes
 						has_technology = tech_stingers
 					}
-					root.solar_system = {
-						create_fleet = {
-							effect = {
-								set_owner = root.owner
-								while = {
-									count = 20
-									create_ship = {
-										name = "NAME_Fucking_spear"
-										design = "NAME_Fucking_spear5_bio"
-									}
-								}
-								set_location = {
-									target = root
-									distance = 10
-									angle = random
-								}
-							}
-						}
+					create_decision_ship = {
+						NAME = NAME_Fucking_spear
+						DESIGN = NAME_Fucking_spear5_bio
+						NUM = 20
+						GROWTH_STAGE = 3
 					}
 				}
 				else_if = {
@@ -2503,93 +2748,41 @@ decision_fabricated_book_25 = {
 						country_use_best_slaves = yes
 						has_technology = tech_harbingers
 					}
-					root.solar_system = {
-						create_fleet = {
-							effect = {
-								set_owner = root.owner
-								while = {
-									count = 20
-									create_ship = {
-										name = "NAME_Fucking_spear"
-										design = "NAME_Fucking_spear4_bio"
-									}
-								}
-								set_location = {
-									target = root
-									distance = 10
-									angle = random
-								}
-							}
-						}
+					create_decision_ship = {
+						NAME = NAME_Fucking_spear
+						DESIGN = NAME_Fucking_spear4_bio
+						NUM = 20
+						GROWTH_STAGE = 3
 					}
 				}
 				else_if = {
 					limit = {
 						has_technology = tech_weavers
 					}
-					root.solar_system = {
-						create_fleet = {
-							effect = {
-								set_owner = root.owner
-								while = {
-									count = 20
-									create_ship = {
-										name = "NAME_Fucking_spear"
-										design = "NAME_Fucking_spear3_bio"
-									}
-								}
-								set_location = {
-									target = root
-									distance = 10
-									angle = random
-								}
-							}
-						}
+					create_decision_ship = {
+						NAME = NAME_Fucking_spear
+						DESIGN = NAME_Fucking_spear3_bio
+						NUM = 20
+						GROWTH_STAGE = 3
 					}
 				}
 				else_if = {
 					limit = {
 						has_technology = tech_maulers
 					}
-					root.solar_system = {
-						create_fleet = {
-							effect = {
-								set_owner = root.owner
-								while = {
-									count = 20
-									create_ship = {
-										name = "NAME_Fucking_spear"
-										design = "NAME_Fucking_spear2_bio"
-									}
-								}
-								set_location = {
-									target = root
-									distance = 10
-									angle = random
-								}
-							}
-						}
+					create_decision_ship = {
+						NAME = NAME_Fucking_spear
+						DESIGN = NAME_Fucking_spear2_bio
+						NUM = 20
+						GROWTH_STAGE = 3
 					}
 				}
 				else = {
-					root.solar_system = {
-						create_fleet = {
-							effect = {
-								set_owner = root.owner
-								while = {
-									count = 20
-									create_ship = {
-										name = "NAME_Fucking_spear"
-										design = "NAME_Fucking_spear1_bio"
-									}
-								}
-								set_location = {
-									target = root
-									distance = 10
-									angle = random
-								}
-							}
-						}
+					create_decision_ship = {
+						NAME = NAME_Fucking_spear
+						DESIGN = NAME_Fucking_spear1_bio
+						NUM = 20
+						GROWTH_STAGE = 3
 					}
 				}
 			}
@@ -2599,6 +2792,7 @@ decision_fabricated_book_25 = {
 
 decision_fabricated_book_26 = {
 	owned_planets_only = yes
+	sound = MGHG_short_4
 	resources = {
 		category = decisions
 		cost = {
@@ -2623,6 +2817,7 @@ decision_fabricated_book_26 = {
 }
 
 decision_fabricated_book_27 = {
+	sound = MGHG_short_1
 	resources = {
 		category = decisions
 		cost = {
@@ -2656,6 +2851,7 @@ decision_fabricated_book_27 = {
 
 decision_fabricated_book_28 = {
 	owned_planets_only = yes
+	sound = MGHG_short_2
 	resources = {
 		category = decisions
 		cost = {
@@ -2684,6 +2880,7 @@ decision_fabricated_book_28 = {
 
 decision_fabricated_book_34 = {
 	owned_planets_only = yes
+	sound = MGHG_short_3
 	resources = {
 		category = decisions
 		cost = {
@@ -2721,7 +2918,7 @@ decision_fabricated_book_34 = {
 	effect = {
 		owner = {
 			remove_country_flag = fabricated_book_34
-			every_owned_planet = {
+			every_owned_colony = {
 				create_pop_group = {
 					species = owner_main_species
 					size = 7777
@@ -2732,6 +2929,7 @@ decision_fabricated_book_34 = {
 }
 
 decision_fabricated_book_35 = {
+	sound = MGHG_short_4
 	resources = {
 		category = decisions
 		cost = {
@@ -2747,8 +2945,7 @@ decision_fabricated_book_35 = {
 			has_relic = r_fabricated_book
 			has_country_flag = fabricated_book_35
 		}
-		NOT = { exists = owner }
-		is_star = yes
+		is_star = no
 	}
 	allow = {
 		custom_tooltip = {
@@ -2767,22 +2964,7 @@ decision_fabricated_book_35 = {
 		}
 		custom_tooltip = {
 			fail_text = "requires_no_binary_trinary"
-			NOR = {
-				is_star_class = sc_binary_1
-				is_star_class = sc_binary_2
-				is_star_class = sc_binary_3
-				is_star_class = sc_binary_4
-				is_star_class = sc_binary_5
-				is_star_class = sc_binary_6
-				is_star_class = sc_binary_7
-				is_star_class = sc_binary_8
-				is_star_class = sc_binary_9
-				is_star_class = sc_binary_10
-				is_star_class = sc_trinary_1
-				is_star_class = sc_trinary_2
-				is_star_class = sc_trinary_3
-				is_star_class = sc_trinary_4
-			}
+			is_multiple_star = no
 		}
 		custom_tooltip = {
 			fail_text = "requires_no_existing_megastructure"
@@ -2800,13 +2982,14 @@ decision_fabricated_book_35 = {
 		}
 	}
 	effect = {
+		custom_tooltip = decision_fabricated_book_35.tool
 		from = {
 			remove_country_flag = fabricated_book_35
 		}
 		hidden_effect = {
 			solar_system = {
 				this.star = {
-					set_planet_flag = has_megastructure
+					set_carrier_flag = has_megastructure
 				}
 				every_system_planet = {
 					limit = { is_star = no }
@@ -2843,7 +3026,7 @@ decision_fabricated_book_35 = {
 							surveyor = from
 						}
 						set_all_comms_surveyed = yes
-						set_planet_flag = megastructure
+						set_carrier_flag = megastructure
 					}
 				}
 				spawn_planet = {
@@ -2861,7 +3044,7 @@ decision_fabricated_book_35 = {
 							surveyor = FROM
 						}
 						set_all_comms_surveyed = yes
-						set_planet_flag = megastructure
+						set_carrier_flag = megastructure
 					}
 				}
 				spawn_planet = {
@@ -2882,7 +3065,7 @@ decision_fabricated_book_35 = {
 						set_all_comms_surveyed = yes
 						clear_blockers = yes
 						trigger_megastructure_icon = yes
-						set_planet_flag = megastructure
+						set_carrier_flag = megastructure
 					}
 				}
 				remove_megastructure = event_target:ring_section
@@ -2915,7 +3098,7 @@ decision_fabricated_book_35 = {
 							surveyor = from
 						}
 						set_all_comms_surveyed = yes
-						set_planet_flag = megastructure
+						set_carrier_flag = megastructure
 					}
 				}
 				spawn_planet = {
@@ -2933,7 +3116,7 @@ decision_fabricated_book_35 = {
 							surveyor = FROM
 						}
 						set_all_comms_surveyed = yes
-						set_planet_flag = megastructure
+						set_carrier_flag = megastructure
 					}
 				}
 				spawn_planet = {
@@ -2954,7 +3137,7 @@ decision_fabricated_book_35 = {
 						set_all_comms_surveyed = yes
 						clear_blockers = yes
 						trigger_megastructure_icon = yes
-						set_planet_flag = megastructure
+						set_carrier_flag = megastructure
 					}
 				}
 				remove_megastructure = event_target:ring_section
@@ -2987,7 +3170,7 @@ decision_fabricated_book_35 = {
 							surveyor = from
 						}
 						set_all_comms_surveyed = yes
-						set_planet_flag = megastructure
+						set_carrier_flag = megastructure
 					}
 				}
 				spawn_planet = {
@@ -3005,7 +3188,7 @@ decision_fabricated_book_35 = {
 							surveyor = FROM
 						}
 						set_all_comms_surveyed = yes
-						set_planet_flag = megastructure
+						set_carrier_flag = megastructure
 					}
 				}
 				spawn_planet = {
@@ -3026,7 +3209,7 @@ decision_fabricated_book_35 = {
 						set_all_comms_surveyed = yes
 						clear_blockers = yes
 						trigger_megastructure_icon = yes
-						set_planet_flag = megastructure
+						set_carrier_flag = megastructure
 					}
 				}
 				remove_megastructure = event_target:ring_section
@@ -3059,7 +3242,7 @@ decision_fabricated_book_35 = {
 							surveyor = from
 						}
 						set_all_comms_surveyed = yes
-						set_planet_flag = megastructure
+						set_carrier_flag = megastructure
 					}
 				}
 				spawn_planet = {
@@ -3077,7 +3260,7 @@ decision_fabricated_book_35 = {
 							surveyor = FROM
 						}
 						set_all_comms_surveyed = yes
-						set_planet_flag = megastructure
+						set_carrier_flag = megastructure
 					}
 				}
 				spawn_planet = {
@@ -3098,7 +3281,7 @@ decision_fabricated_book_35 = {
 						set_all_comms_surveyed = yes
 						clear_blockers = yes
 						trigger_megastructure_icon = yes
-						set_planet_flag = megastructure
+						set_carrier_flag = megastructure
 					}
 				}
 				remove_megastructure = event_target:ring_section
@@ -3109,6 +3292,7 @@ decision_fabricated_book_35 = {
 
 decision_fabricated_book_36 = {
 	owned_planets_only = yes
+	sound = MGHG_short_1
 	resources = {
 		category = decisions
 		cost = {
@@ -3136,7 +3320,7 @@ decision_fabricated_book_36 = {
 					}
 					set_variable = {
 						which = fabricated_book_36
-						value = root.trigger:pop_amount
+						value = root.trigger:pop_amount 
 					}
 					add_modifier = {
 						modifier = fabricated_book_36
@@ -3146,7 +3330,7 @@ decision_fabricated_book_36 = {
 				else = {
 					change_variable = {
 						which = fabricated_book_36
-						value = root.trigger:pop_amount
+						value = root.trigger:pop_amount 
 					}
 					remove_modifier = fabricated_book_36
 					add_modifier = {
@@ -3164,6 +3348,7 @@ decision_fabricated_book_36 = {
 
 decision_fabricated_book_37 = {
 	owned_planets_only = yes
+	sound = MGHG_short_2
 	resources = {
 		category = decisions
 		cost = {
@@ -3181,7 +3366,7 @@ decision_fabricated_book_37 = {
 		custom_tooltip = decision_fabricated_book_37.tool
 		hidden_effect = {
 			owner = {
-				every_owned_planet = {
+				every_owned_colony = {
 					set_variable = {
 						which = ini_pop_amount
 						value = trigger:pop_amount
@@ -3222,6 +3407,7 @@ decision_fabricated_book_37 = {
 
 decision_fabricated_book_38 = {
 	owned_planets_only = yes
+	sound = MGHG_short_3
 	resources = {
 		category = decisions
 		cost = {
@@ -3260,9 +3446,11 @@ decision_fabricated_book_38 = {
 					OR = {
 						is_country_type = default
 						is_country_type = fallen_empire
+						is_country_type = awakened_fallen_empire
 					}
+					is_fallen_empire_saint = no
 				}
-				every_owned_planet = {
+				every_owned_colony = {
 					solar_system = {
 						starbase = {
 							set_owner = from
@@ -3302,6 +3490,7 @@ decision_fabricated_book_38 = {
 
 decision_fabricated_book_39 = {
 	owned_planets_only = yes
+	sound = MGHG_short_4
 	resources = {
 		category = decisions
 		cost = {
@@ -3329,7 +3518,7 @@ decision_fabricated_book_39 = {
 					}
 					set_variable = {
 						which = fabricated_book_39
-						value = root.trigger:pop_amount
+						value = root.trigger:pop_amount 
 					}
 					add_modifier = {
 						modifier = fabricated_book_39
@@ -3339,7 +3528,7 @@ decision_fabricated_book_39 = {
 				else = {
 					change_variable = {
 						which = fabricated_book_39
-						value = root.trigger:pop_amount
+						value = root.trigger:pop_amount 
 					}
 					remove_modifier = fabricated_book_39
 					add_modifier = {
@@ -3357,6 +3546,7 @@ decision_fabricated_book_39 = {
 
 decision_fabricated_book_41 = {
 	owned_planets_only = yes
+	sound = MGHG_short_1
 	resources = {
 		category = decisions
 		cost = {
@@ -3379,12 +3569,12 @@ decision_fabricated_book_41 = {
 				set_global_flag = end_of_the_cycle
 				set_country_flag = has_shroud_patron
 				set_country_flag = covenant_end_of_the_cycle
-				every_owned_planet = {
+				every_owned_colony = {
 					limit = { NOT = { has_modifier = covenant_shroud_marked } }
 					add_modifier = { modifier = covenant_shroud_marked days = -1 }
 				}
 				every_subject = {
-					every_owned_planet = {
+					every_owned_colony = {
 						limit = { NOT = { has_modifier = covenant_shroud_marked } }
 						add_modifier = { modifier = covenant_shroud_marked days = -1 }
 					}
@@ -3399,8 +3589,27 @@ decision_fabricated_book_41 = {
 				}
 			}
 			remove_country_flag = fabricated_book_41
+			give_technology = {
+				tech = tech_psi_jump_drive_1
+			}
+			give_technology = {
+				tech = tech_psionic_shield
+			}
+			give_technology = {
+				tech = tech_psionic_bombers
+			}
+			give_technology = {
+				tech = tech_psionic_lightning
+			}
+			give_technology = {
+				tech = tech_psionic_disruptor
+			}
+			give_technology = {
+				tech = tech_zro_launcher
+			}
 		}
 		solar_system = {
+			set_star_class = sc_black_hole
 			if = {
 				limit = {
 					any_country = {
@@ -3536,6 +3745,7 @@ decision_fabricated_book_41 = {
 decision_sexual_energy_diffusion = {
 	owned_planets_only = yes
 	enactment_time = 30
+	sound = MGHG_blowjob_short_2
 	resources = {
 		category = decisions
 		cost = {
@@ -3592,328 +3802,10 @@ decision_sexual_energy_diffusion = {
 	}
 }
 
-#教化堕天使
-decision_educate_fallen_angels = {
-	owned_planets_only = yes
-	enactment_time = 360
-	resources = {
-		category = decisions
-		cost = {
-			unity = 200
-		}
-	}
-	potential = {
-		owner = {
-			is_monster_girl = yes
-			NOT = {
-				is_monster_girl_species = {
-					SPECIES = ANGEL_F
-				}
-			}
-			is_spiritualist = yes
-			any_owned_pop_group = {
-				is_species_class = ANGEL_F
-			}
-		}
-		is_capital = yes
-	}
-	allow = {
-		owner = {
-			OR = {
-				any_owned_pop_group = {
-					is_species_class = ANGEL_F
-					pop_group_has_ethic = ethic_spiritualist
-				}
-				any_owned_leader = {
-					species = {
-						is_species_class = ANGEL_F
-					}
-					has_ethic = ethic_spiritualist
-					hidden_trigger = {
-						NOR = {
-							is_leader_tier = leader_tier_renowned
-							is_leader_tier = leader_tier_legendary
-						}
-					}
-				}
-			}
-		}
-	}
-	effect = {
-		custom_tooltip = decision_educate_fallen_angels_tool
-		hidden_effect = {
-			owner = {
-				every_owned_pop_group = {
-					limit = {
-						is_species_class = ANGEL_F
-						pop_group_has_ethic = ethic_spiritualist
-					}
-					modify_species = {
-						remove_trait = trait_angel_fallen
-						effect = {
-							switch = {
-								trigger = species_portrait
-								ANGEL_F01 = {
-									change_species_portrait = ANGEL01
-								}
-							}
-							create_species = {
-								is_mod = no
-								name = this
-								plural = this
-								class = ANGEL
-								portrait = this
-								traits = this
-								can_be_modified = this
-								homeworld = this
-								namelist = this
-								gender = this
-								traits = {
-									trait = trait_angel
-									trait = trait_organic
-								}
-							}
-						}
-					}
-					change_species = last_created_species
-				}
-				every_owned_leader = {
-					limit = {
-						species = {
-							is_species_class = ANGEL_F
-						}
-						NOR = {
-							is_leader_tier = leader_tier_renowned
-							is_leader_tier = leader_tier_legendary
-						}
-						has_ethic = ethic_spiritualist
-					}
-					species = {
-						modify_species = {
-							remove_trait = trait_angel_fallen
-							effect = {
-								switch = {
-									trigger = species_portrait
-									ANGEL_F01 = {
-										change_species_portrait = ANGEL01
-									}
-									ANGEL_F02 = {
-										change_species_portrait = ANGEL05
-									}
-								}
-								create_species = {
-									is_mod = no
-									name = this
-									plural = this
-									class = ANGEL
-									portrait = this
-									traits = this
-									can_be_modified = this
-									homeworld = this
-									namelist = this
-									gender = this
-									traits = {
-										trait = trait_angel
-										trait = trait_organic
-									}
-								}
-							}
-						}
-					}
-					change_species = last_created_species
-					change_leader_portrait = this
-				}
-			}
-		}
-	}
-}
-
-#调教天使
-decision_train_angels = {
-	owned_planets_only = yes
-	enactment_time = 360
-	resources = {
-		category = decisions
-		cost = {
-			unity = 200
-		}
-	}
-	potential = {
-		owner = {
-			is_monster_girl = yes
-			NOT = {
-				is_monster_girl_species = {
-					SPECIES = ANGEL
-				}
-			}
-			is_materialist = yes
-			any_owned_pop_group = {
-				is_species_class = ANGEL
-			}
-		}
-		is_capital = yes
-	}
-	allow = {
-		owner = {
-			OR = {
-				any_owned_pop_group = {
-					is_species_class = ANGEL
-					pop_group_has_ethic = ethic_materialist
-				}
-				any_owned_leader = {
-					species = {
-						is_species_class = ANGEL
-					}
-					has_ethic = ethic_materialist
-					hidden_trigger = {
-						NOR = {
-							is_leader_tier = leader_tier_renowned
-							is_leader_tier = leader_tier_legendary
-						}
-					}
-				}
-			}
-		}
-	}
-	effect = {
-		custom_tooltip = decision_train_angels_tool
-		hidden_effect = {
-			owner = {
-				every_owned_pop_group = {
-					limit = {
-						is_species_class = ANGEL
-						pop_group_has_ethic = ethic_materialist
-					}
-					modify_species = {
-						remove_trait = trait_angel
-						remove_trait = trait_holy_sexual_energy
-						remove_trait = trait_hidden_futa
-						remove_trait = trait_breed_rover
-						remove_trait = trait_holy_footjob
-						remove_trait = trait_ejaculatory_light
-						remove_trait = trait_holy_stigmata
-						remove_trait = trait_spirit_fuck_network
-						effect = {
-							switch = {
-								trigger = species_portrait
-								ANGEL01 = {
-									change_species_portrait = ANGEL_F01
-								}
-								ANGEL02 = {
-									change_species_portrait = ANGEL_F01
-								}
-								ANGEL03 = {
-									change_species_portrait = ANGEL_F01
-								}
-								ANGEL04 = {
-									change_species_portrait = ANGEL_F01
-								}
-								ANGEL05 = {
-									change_species_portrait = ANGEL_F02
-								}
-								ANGEL06 = {
-									change_species_portrait = ANGEL_F02
-								}
-								ANGEL07 = {
-									change_species_portrait = ANGEL_F02
-								}
-							}
-							create_species = {
-								is_mod = no
-								name = this
-								plural = this
-								class = ANGEL_F
-								portrait = this
-								traits = this
-								can_be_modified = this
-								homeworld = this
-								namelist = this
-								gender = this
-								traits = {
-									trait = trait_angel_fallen
-									trait = trait_organic
-								}
-							}
-						}
-					}
-					change_species = last_created_species
-				}
-				every_owned_leader = {
-					limit = {
-						species = {
-							is_species_class = ANGEL
-						}
-						NOR = {
-							is_leader_tier = leader_tier_renowned
-							is_leader_tier = leader_tier_legendary
-						}
-						has_ethic = ethic_materialist
-					}
-					species = {
-						modify_species = {
-							remove_trait = trait_angel
-							remove_trait = trait_holy_sexual_energy
-							remove_trait = trait_hidden_futa
-							remove_trait = trait_breed_rover
-							remove_trait = trait_holy_footjob
-							remove_trait = trait_ejaculatory_light
-							remove_trait = trait_holy_stigmata
-							remove_trait = trait_spirit_fuck_network
-							effect = {
-								switch = {
-									trigger = species_portrait
-									ANGEL01 = {
-										change_species_portrait = ANGEL_F01
-									}
-									ANGEL02 = {
-										change_species_portrait = ANGEL_F01
-									}
-									ANGEL03 = {
-										change_species_portrait = ANGEL_F01
-									}
-									ANGEL04 = {
-										change_species_portrait = ANGEL_F01
-									}
-									ANGEL05 = {
-										change_species_portrait = ANGEL_F02
-									}
-									ANGEL06 = {
-										change_species_portrait = ANGEL_F02
-									}
-									ANGEL07 = {
-										change_species_portrait = ANGEL_F02
-									}
-								}
-								create_species = {
-									is_mod = no
-									name = this
-									plural = this
-									class = ANGEL_F
-									portrait = this
-									traits = this
-									can_be_modified = this
-									homeworld = this
-									namelist = this
-									gender = this
-									traits = {
-										trait = trait_angel_fallen
-										trait = trait_organic
-									}
-								}
-							}
-						}
-					}
-					change_species = last_created_species
-					change_leader_portrait = this
-				}
-			}
-		}
-	}
-}
-
 #消灭魔人
 decision_eliminate_dickman = {
 	owned_planets_only = yes
+	sound = MGHG_blowjob_short_3
 	resources = {
 		category = decisions
 	}
@@ -3921,6 +3813,7 @@ decision_eliminate_dickman = {
 		owner = {
 			is_monster_girl = yes
 			is_country_type = default
+			is_nomadic = no
 		}
 		any_owned_pop_group = {
 			is_species_class = DICKMAN
@@ -3965,9 +3858,58 @@ decision_eliminate_dickman = {
 	}
 }
 
+decision_eliminate_dickman_nomadic = {
+	sound = MGHG_blowjob_short_4
+	icon = decision_eliminate_dickman
+	owned_planets_only = yes
+	resources = {
+		category = decisions
+		cost = {
+			energy = 5
+			mult = value:num_species_pops|SPECIES|DICKMAN|
+		}
+	}
+	potential = {
+		owner = {
+			is_monster_girl = yes
+			is_country_type = default
+			is_nomadic = yes
+		}
+		any_owned_pop_group = {
+			is_species_class = DICKMAN
+			is_sapient = no
+		}
+	}
+	allow = {
+		owner = {
+			NOT = {
+				has_trait = trait_big_dick_worship
+			}
+		}
+	}
+	effect = {
+		every_owned_pop_group = {
+			limit = {
+				is_species_class = DICKMAN
+				is_sapient = no
+			}
+			kill_all_pop= yes
+		}
+		owner = {
+			add_resource = {
+				unity = 100
+			}
+		}
+	}
+	ai_weight = {
+		base = 0
+	}
+}
+
 #淫欲模组开发
 decision_lust_mod_research = {
 	owned_planets_only = yes
+	sound = MGHG_blowjob_short_1
 	resources = {
 		category = decisions
 		cost = {
@@ -3986,8 +3928,7 @@ decision_lust_mod_research = {
 		}
 		is_capital = yes
 	}
-	allow = {
-	}
+	allow = {}
 	effect = {
 		enable_special_project = {
 			name = "LUST_MOD_RESEARCH"
@@ -4000,6 +3941,7 @@ decision_lust_mod_research = {
 #摧毁情欲虚境传送门
 decision_destory_lust_shroud_gate = {
 	owned_planets_only = yes
+	sound = MGHG_blowjob_short_2
 	resources = {
 		category = decisions
 		cost = {
@@ -4014,10 +3956,10 @@ decision_destory_lust_shroud_gate = {
 			has_lewd_princess_tech = yes
 		}
 		OR = {
-			has_planet_flag = S_home_World
-			has_planet_flag = N_home_World
-			has_planet_flag = K_home_World
-			has_planet_flag = T_home_World
+			has_carrier_flag = S_home_World
+			has_carrier_flag = N_home_World
+			has_carrier_flag = K_home_World
+			has_carrier_flag = T_home_World
 		}
 	}
 	allow = {
@@ -4074,7 +4016,7 @@ decision_destory_lust_shroud_gate = {
 	effect = {
 		custom_tooltip = decision_destory_lust_shroud_gate.tool
 		switch = {
-			trigger = has_planet_flag
+			trigger = has_carrier_flag
 			S_home_World = {
 				owner = {
 					set_country_flag = S_home_close_gate
@@ -4101,7 +4043,7 @@ decision_destory_lust_shroud_gate = {
 			days = 900
 		}
 		hidden_effect = {
-			planet_event = {
+			carrier_event = {
 				id = MGHG_crisis.117
 				days = 1
 			}
@@ -4110,6 +4052,8 @@ decision_destory_lust_shroud_gate = {
 }
 
 decision_contact_S = {
+	sound = MGHG_blowjob_short_3
+	icon = decision_fabricated_book_36
 	owned_planets_only = yes
 	enactment_time = 66
 	resources = {
@@ -4157,6 +4101,7 @@ decision_contact_S = {
 decision_train_slave_for_dragon = {
 	owned_planets_only = yes
 	enactment_time = 30
+	sound = MGHG_blowjob_short_4
 	potential = {
 		owner = {
 			is_monster_girl_species = {
@@ -4234,6 +4179,7 @@ decision_train_slave_for_dragon = {
 decision_restore_complex_gynoid = {
 	owned_planets_only = yes
 	enactment_time = 30
+	sound = MGHG_blowjob_short_1
 	resources = {
 		category = decisions
 		cost = {
@@ -4251,8 +4197,8 @@ decision_restore_complex_gynoid = {
 				has_trait = trait_ANGEL_F_robot
 				has_trait = trait_DRAGON_robot
 				has_trait = trait_ELF_GIRL_robot
-				has_trait = trait_Azur_Lane_k_robot
-				has_trait = trait_Azur_Lane_R_robot
+				has_trait = trait_FOX_robot
+				has_trait = trait_ALRAUNE_robot
 			}
 			OR = {
 				species_portrait = GYNOID01
@@ -4323,14 +4269,14 @@ decision_restore_complex_gynoid = {
 						SPECIES = ELF_GIRL
 					}
 				}
-				trait_Azur_Lane_k_robot = {
+				trait_FOX_robot = {
 					restore_complex_gynoid = {
-						SPECIES = Azur_Lane_k
+						SPECIES = FOX
 					}
 				}
-				trait_Azur_Lane_R_robot = {
+				trait_ALRAUNE_robot = {
 					restore_complex_gynoid = {
-						SPECIES = Azur_Lane_R
+						SPECIES = ALRAUNE
 					}
 				}
 			}
@@ -4340,6 +4286,7 @@ decision_restore_complex_gynoid = {
 
 decision_free_best_slaves = {
 	owned_planets_only = yes
+	sound = MGHG_blowjob_short_2
 	resources = {
 		category = decisions
 		cost = {
@@ -4352,8 +4299,18 @@ decision_free_best_slaves = {
 	}
 	potential = {
 		owner = {
-			NOT = {
+			is_monster_girl = yes
+			NOR = {
 				has_tradition = tr_virtuality_finish
+				is_tankbound_empire = yes
+			}
+		}
+	}
+	show_tech_unlock_if = {
+		owner = {
+			NOR = {
+				has_tradition = tr_virtuality_finish
+				is_tankbound_empire = yes
 			}
 		}
 	}
@@ -4370,6 +4327,8 @@ decision_free_best_slaves = {
 }
 
 decision_free_best_slaves_hive = {
+	sound = MGHG_blowjob_short_3
+	icon = decision_free_best_slaves
 	owned_planets_only = yes
 	resources = {
 		category = decisions
@@ -4388,7 +4347,10 @@ decision_free_best_slaves_hive = {
 		}
 	}
 	show_tech_unlock_if = {
-		is_wilderness_empire = no
+		exists = owner
+		owner = {
+			is_wilderness_empire = no
+		}
 	}
 	allow = {}
 	effect = {
@@ -4403,6 +4365,8 @@ decision_free_best_slaves_hive = {
 }
 
 decision_free_best_slaves_machine = {
+	sound = MGHG_blowjob_short_4
+	icon = decision_free_best_slaves
 	owned_planets_only = yes
 	resources = {
 		category = decisions
@@ -4422,8 +4386,10 @@ decision_free_best_slaves_machine = {
 		}
 	}
 	show_tech_unlock_if = {
-		NOT = {
-			has_tradition = tr_virtuality_finish
+		owner = {
+			NOT = {
+				has_tradition = tr_virtuality_finish
+			}
 		}
 	}
 	allow = {}
@@ -4440,6 +4406,7 @@ decision_free_best_slaves_machine = {
 
 decision_recycle_best_slaves = {
 	owned_planets_only = yes
+	sound = MGHG_blowjob_short_1
 	resources = {
 		category = decisions
 		cost = {
@@ -4492,6 +4459,7 @@ decision_recycle_best_slaves = {
 }
 
 decision_wilderness_masturbation = {
+	sound = MGHG_blowjob_short_2
 	resources = {
 		category = decisions
 		cost = {
@@ -4506,6 +4474,11 @@ decision_wilderness_masturbation = {
 		}
 	}
 	prerequisites = { tech_sexual_slave_worker_drone }
+	show_tech_unlock_if = {
+		from = {
+			is_wilderness_empire = yes
+		}
+	}
 	potential = {
 		is_star = no
 		NOT = { exists = owner }
@@ -4514,7 +4487,7 @@ decision_wilderness_masturbation = {
 			is_monster_girl = yes
 		}
 		solar_system = {
-			any_system_colony = {
+			any_system_planet_colony = {
 				owner = {
 					is_same_empire = from
 					is_wilderness_empire = yes
@@ -4599,6 +4572,7 @@ decision_wilderness_masturbation = {
 
 decision_seal_lust_shroud_planet = {
 	owned_planets_only = yes
+	sound = MGHG_blowjob_short_3
 	resources = {
 		category = decisions
 		cost = {
@@ -4607,13 +4581,13 @@ decision_seal_lust_shroud_planet = {
 		}
 	}
 	potential = {
-		is_planet_class = pc_lust_shrouded
+		is_lust_shrouded_planet = yes
 		is_capital = no
 		NOR = {
-			has_planet_flag = S_home_World
-			has_planet_flag = N_home_World
-			has_planet_flag = K_home_World
-			has_planet_flag = T_home_World
+			has_carrier_flag = S_home_World
+			has_carrier_flag = N_home_World
+			has_carrier_flag = K_home_World
+			has_carrier_flag = T_home_World
 		}
 	}
 	allow = {}
@@ -4634,6 +4608,305 @@ decision_seal_lust_shroud_planet = {
 			clear_deposits = yes
 			clear_planet_modifiers = yes
 			change_pc = pc_shrouded
+		}
+	}
+	ai_weight = {
+		base = 0
+	}
+}
+
+#感应欲魔
+decision_search_lust_demon = {
+	owned_planets_only = yes
+	sound = MGHG_blowjob_short_4
+	resources = {
+		category = decisions
+		cost = {
+			best_slaves = 500
+			sr_lewd_princess = 1
+		}
+	}
+	potential = {
+		owner = {
+			has_ascension_perk = ap_sex_with_lust_demons
+		}
+	}
+	allow = {
+		any_system = {
+			any_system_planet = {
+				is_planet_class = pc_lust_shrouded
+				NOT = { has_modifier = has_attracted_lust_demons }
+			}
+		}
+		custom_tooltip_fail = {
+			owner = {
+				NOT = { has_country_flag = has_a_search_lust_demon }
+			}
+			text = has_a_search_lust_demon
+		}
+	}
+	effect = {
+		hidden_effect = {
+			set_carrier_flag = target_lust_demon_pop
+			owner = {
+				set_country_flag = has_a_search_lust_demon
+			}
+		}
+		closest_system = {
+			limit = {
+				any_system_planet = {
+					is_planet_class = pc_lust_shrouded
+					NOT = { has_modifier = has_attracted_lust_demons }
+				}
+			}
+			random_system_planet = {
+				limit = {
+					is_planet_class = pc_lust_shrouded
+					NOT = { has_modifier = has_attracted_lust_demons }
+				}
+				enable_special_project = {
+					name = SEARCH_LUST_DEMON
+					location = this
+					owner = root.owner
+				}
+			}
+		}
+	}
+	ai_weight = {
+		base = 0
+	}
+}
+
+#调教圣姬
+decision_train_saint_girl = {
+	owned_planets_only = yes
+	enactment_time = 600
+	resources = {
+		category = decisions
+		cost = {
+			unity = 1
+			lust_crystal = 1
+			mult = value:num_species_pops|SPECIES|SAINT|
+		}
+	}
+	potential = {
+		owner = {
+			has_country_flag = can_make_saint_girl_fallen
+		}
+	}
+	allow = {
+		any_owned_pop_group = {
+			species = {
+				is_species_class = SAINT
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = {
+				exists = event_target:fallen_empire_saint
+			}
+			custom_tooltip = fallen_empire_unhappy_tooltip
+			event_target:fallen_empire_saint = {
+				add_opinion_modifier = {
+					who = root
+					modifier = opinion_saint_leader_provocation
+				}
+				declare_war = {
+					target = root.owner
+					attacker_war_goal = wg_fe_humiliation
+				}
+			}
+		}
+		hidden_effect = {
+			owner = {
+				if = {
+					limit = {
+						any_owned_species = {
+							is_species_class = SAINT_F
+						}
+					}
+					random_owned_species = {
+						limit = {
+							is_species_class = SAINT_F
+						}
+						save_event_target_as = saint_fallen_target
+					}
+				}
+				else = {
+					random_owned_pop_group = {
+						limit = {
+							is_species_class = SAINT
+						}
+						species = {
+							create_species = {
+								name = this
+								namelist = this
+								plural = this
+								class = SAINT_F
+								gender = female
+								traits = this
+								homeworld = this
+								portrait = SAINT_F
+								effect = {
+									change_species_characteristics = {
+										remove_trait = trait_saint
+										add_trait = trait_saint_fallen_basic
+									}
+									if = {
+										limit = {
+											has_trait = trait_vivacious_girl
+										}
+										change_species_characteristics = {
+											remove_trait = trait_vivacious_girl
+											add_trait = trait_aggressive_girl
+										}
+									}
+									if = {
+										limit = {
+											has_trait = trait_timid_girl
+										}
+										change_species_characteristics = {
+											remove_trait = trait_timid_girl
+											add_trait = trait_dismal_girl
+										}
+									}
+									if = {
+										limit = {
+											has_trait = trait_brilliant_girl
+										}
+										change_species_characteristics = {
+											remove_trait = trait_brilliant_girl
+											add_trait = trait_fallen_girl
+										}
+									}
+									if = {
+										limit = {
+											has_trait = trait_innocent_girl
+										}
+										change_species_characteristics = {
+											remove_trait = trait_innocent_girl
+											add_trait = trait_instinctive_girl
+										}
+									}
+									if = {
+										limit = {
+											has_trait = trait_intellectual_girl
+										}
+										change_species_characteristics = {
+											remove_trait = trait_intellectual_girl
+											add_trait = trait_hypnotic_girl
+										}
+									}
+									if = {
+										limit = {
+											has_trait = trait_maternal_girl
+										}
+										change_species_characteristics = {
+											remove_trait = trait_maternal_girl
+											add_trait = trait_dedicated_girl
+										}
+									}
+									save_event_target_as = saint_fallen_target
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		every_owned_pop_group = {
+			limit = {
+				is_species_class = SAINT
+			}
+			change_species = event_target:saint_fallen_target
+		}
+		owner = {
+			every_owned_leader = {
+				limit = {
+					species = {
+						is_species_class = SAINT
+					}
+					NOR = {
+						is_leader_tier = leader_tier_renowned
+						is_leader_tier = leader_tier_legendary
+					}
+				}
+				change_species = event_target:saint_fallen_target
+				change_leader_portrait = species
+			}
+		}
+	}
+}
+
+#献祭堕落圣姬
+decision_sacrifice_fallen_saint_girl = {
+	owned_planets_only = yes
+	enactment_time = 30
+	sound = MGHG_short_2
+	potential = {
+		owner = {
+			has_event_chain = MGHG_restore_warlord_power
+			NOT = {
+				has_completed_event_chain_counter = {
+					event_chain = MGHG_restore_warlord_power
+					counter = MGHG_warlord_power_sacrificed
+				}
+			}
+		}
+	}
+	allow = {
+		any_owned_pop_group = {
+			is_species_class = SAINT_F
+		}
+	}
+	effect = {
+		custom_tooltip = decision_sacrifice_fallen_saint_girl_effect
+		hidden_effect = {
+			owner = {
+				add_event_chain_counter = {
+					event_chain = "MGHG_restore_warlord_power"
+					counter = "MGHG_warlord_power_sacrificed"
+					amount = root.value:num_species_pops|SPECIES|SAINT_F|
+				}
+			}
+			every_owned_pop_group = {
+				limit = {
+					is_species_class = SAINT_F
+				}
+				kill_pop_group = {
+					pop_group = this
+					percentage = 1
+				}
+			}
+			owner = {
+				if = {
+					limit = {
+						exists = event_target:fallen_empire_saint
+					}
+					if = {
+						limit = {
+							has_completed_event_chain_counter = {
+								event_chain = MGHG_restore_warlord_power
+								counter = MGHG_warlord_power_sacrificed
+							}
+						}
+						country_event = {
+							id = MGHG_saint.402
+						}
+					}
+					else = {
+						country_event = {
+							id = MGHG_saint.401
+						}
+					}
+				}
+				else = {
+					country_event = {
+						id = MGHG_saint.405
+					}
+				}
+			}
 		}
 	}
 	ai_weight = {

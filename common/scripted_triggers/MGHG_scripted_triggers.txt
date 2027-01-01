@@ -1,0 +1,1437 @@
+#是否是魔物娘
+is_monster_girl = {
+	optimize_memory
+	OR = {
+		is_lust_demon = yes
+		is_common_monster_girl = yes
+	}
+}
+
+is_lust_demon = {
+	OR = {
+		is_species_class = LUST_DEMON_S
+		is_species_class = LUST_DEMON_N
+		is_species_class = LUST_DEMON_K
+		is_species_class = LUST_DEMON_T
+	}
+}
+
+is_common_monster_girl = {
+	optimize_memory
+	OR = {
+		has_trait = trait_you_are_monster_girl
+		is_species_class = SAINT_F
+		is_species_class = LAMIA
+		is_species_class = ANGEL
+		is_species_class = GYNOID
+		is_species_class = GYNOID_ROBOT
+		is_species_class = SLIME
+		is_species_class = SUCCUBUS
+		is_species_class = VAMPIRE
+		is_species_class = ZOMBIE
+		is_species_class = ANGEL_F
+		is_species_class = DRAGON
+		is_species_class = ELF_GIRL
+		is_species_class = FOX
+		is_species_class = ALRAUNE
+		is_species_class = GOLEM
+		is_species_class = INF_GIRL
+		is_species_class = Azur_Lane_R
+		is_species_class = Azur_Lane_k
+		is_species_class = Azur_Lane_camp_k
+	}
+	NOT = { has_trait = trait_geleboric_mutations }
+}
+
+is_Bishoujo_species = {
+	OR = {
+		is_monster_girl = yes
+		is_species_class = SAINT
+	}
+}
+
+is_machine_monster_girl = {
+	optimize_memory
+	OR = {
+		AND = {
+			has_trait = trait_you_are_monster_girl
+			OR = {
+				has_trait = trait_machine_unit
+				has_trait = trait_mechanical
+			}
+		}
+		is_species_class = GYNOID
+		is_species_class = GYNOID_ROBOT
+	}
+}
+
+is_organic_monster_girl = {
+	optimize_memory
+	OR = {
+		AND = {
+			has_trait = trait_you_are_monster_girl
+			NOR = {
+				has_trait = trait_machine_unit
+				has_trait = trait_mechanical
+			}
+		}
+		is_species_class = SAINT_F
+		is_species_class = LAMIA
+		is_species_class = ANGEL
+		is_species_class = SLIME
+		is_species_class = SUCCUBUS
+		is_species_class = VAMPIRE
+		is_species_class = ZOMBIE
+		is_species_class = ANGEL_F
+		is_species_class = DRAGON
+		is_species_class = ELF_GIRL
+		is_species_class = FOX
+		is_species_class = ALRAUNE
+		is_species_class = GOLEM
+		is_species_class = INF_GIRL
+		is_species_class = Azur_Lane_R
+		is_species_class = Azur_Lane_k
+		is_species_class = Azur_Lane_camp_k
+	}
+}
+
+is_lithoid_monster_girl = {
+	optimize_memory
+	OR = {
+		AND = {
+			has_trait = trait_you_are_monster_girl
+			has_trait = trait_lithoid
+		}
+		is_species_class = GOLEM
+	}
+}
+
+is_infernal_monster_girl = {
+	optimize_memory
+	OR = {
+		AND = {
+			has_trait = trait_you_are_monster_girl
+			has_trait = trait_infernal
+		}
+		is_species_class = INF_GIRL
+	}
+}
+
+is_monster_girl_species = {
+	optimize_memory
+	OR = {
+		is_species_class = $SPECIES$
+		has_trait = trait_$SPECIES$_robot
+	}
+}
+
+is_sexual_energy_affinity = {
+	optimize_memory
+	OR = {
+		is_monster_girl = yes
+		has_trait = trait_dickman
+		has_trait = trait_saint_fallen
+		has_trait = trait_sexual_energy_affinity
+		has_trait = trait_sexual_energy_affinity_robot
+	}
+}
+
+is_futa_monster_girl = {
+	optimize_memory
+	species = {
+		OR = {
+			has_trait = trait_angel
+			has_trait = trait_ANGEL_robot
+			has_trait = trait_angel_fallen
+			has_trait = trait_ANGEL_F_robot
+			has_trait = trait_futanari
+			has_trait = trait_hidden_futa
+			has_trait = trait_huge_penis_futa
+		}
+	}
+}
+
+has_dick_species = {
+	optimize_memory
+	species = {
+		OR = {
+			AND = {
+				OR = {
+					is_archetype = BIOLOGICAL
+					is_archetype = LITHOID
+				}
+				NOR = {
+					species_gender = female
+					is_species_class = SAINT
+				}
+				is_monster_girl = no
+			}
+			is_futa_monster_girl = yes
+			has_trait = trait_succubus
+			has_trait = trait_SUCCUBUS_robot
+		}
+	}
+}
+
+#是否不朽魔物娘物种
+is_immortal_monster_gril_species = {
+	optimize_memory
+	OR = {
+		is_species_class = ANGEL
+		is_species_class = SUCCUBUS
+		is_species_class = ANGEL_F
+		AND = {
+			is_machine_monster_girl = yes
+			has_trait = trait_robot_immortality
+		}
+	}
+}
+
+is_monster_girl_renown_leader = {
+	optimize_memory
+	OR = {
+		has_trait = leader_trait_renown_lamia
+		has_trait = leader_trait_renown_angel
+		has_trait = leader_trait_renown_gynoid
+		has_trait = leader_trait_renown_slime
+	}
+}
+
+#资源建筑可用
+can_use_by_monster_girl_resource = {
+	optimize_memory
+	owner? = {
+		is_monster_girl = yes
+	}
+	NOT = {
+		has_modifier = resort_colony
+	}
+}
+
+#高级建筑可用
+can_use_by_monster_girl_advanced = {
+	optimize_memory
+	owner? = {
+		is_monster_girl = yes
+	}
+	NOR = {
+		has_modifier = resort_colony
+		has_modifier = slave_colony
+		has_modifier = penal_colony
+	}
+}
+
+#舒适度建筑可用
+can_use_by_monster_girl_resort = {
+	optimize_memory
+	owner? = {
+		is_monster_girl = yes
+	}
+	NOR = {
+		has_modifier = slave_colony
+		has_modifier = penal_colony
+	}
+}
+
+#能使用超级机器人特质
+can_do_super_robot_modding = {
+	optimize_memory
+	hidden_trigger = { exists = from }
+	from = {
+		has_technology = tech_advanced_lust_prosthesis
+	}
+	is_monster_girl = yes
+	OR = {
+		is_archetype = MACHINE
+		is_archetype = ROBOT
+		has_trait = trait_cybernetic
+	}
+}
+
+can_do_super_species_robot_modding = {
+	optimize_memory
+	OR = {
+		AND = {
+			is_species_class = $SPECIES$
+			has_trait = trait_cybernetic
+		}
+		has_trait = trait_$SPECIES$_robot
+	}
+	from = {
+		has_technology = tech_advanced_lust_prosthesis
+	}
+}
+
+#是淫姬基因领袖
+is_lewd_princess_gene_leader = {
+	optimize_memory
+	OR = {
+		has_trait = leader_trait_Kherne
+		has_trait = leader_trait_Tseentch
+		has_trait = leader_trait_Nurgler
+		has_trait = leader_trait_Slaaanesh
+		has_trait = leader_trait_lewd_princess
+	}
+}
+
+#是传奇淫姬领袖
+is_legendary_lewd_princess_leader = {
+	optimize_memory
+	OR = {
+		has_leader_flag = legendary_Tseentch
+		has_leader_flag = legendary_Nurgler
+		has_leader_flag = legendary_Kherne
+		has_leader_flag = legendary_Slaaanesh
+	}
+}
+
+#殖民地设置
+has_any_harlots_zone = {
+	OR = {
+		has_zone = {
+			zone = zone_red_light
+		}
+		has_zone = {
+			zone = zone_red_light_arcology
+		}
+		has_zone = {
+			zone = zone_red_light_ring_world
+		}
+		has_zone = {
+			zone = zone_red_light_nexus
+		}
+		has_zone = {
+			zone = zone_red_light_hive
+		}
+	}
+}
+
+has_harlots_designation = {
+	optimize_memory
+	OR = {
+		has_designation = col_harlots
+		has_designation = col_habitat_harlots
+		has_designation = col_capital_harlots
+	}
+}
+
+has_any_sex_slaves_zone = {
+	OR = {
+		has_zone = {
+			zone = zone_sexual_slave
+		}
+		has_zone = {
+			zone = zone_sexual_slave_arcology
+		}
+		has_zone = {
+			zone = zone_sexual_slave_ring_world
+		}
+		has_zone = {
+			zone = zone_sexual_slave_nexus
+		}
+		has_zone = {
+			zone = zone_sexual_slave_hive
+		}
+	}
+}
+
+has_sex_slaves_designation = {
+	optimize_memory
+	if = {
+		limit = {
+			is_regular_empire = yes
+		}
+		OR = {
+			has_designation = col_sexual_slave
+			has_designation = col_capital_slaves
+			AND = {
+				owner = {
+					is_regular_empire = yes
+				}
+				has_designation = col_habitat_sexual_slave
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			is_hive_empire = yes
+		}
+		OR = {
+			has_designation = col_hive_sexual_slave
+			AND = {
+				owner = {
+					is_hive_empire = yes
+				}
+				has_designation = col_habitat_sexual_slave
+			}
+		}
+	}
+	else = {
+		OR = {
+			has_designation = col_sexual_slave_drone
+			AND = {
+				owner = {
+					is_machine_empire = yes
+				}
+				has_designation = col_habitat_sexual_slave
+			}
+		}
+	}
+}
+
+has_any_lewd_princesses_zone = {
+	OR = {
+		has_zone = {
+			zone = zone_lewd_princess
+		}
+		has_zone = {
+			zone = zone_lewd_princess_arcology
+		}
+		has_zone = {
+			zone = zone_lewd_princess_ring_world
+		}
+		has_zone = {
+			zone = zone_lewd_princess_nexus
+		}
+		has_zone = {
+			zone = zone_lewd_princess_hive
+		}
+	}
+}
+
+has_lewd_princesses_designation = {
+	optimize_memory
+	OR = {
+		has_designation = col_lewd_princess
+		has_designation = col_habitat_lewd_princess
+	}
+}
+
+has_sexual_religion_designation = {
+	optimize_memory
+	OR = {
+		has_designation = col_Aeranzfi
+		has_designation = col_Reyep
+		has_designation = col_Boranty
+		has_designation = col_Anthena
+		has_designation = col_Belphegor
+		has_designation = col_Nephthy
+		has_designation = col_Ishetar
+	}
+}
+
+#先驱者标志
+has_MGHG_precursor_intro = {
+	optimize_memory
+	OR = {
+		has_country_flag = lamia_intro
+		has_country_flag = angel_intro
+		has_country_flag = gynoid_intro
+		has_country_flag = slime_intro
+	}
+}
+
+#魔物娘初始特质
+has_monster_girl_starting_trait = {
+	optimize_memory
+	OR = {
+		has_trait = leader_trait_masochism
+		has_trait = leader_trait_pregnancy_enthusiasts
+		has_trait = leader_trait_emphasize_semen
+		has_trait = leader_trait_slut
+		has_trait = leader_trait_vixen
+		has_trait = leader_trait_anal_laxity
+		has_trait = leader_trait_paedophilia
+	}
+}
+
+is_super_lust_psionic_leader = {
+	optimize_memory
+	OR = {
+		has_trait = leader_trait_super_lust_powerer
+		has_trait = leader_trait_super_lust_powerer_2
+		has_trait = leader_trait_lewd_princess
+		has_any_chosen_one_leader_trait = yes
+		species = { is_archetype = LUST_DEMON }
+	}
+}
+
+is_lewd_demon_princess = {
+	optimize_memory
+	OR = {
+		has_trait = leader_trait_Tseentch_princess
+		has_trait = leader_trait_Kherne_princess
+		has_trait = leader_trait_Nurgler_princess
+		has_trait = leader_trait_Nurgler_princess_lithoid
+		has_trait = leader_trait_Nurgler_princess_machine
+		has_trait = leader_trait_Slaaanesh_princess
+		has_trait = leader_trait_Slaaanesh_princess_nc
+		has_trait = leader_trait_Baigei_princess
+	}
+}
+
+has_dick_leader = {
+	optimize_memory
+	OR = {
+		AND = {
+			species = {
+				OR = {
+					is_archetype = BIOLOGICAL
+					is_archetype = LITHOID
+				}
+				is_monster_girl = no
+			}
+			gender = male
+		}
+		species = {
+			OR = {
+				is_futa_monster_girl = yes
+				has_trait = trait_succubus
+				has_trait = trait_SUCCUBUS_robot
+			}
+		}
+	}
+}
+
+has_renowed_portrait = {
+	optimize_memory
+	OR = {
+		species_portrait = par_renown_01
+		species_portrait = par_renown_02
+		species_portrait = par_renown_03
+		species_portrait = par_renown_04
+		species_portrait = par_renown_05
+		species_portrait = par_renown_06
+		species_portrait = par_renown_07
+		species_portrait = par_renown_08
+		species_portrait = par_renown_09
+		species_portrait = par_renown_10
+		species_portrait = par_renown_11
+		species_portrait = par_renown_12
+		species_portrait = par_renown_13
+		species_portrait = par_renown_14
+		species_portrait = par_renown_15
+		species_portrait = par_renown_16
+	}
+}
+
+has_MGHG_cyborg_trait = {
+	optimize_memory
+	OR = {
+		has_trait = trait_ovulation_promoter
+		has_trait = trait_MGHG_electronic_chastity_lock
+		has_trait = trait_MGHG_fast_template_cyber
+		has_trait = trait_MGHG_semen_jar_cyber
+		has_trait = trait_semen_absorbed_skin
+		has_trait = trait_etabolic_recycling
+		has_trait = trait_advanced_sex_organ_module
+		has_trait = trait_MGHG_super_solid_skin
+	}
+}
+
+is_legend_lust_demon = {
+	optimize_memory
+	OR = {
+		has_leader_flag = legend_lust_demon_S
+		has_leader_flag = legend_lust_demon_N
+		has_leader_flag = legend_lust_demon_K
+		has_leader_flag = legend_lust_demon_T
+	}
+}
+
+is_sex_god_leader = {
+	optimize_memory
+	OR = {
+		has_leader_flag = S_god
+		has_leader_flag = N_god
+		has_leader_flag = K_god
+		has_leader_flag = T_god
+	}
+}
+
+big_bang_range = {
+	optimize_memory
+	switch = {
+		trigger = galaxy_size
+		huge = {
+			distance = {
+				source = prevprev
+				type = euclidean
+				min_distance >= 0
+				max_distance <= 100
+			}
+		}
+		large = {
+			distance = {
+				source = prevprev
+				type = euclidean
+				min_distance >= 0
+				max_distance <= 89
+			}
+		}
+		medium = {
+			distance = {
+				source = prevprev
+				type = euclidean
+				min_distance >= 0
+				max_distance <= 77
+			}
+		}
+		small = {
+			distance = {
+				source = prevprev
+				type = euclidean
+				min_distance >= 0
+				max_distance <= 63
+			}
+		}
+		default = {
+			distance = {
+				source = prevprev
+				type = euclidean
+				min_distance >= 0
+				max_distance <= 45
+			}
+		}
+	}
+}
+
+country_use_lust_crystal = {
+	optimize_memory
+	OR = {
+		has_technology = tech_sexual_energy_discovery
+		has_technology = tech_sexual_energy_collection_instinct
+		has_technology = tech_sexual_energy_database
+		NOT = {
+			resource_expenses_compare = {
+				resource = lust_crystal
+				value = 0
+			}
+		}
+		resource_stockpile_compare = {
+			resource = lust_crystal
+			value > 0
+		}
+	}
+}
+
+country_use_best_slaves = {
+	optimize_memory
+	OR = {
+		has_sex_slaves_tech = yes
+		NOT = {
+			resource_expenses_compare = {
+				resource = best_slaves
+				value = 0
+			}
+		}
+		resource_stockpile_compare = {
+			resource = best_slaves
+			value > 0
+		}
+	}
+}
+
+has_sex_slaves_tech = {
+	if = {
+		limit = {
+			is_machine_empire = yes
+		}
+		has_technology = tech_simulated_sexual_slave
+	}
+	else_if = {
+		limit = {
+			is_hive_empire = yes
+		}
+		has_technology = tech_sexual_slave_worker_drone
+	}
+	else = {
+		has_technology = tech_sexual_slavery_industry_legalization
+	}
+}
+
+has_lewd_princess_tech = {
+	optimize_memory
+	if = {
+		limit = {
+			founder_species? = {
+				is_archetype = MACHINE
+			}
+		}
+		has_technology = tech_synthetic_lewd_virgin_princess
+	}
+	else = {
+		has_technology = tech_lewd_virgin_princess
+	}
+}
+
+country_use_sr_lewd_princess = {
+	optimize_memory
+	OR = {
+		has_lewd_princess_tech = yes
+		NOT = {
+			resource_expenses_compare = {
+				resource = sr_lewd_princess
+				value = 0
+			}
+		}
+		resource_stockpile_compare = {
+			resource = sr_lewd_princess
+			value > 0
+		}
+	}
+}
+
+N_homesystem_trigger = {
+	optimize_memory
+	switch = {
+		trigger = galaxy_size
+		huge = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 360
+				max_distance <= 450
+			}
+		}
+		large = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 340
+				max_distance <= 425
+			}
+		}
+		medium = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 320
+				max_distance <= 400
+			}
+		}
+		small = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 260
+				max_distance <= 325
+			}
+		}
+		default = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 180
+				max_distance <= 225
+			}
+		}
+	}
+
+}
+
+K_homesystem_trigger = {
+	optimize_memory
+	switch = {
+		trigger = galaxy_size
+		huge = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 520
+				max_distance <= 650
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 360
+				max_distance <= 450
+			}
+		}
+		large = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 490
+				max_distance <= 615
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 340
+				max_distance <= 425
+			}
+		}
+		medium = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 470
+				max_distance <= 585
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 320
+				max_distance <= 400
+			}
+		}
+		small = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 380
+				max_distance <= 475
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 260
+				max_distance <= 325
+			}
+		}
+		default = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 260
+				max_distance <= 325
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 180
+				max_distance <= 225
+			}
+		}
+	}
+}
+
+T_homesystem_trigger = {
+	optimize_memory
+	switch = {
+		trigger = galaxy_size
+		huge = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 300
+			}
+			distance = {
+				source = event_target:K_World_system
+				type = euclidean
+				min_distance >= 300
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 480
+				max_distance <= 600
+			}
+		}
+		large = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 285
+			}
+			distance = {
+				source = event_target:K_World_system
+				type = euclidean
+				min_distance >= 285
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 380
+				max_distance <= 570
+			}
+		}
+		medium = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 270
+			}
+			distance = {
+				source = event_target:K_World_system
+				type = euclidean
+				min_distance >= 270
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 360
+				max_distance <= 540
+			}
+		}
+		small = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 225
+			}
+			distance = {
+				source = event_target:K_World_system
+				type = euclidean
+				min_distance >= 225
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 300
+				max_distance <= 450
+			}
+		}
+		default = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 175
+			}
+			distance = {
+				source = event_target:K_World_system
+				type = euclidean
+				min_distance >= 175
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 220
+				max_distance <= 330
+			}
+		}
+	}
+}
+
+upload_leader_princess_leader_trigger = {
+	optimize_memory
+	owner={
+		any_owned_leader = {
+			is_councilor_type = councilor_gestalt_$COUNCILOR$
+			NOT = {
+				has_trait = leader_trait_lewd_princess_council
+			}
+			owner = {
+				any_owned_leader = {
+					is_councilor = no
+					has_trait = leader_trait_lewd_princess
+					NOR = {
+						is_leader_tier = leader_tier_legendary
+						is_leader_tier = leader_tier_renowned
+					}
+					has_base_skill >= 5
+					has_base_skill <= 7
+					leader_class = $LEADER_CLASS$
+				}
+			}
+		}
+	}
+}
+
+ship_uses_lust_grinder_components = {
+	optimize_memory
+	OR = {
+		is_ship_size = lust_grinder
+		is_ship_size = lust_grinder_bio
+	}
+}
+
+will_have_grinder_tech = {
+	optimize_memory
+	OR = {
+		OR = {
+			has_tech_option = tech_lust_grinder
+			has_tech_option = tech_lust_grinder_bio
+		}
+		has_lust_grinder_tech = yes
+	}
+}
+
+has_lust_grinder_tech = {
+	optimize_memory
+	OR = {
+		has_technology = tech_lust_grinder
+		has_technology = tech_lust_grinder_bio
+	}
+}
+
+is_gestalt_councilor = {
+	optimize_memory
+	exists = owner
+	owner = {
+		is_gestalt = yes
+	}
+	is_councilor = yes
+}
+
+check_lust_psionic_level = {
+	optimize_memory
+	check_modifier_value = {
+		modifier = lust_psionic_level
+		value >= $LEVEL$
+	}
+}
+
+check_lust_psionic_level_less = {
+	optimize_memory
+	check_modifier_value = {
+		modifier = lust_psionic_level
+		value <= $LEVEL$
+	}
+}
+
+
+
+
+ship_uses_platform_role = {
+	ship_uses_platform_computers = yes
+}
+
+ship_use_sexual_energy_computer = {
+	is_monster_girl = yes
+	has_technology = tech_lust_quantum_AI
+	NOR = {
+		has_technology = tech_lust_electronic_brain
+		has_technology = tech_synthetic_lewd_virgin_princess
+		has_technology = tech_lust_subspace_consciousness_shaping
+	}
+}
+
+ship_use_sexual_slave_computer = {
+	is_monster_girl = yes
+	has_technology = tech_lust_electronic_brain
+	NOR = {
+		has_technology = tech_synthetic_lewd_virgin_princess
+		has_technology = tech_lust_subspace_consciousness_shaping
+	}
+}
+
+ship_use_lewd_princess_computer = {
+	is_monster_girl = yes
+	NOT = { has_technology = tech_lust_subspace_consciousness_shaping }
+}
+
+is_lust_shrouded_planet = {
+	is_planet_class = pc_lust_shrouded
+}
+
+is_timid_saint = {
+	has_trait = trait_timid_girl
+	NOR = {
+		has_trait = trait_maternal_girl
+		has_trait = trait_innocent_girl
+	}
+}
+
+is_maternal_saint = {
+	has_trait = trait_maternal_girl
+	NOR = {
+		has_trait = trait_female_imps
+		has_trait = trait_innocent_girl
+	}
+}
+
+is_imp_saint = {
+	has_trait = trait_female_imps
+	NOT = {
+		has_trait = trait_maternal_girl
+	}
+}
+
+is_maternal_imp_saint = {
+	has_trait = trait_maternal_girl
+	has_trait = trait_female_imps
+}
+
+is_innocent_saint = {
+	has_trait = trait_innocent_girl
+	NOT = {
+		has_trait = trait_maternal_girl
+	}
+}
+
+is_innocent_maternal_saint = {
+	has_trait = trait_innocent_girl
+	has_trait = trait_maternal_girl
+}
+
+is_fallen_empire_saint = {
+	OR = {
+		is_country_type = fallen_empire
+		is_country_type = awakened_fallen_empire
+	}
+	has_country_flag = fallen_empire_saint
+}
+
+job_ec_text_trigger = {
+	OR = {
+		AND = {
+			NOT = {
+				is_scope_type = country
+			}
+			exists = owner
+			owner = {
+				is_gestalt = $IS_GESTALT$
+			}
+		}
+		AND = {
+			is_scope_type = country
+			is_gestalt = $IS_GESTALT$
+		}
+	}
+}
+
+can_obtain_exotic_gases = {
+	custom_tooltip = {
+		OR = {
+			has_technology = tech_mine_exotic_gases
+			has_technology = tech_exotic_gases
+			has_country_flag = has_market_access
+		}
+	}
+}
+
+has_lust_shroud_storm = {
+	OR = {
+		has_modifier = lust_shroud_storm
+		has_modifier = S_storm
+		has_modifier = N_storm
+		has_modifier = K_storm
+		has_modifier = T_storm
+	}
+}
+
+can_receive_fallen_empire_archaeo_task = {
+	NOT = { has_country_flag = MGHG_lust_seal_other_refused }
+	any_country = {
+		is_country_type = fallen_empire
+		is_machine_empire = no
+		NOT = { has_country_flag = fallen_empire_saint }
+		is_patronizing_to = root
+		has_communications = root
+	}
+}
+
+can_receive_fallen_empire_saint_archaeo_task = {
+	NOT = { has_country_flag = MGHG_lust_seal_saint_refused }
+	any_country = {
+		has_country_flag = fallen_empire_saint
+		is_patronizing_to = root
+		has_communications = root
+	}
+}
+
+can_create_lust_seal = {
+	uninhabitable_regular_planet = yes
+	NOT = { exists = archaeological_site }
+	solar_system = {
+		NOR = {
+			has_star_flag = empire_cluster
+			has_star_flag = lcluster
+			has_star_flag = sealed_system
+			has_star_flag = surveillance_supercomputer_system
+			has_star_flag = storm_system
+			is_fe_cluster = yes
+		}
+	}
+}
+
+saint_home_site_available = {
+	NOR = {
+		has_star_flag = empire_cluster
+		has_star_flag = lcluster
+		has_star_flag = sealed_system
+		has_star_flag = hostile_system
+		is_fe_cluster = yes
+		is_marauder_cluster = yes
+		exists = space_owner
+		any_fleet_in_system = { always = yes }
+	}
+}
+
+saint_home_site = {
+	saint_home_site_available = yes
+	NOT = {
+		any_system = {
+			distance = {
+				source = prev
+				max_jumps = $PLAYER_JUMPS$
+				type = hyperlane
+			}
+			any_system_planet = {
+				exists = owner
+				owner = { is_ai = no }
+				is_capital = yes
+			}
+		}
+	}
+	NOT = {
+		any_system = {
+			distance = {
+				source = prev
+				max_jumps = $FE_JUMPS$
+				type = hyperlane
+			}
+			any_system_planet = {
+				exists = owner
+				owner = { is_fallen_empire = yes }
+				is_capital = yes
+			}
+		}
+	}
+}
+
+# 圣所选址合法性：锚点选点 / 殖民星系挑选 / 2 跳版图纳入共用
+saint_site_legal = {
+	NOT = { exists = space_owner }
+	NOT = {
+		any_system_planet = {
+			exists = owner
+			owner = { is_primitive = yes }
+		}
+	}
+	NOR = {
+		has_star_flag = empire_cluster
+		has_star_flag = lcluster
+		has_star_flag = sealed_system
+		has_star_flag = hostile_system
+		has_star_flag = enclave
+		is_marauder_cluster = yes
+		is_fe_cluster = yes
+	}
+}
+
+################
+#### 鳞渊夜铺（Evie 飞地）触发器
+################
+
+# 原版推荐的 has_active_event 防重入检查（绝不因异常关闭而永久锁死商店）
+mghg_evi_diplo_window_open = {
+	OR = {
+		has_active_event = { MGHG_leader.1404 }
+		has_active_event = { MGHG_leader.1405 }
+		has_active_event = { MGHG_leader.1406 }
+		has_active_event = { MGHG_leader.1407 }
+		has_active_event = { MGHG_leader.1408 }
+		has_active_event = { MGHG_leader.1409 }
+		has_active_event = { MGHG_leader.1410 }
+		has_active_event = { MGHG_leader.1411 }
+		has_active_event = { MGHG_leader.1412 }
+		has_active_event = { MGHG_leader.1413 }
+		has_active_event = { MGHG_leader.1414 }
+		has_active_event = { MGHG_leader.1415 }
+		has_active_event = { MGHG_leader.1416 }
+		has_active_event = { MGHG_leader.1417 }
+		has_active_event = { MGHG_leader.1418 }
+		has_active_event = { MGHG_leader.1419 }
+		has_active_event = { MGHG_leader.1420 }
+		has_active_event = { MGHG_leader.1421 }
+		has_active_event = { MGHG_leader.1422 }
+		has_active_event = { MGHG_leader.1423 }
+		has_active_event = { MGHG_leader.1424 }
+		has_active_event = { MGHG_leader.1401 }
+		has_active_event = { MGHG_leader.1428 }
+		has_active_event = { MGHG_leader.1429 }
+	}
+}
+
+# 是否走合成体处子淫姬分支（对齐 MGHG：含格式塔机械与个体机械）
+mghg_evi_uses_synthetic_princess_branch = {
+	OR = {
+		is_machine_empire = yes
+		is_individual_machine = yes
+	}
+}
+
+# 4 卷内堂秘卷购买条件（严格遵守 is_monster_girl + 对应种族/政体 potential + can_research_technology + 一次性防刷）
+mghg_evi_can_buy_scroll_1_bio = {
+	is_monster_girl = yes
+	mghg_evi_uses_synthetic_princess_branch = no
+	NOT = { has_technology = tech_lewd_virgin_princess }
+	NOT = { has_tech_option = tech_lewd_virgin_princess }
+	can_research_technology = tech_lewd_virgin_princess
+}
+
+mghg_evi_can_buy_scroll_1_syn = {
+	is_monster_girl = yes
+	mghg_evi_uses_synthetic_princess_branch = yes
+	NOT = { has_technology = tech_synthetic_lewd_virgin_princess }
+	NOT = { has_tech_option = tech_synthetic_lewd_virgin_princess }
+	can_research_technology = tech_synthetic_lewd_virgin_princess
+}
+
+mghg_evi_can_buy_scroll_2 = {
+	is_monster_girl = yes
+	NOT = { has_technology = tech_lewd_princess_industrial_revolution }
+	NOT = { has_tech_option = tech_lewd_princess_industrial_revolution }
+	can_research_technology = tech_lewd_princess_industrial_revolution
+}
+
+mghg_evi_can_buy_scroll_3 = {
+	is_monster_girl = yes
+	is_robot_empire = no
+	NOT = { has_technology = tech_lewd_princess_gene }
+	NOT = { has_tech_option = tech_lewd_princess_gene }
+	can_research_technology = tech_lewd_princess_gene
+}
+
+mghg_evi_can_buy_scroll_4 = {
+	is_monster_girl = yes
+	is_regular_empire = yes
+	NOT = { has_technology = tech_lewd_princess_oiran }
+	NOT = { has_tech_option = tech_lewd_princess_oiran }
+	can_research_technology = tech_lewd_princess_oiran
+}
+
+# 兜底残卷：仅当该帝国可研究的全部核心淫姬科技均已实际研究完成（has_technology）或非魔物娘帝国时展示
+mghg_evi_can_buy_fallback_scroll = {
+	OR = {
+		is_monster_girl = no
+		AND = {
+			OR = {
+				AND = { mghg_evi_uses_synthetic_princess_branch = no has_technology = tech_lewd_virgin_princess }
+				AND = { mghg_evi_uses_synthetic_princess_branch = yes has_technology = tech_synthetic_lewd_virgin_princess }
+			}
+			has_technology = tech_lewd_princess_industrial_revolution
+			OR = { is_robot_empire = yes has_technology = tech_lewd_princess_gene }
+			OR = { is_regular_empire = no has_technology = tech_lewd_princess_oiran }
+		}
+	}
+}
+
+# 最近完成的科技是否为魔物娘科技（Country 作用域；130 条魔物娘科技，不含 tech_secrets_* 与 temptress 附庸科技）
+last_researched_tech_is_monster_girl = {
+	OR = {
+		last_increased_tech = tech_advanced_lust_prosthesis
+		last_increased_tech = tech_advanced_sexual_energy_circuit
+		last_increased_tech = tech_advanced_sexual_energy_component
+		last_increased_tech = tech_ancestral_mucus_container
+		last_increased_tech = tech_ancient_monster_girl_gene_analysis
+		last_increased_tech = tech_bolus_swallowing
+		last_increased_tech = tech_cell_synthetic_worker
+		last_increased_tech = tech_chemical_signal_sex
+		last_increased_tech = tech_comprehensive_cyber_worker
+		last_increased_tech = tech_compulsory_sex_education
+		last_increased_tech = tech_courtesan
+		last_increased_tech = tech_depth_simulated_sexual_slave
+		last_increased_tech = tech_egg_membrane_penetrator
+		last_increased_tech = tech_expand_Gynoid_whores
+		last_increased_tech = tech_expand_hive_whores
+		last_increased_tech = tech_extract_lust_subspace_material
+		last_increased_tech = tech_female_livestock_treatment_institutionalization
+		last_increased_tech = tech_Gynoid_courtesan
+		last_increased_tech = tech_gynoid_masturbator_cup
+		last_increased_tech = tech_handjob_slave
+		last_increased_tech = tech_hive_courtesan
+		last_increased_tech = tech_hive_lewd_princess_researcher
+		last_increased_tech = tech_hive_sexual_desire_analysis
+		last_increased_tech = tech_hive_sexual_slave_incubation
+		last_increased_tech = tech_holy_footjob
+		last_increased_tech = tech_holy_light
+		last_increased_tech = tech_holy_nipple_ring
+		last_increased_tech = tech_holy_pregnant
+		last_increased_tech = tech_hormonal_stimulation
+		last_increased_tech = tech_intensive_sexual_industry
+		last_increased_tech = tech_lamia_petrifaction_eyes
+		last_increased_tech = tech_lewd_princess_desire
+		last_increased_tech = tech_lewd_princess_eyes
+		last_increased_tech = tech_lewd_princess_gate
+		last_increased_tech = tech_lewd_princess_gene
+		last_increased_tech = tech_lewd_princess_gene_extension
+		last_increased_tech = tech_lewd_princess_industrial_revolution
+		last_increased_tech = tech_lewd_princess_oiran
+		last_increased_tech = tech_lewd_princess_world_shaping
+		last_increased_tech = tech_lewd_virgin_princess
+		last_increased_tech = tech_liquefy
+		last_increased_tech = tech_lust_bacteria_inoculation
+		last_increased_tech = tech_lust_demon_grace
+		last_increased_tech = tech_lust_demon_power_K
+		last_increased_tech = tech_lust_demon_power_N
+		last_increased_tech = tech_lust_demon_power_S
+		last_increased_tech = tech_lust_demon_power_T
+		last_increased_tech = tech_lust_electronic_brain
+		last_increased_tech = tech_lust_grinder
+		last_increased_tech = tech_lust_grinder_bio
+		last_increased_tech = tech_lust_Gynoid_sisters
+		last_increased_tech = tech_lust_link
+		last_increased_tech = tech_lust_mass_energy_equation
+		last_increased_tech = tech_lust_particles
+		last_increased_tech = tech_lust_powerer_gene_analysis
+		last_increased_tech = tech_lust_psionic_theory
+		last_increased_tech = tech_lust_quantum_AI
+		last_increased_tech = tech_lust_quantum_mechanics
+		last_increased_tech = tech_lust_shroud_guard
+		last_increased_tech = tech_lust_sisters
+		last_increased_tech = tech_lust_space_theory
+		last_increased_tech = tech_lust_subspace_consciousness_shaping
+		last_increased_tech = tech_lust_subspace_knowledge
+		last_increased_tech = tech_lust_subspace_radiation
+		last_increased_tech = tech_lust_subspace_radiation_exposure_experiment
+		last_increased_tech = tech_lust_subspace_radiation_torch
+		last_increased_tech = tech_lust_subspace_spiritual_communication
+		last_increased_tech = tech_lust_subspace_stabilization
+		last_increased_tech = tech_lust_subspace_traversal_theory
+		last_increased_tech = tech_lust_zero_point_theory
+		last_increased_tech = tech_masturbation_signals
+		last_increased_tech = tech_mechanical_cell
+		last_increased_tech = tech_mechanical_cell_body
+		last_increased_tech = tech_mechanical_cell_pussy
+		last_increased_tech = tech_micro_cum_amplifier
+		last_increased_tech = tech_mucus_supplement_pack
+		last_increased_tech = tech_nipple_massage
+		last_increased_tech = tech_non_conservation_sexual_energy_theorem
+		last_increased_tech = tech_public_cum_dump
+		last_increased_tech = tech_semen_bath
+		last_increased_tech = tech_sensual_snake_eyes
+		last_increased_tech = tech_sex_assessment_system
+		last_increased_tech = tech_sex_data_analysis
+		last_increased_tech = tech_sex_gene_expression
+		last_increased_tech = tech_sex_neural_network_algorithm
+		last_increased_tech = tech_sex_pheromone
+		last_increased_tech = tech_sexual_behavior_imitation
+		last_increased_tech = tech_sexual_desire_compression
+		last_increased_tech = tech_sexual_energy_accelerator
+		last_increased_tech = tech_sexual_energy_amplifier
+		last_increased_tech = tech_sexual_energy_array
+		last_increased_tech = tech_sexual_energy_collection_instinct
+		last_increased_tech = tech_sexual_energy_conservation_theory
+		last_increased_tech = tech_sexual_energy_database
+		last_increased_tech = tech_sexual_energy_discovery
+		last_increased_tech = tech_sexual_energy_engine
+		last_increased_tech = tech_sexual_energy_material
+		last_increased_tech = tech_sexual_energy_purification
+		last_increased_tech = tech_sexual_energy_snake_scale
+		last_increased_tech = tech_sexual_energy_source_research
+		last_increased_tech = tech_sexual_energy_stabilization
+		last_increased_tech = tech_sexual_industrial_facility
+		last_increased_tech = tech_sexual_mania
+		last_increased_tech = tech_sexual_pleasure_signal
+		last_increased_tech = tech_sexual_radiation_interference
+		last_increased_tech = tech_sexual_slave_industry
+		last_increased_tech = tech_sexual_slave_training
+		last_increased_tech = tech_sexual_slave_worker_drone
+		last_increased_tech = tech_sexual_slavery_industry_legalization
+		last_increased_tech = tech_sexual_synaptic_network
+		last_increased_tech = tech_sexualism
+		last_increased_tech = tech_sexuality_data_streaming
+		last_increased_tech = tech_sexy_white_silk
+		last_increased_tech = tech_ship_stationed_lewd_princess
+		last_increased_tech = tech_shroud_cognition
+		last_increased_tech = tech_simulated_sexual_slave
+		last_increased_tech = tech_slime_condom
+		last_increased_tech = tech_snake_oiran
+		last_increased_tech = tech_snake_ovipositor
+		last_increased_tech = tech_snake_tail_massage_stick
+		last_increased_tech = tech_synthetic_angel
+		last_increased_tech = tech_synthetic_lamia
+		last_increased_tech = tech_synthetic_lewd_virgin_princess
+		last_increased_tech = tech_synthetic_slime
+		last_increased_tech = tech_tentacle_box
+		last_increased_tech = tech_thorough_cloaca
+		last_increased_tech = tech_voluntary_whore
+		last_increased_tech = tech_what_is_love
+		last_increased_tech = tech_winding_sex
+		last_increased_tech = tech_wrap_sex
+	}
+}

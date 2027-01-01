@@ -1,0 +1,38 @@
+tradition_monster_girl = {
+	tree_template = "tree_11_111"
+	adoption_bonus = "tr_monster_girl_adopt"
+	finish_bonus = "tr_monster_girl_finish"
+
+	potential = {
+		OR = {
+			is_species_class = SUCCUBUS
+			is_species_class = VAMPIRE
+			is_species_class = ANGEL_F
+			is_species_class = DRAGON
+			is_species_class = ELF_GIRL
+			is_species_class = FOX
+			is_species_class = ALRAUNE
+			is_species_class = GOLEM
+			is_species_class = INF_GIRL
+			is_species_class = Azur_Lane_R
+			is_species_class = Azur_Lane_k
+			is_species_class = Azur_Lane_camp_k
+		}
+	}
+
+	traditions = {
+		"tr_early_maturity"
+		"tr_hungry_culture"
+		"tr_one_night_stand"
+		"tr_breaking_ceremony"
+		"tr_encourage_sex"
+	}
+
+	ai_weight = {
+		factor = 100
+		modifier = {
+			factor = @ap_pending_tradition_suppress
+			has_ap_pending = yes
+		}
+	}
+}

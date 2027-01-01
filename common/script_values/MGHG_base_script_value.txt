@@ -1,432 +1,1009 @@
+#计算
 var_mm = {
-	add = $VAR$
-	[[MULT]
-		mult = $MULT$
-	]
-	[[ADD]
-		add = $ADD$
-	]
-	[[MAX]
-		max = $MAX$
-	]
-	[[MIN]
-		min = $MIN$
-	]
+    add = $VAR$
+    [[MULT]
+        mult = $MULT$
+    ]
+    [[ADD]
+        add = $ADD$
+    ]
+    [[FLOOR]
+        floor = $FLOOR$
+    ]
+    [[CEILING]
+        ceiling = $CEILING$
+    ]
+    [[ROUND]
+        round = $ROUND$
+    ]
+    [[MAX]
+        max = $MAX$
+    ]
+    [[MIN]
+        min = $MIN$
+    ]
+}
+
+#平方和公式
+quadratic_sum = {
+    add = $N$
+    mult = value:var_mm|VAR|$N$|ADD|1|
+    mult = value:var_mm|VAR|$N$|MULT|2|ADD|1|
+    divide = 6
 }
 
 #魔物娘人口
 num_monster_girl = {
-	complex_trigger_modifier = {
-		trigger = count_owned_pop_amount
-		parameters = {
-			limit = {
-				is_monster_girl = yes
-			}
-		}
-		mode = add
-		[[MULT]
-			mult = $MULT$
-		]
-	}
+    complex_trigger_modifier = {
+        trigger = count_owned_pop_amount
+        parameters = {
+            limit = {
+                is_monster_girl = yes
+            }
+        }
+        mode = add
+        [[MULT]
+            mult = $MULT$
+        ]
+    }
+}
+
+#欲魔人口
+num_lust_demon = {
+    complex_trigger_modifier = {
+        trigger = count_owned_pop_amount
+        parameters = {
+            limit = {
+                species = {
+                    is_archetype = LUST_DEMON
+                }
+            }
+        }
+        mode = add
+        [[MULT]
+            mult = $MULT$
+        ]
+    }
 }
 
 #统计物种人口数量
 num_species_pops = {
-	complex_trigger_modifier = {
-		trigger = count_owned_pop_amount
-		parameters = {
-			limit = {
-				is_species_class = $SPECIES$
-			}
-		}
-		mode = add
-	}
-	[[SPECIES1]
-		complex_trigger_modifier = {
-			trigger = count_owned_pop_amount
-			parameters = {
-				limit = {
-					is_species_class = $SPECIES1$
-				}
-			}
-			mode = add
-		}
-	]
-	[[MULT]
-		mult = $MULT$
-	]
+    complex_trigger_modifier = {
+        trigger = count_owned_pop_amount
+        parameters = {
+            limit = {
+                is_species_class = $SPECIES$
+            }
+        }
+        mode = add
+    }
+    [[SPECIES1]
+        complex_trigger_modifier = {
+            trigger = count_owned_pop_amount
+            parameters = {
+                limit = {
+                    is_species_class = $SPECIES1$
+                }
+            }
+            mode = add
+        }
+    ]
+    [[MULT]
+        mult = $MULT$
+    ]
 }
 
 #统计特质人口数量
 num_trait_pops = {
-	complex_trigger_modifier = {
-		trigger = count_owned_pop_amount
-		parameters = {
-			limit = {
-				has_trait = $TRAIT$
-			}
-		}
-		mode = add
-	}
-	[[TRAIT2]
-		complex_trigger_modifier = {
-			trigger = count_owned_pop_amount
-			parameters = {
-				limit = {
-					has_trait = $TRAIT2$
-				}
-			}
-			mode = add
-		}
-	]
-	[[MULT]
-		mult = $MULT$
-	]
+    complex_trigger_modifier = {
+        trigger = count_owned_pop_amount
+        parameters = {
+            limit = {
+                has_trait = $TRAIT$
+            }
+        }
+        mode = add
+    }
+    [[TRAIT2]
+        complex_trigger_modifier = {
+            trigger = count_owned_pop_amount
+            parameters = {
+                limit = {
+                    has_trait = $TRAIT2$
+                }
+            }
+            mode = add
+        }
+    ]
+    [[MULT]
+        mult = $MULT$
+    ]
 }
 
 #特定区划数量
 num_specific_district = {
-	complex_trigger_modifier = {
-		trigger = num_districts
-		parameters = {
-			type = $DISTRICTS$
-		}
-		mode = add
-	}
+    complex_trigger_modifier = {
+        trigger = num_districts
+        parameters = {
+            type = $DISTRICTS$
+        }
+        mode = add
+    }
 }
 
 #魔物娘物种数量
 num_monster_girl_species = {
-	modifier = {
-		add = 1
-		any_owned_pop_group = {
-			is_species_class = LAMIA
-		}
-	}
-	modifier = {
-		add = 1
-		any_owned_pop_group = {
-			is_species_class = ANGEL
-		}
-	}
-	modifier = {
-		add = 1
-		any_owned_pop_group = {
-			is_species_class = SLIME
-		}
-	}
-	modifier = {
-		add = 1
-		any_owned_pop_group = {
-			is_species_class = SUCCUBUS
-		}
-	}
-	modifier = {
-		add = 1
-		any_owned_pop_group = {
-			is_species_class = VAMPIRE
-		}
-	}
-	modifier = {
-		add = 1
-		any_owned_pop_group = {
-			is_species_class = ZOMBIE
-		}
-	}
-	modifier = {
-		add = 1
-		any_owned_pop_group = {
-			is_species_class = ANGEL_F
-		}
-	}
-	modifier = {
-		add = 1
-		any_owned_pop_group = {
-			is_species_class = DRAGON
-		}
-	}
-	modifier = {
-		add = 1
-		any_owned_pop_group = {
-			is_species_class = ELF_GIRL
-		}
-	}
-	modifier = {
-		add = 1
-		any_owned_pop_group = {
-			is_species_class = GOLEM
-		}
-	}
-	modifier = {
-		add = 1
-		any_owned_pop_group = {
-			is_species_class = INF_GIRL
-		}
-	}
-	modifier = {
-		add = 1
-		any_owned_pop_group = {
-			is_species_class = Azur_Lane_k
-		}
-	}
-	modifier = {
-		add = 1
-		any_owned_pop_group = {
-			is_species_class = Azur_Lane_R
-		}
-	}
-	[[MAX]
-		max = $MAX$
-	]
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = LAMIA
+        }
+    }
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = ANGEL
+        }
+    }
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = SLIME
+        }
+    }
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = SUCCUBUS
+        }
+    }
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = VAMPIRE
+        }
+    }
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = ZOMBIE
+        }
+    }
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = ANGEL_F
+        }
+    }
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = DRAGON
+        }
+    }
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = ELF_GIRL
+        }
+    }
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = FOX
+        }
+    }
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = ALRAUNE
+        }
+    }
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = GOLEM
+        }
+    }
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = INF_GIRL
+        }
+    }
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = SAINT_F
+        }
+    }
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = Azur_Lane_R
+        }
+    }
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = Azur_Lane_k
+        }
+    }
+    modifier = {
+        add = 1
+        any_owned_pop_group = {
+            is_species_class = Azur_Lane_camp_k
+        }
+    }
+    [[MAX]
+        max = $MAX$
+    ]
 }
 
 #领袖随机器
 MGHG_leader_randomizer = {
-	base = 1
-	[[ETHIC]
-		modifier = {
-			add = 1
-			is_$ETHIC$ = yes
-		}
-	]
-	modifier = {
-		factor = 0
-		has_global_flag = $LEADER_ID$
-	}
-	modifier = {
-		factor = 0
-		has_country_flag = dismissed_$LEADER_ID$
-	}
+    base = 1
+    [[ETHIC]
+        modifier = {
+            add = 1
+            is_$ETHIC$ = yes
+        }
+    ]
+    modifier = {
+        factor = 0
+        has_global_flag = $LEADER_ID$
+    }
+    modifier = {
+        factor = 0
+        has_country_flag = dismissed_$LEADER_ID$
+    }
 }
 
 #淫能等级
 lust_psionic_level_species = {
-	add = species.modifier:lust_psionic_species
-	add = owner.modifier:lust_psionic_species_country
-	min = 0
-	max = 5
+    add = modifier:lust_psionic_species
+    modifier = {
+        exists = owner
+        add = owner.modifier:lust_psionic_species_country
+    }
+    min = 0
+    max = 5
 }
 
 lust_psionic_level_leader = {
-	add = value:lust_psionic_level_species
-	add = modifier:lust_psionic_leader
-	modifier = {
-		set = 9
-		is_super_lust_psionic_leader = yes
-	}
-	min = 0
-	max = 9
-	modifier = {
-		add = 1
-		has_any_chosen_one_leader_trait = yes
-	}
+    add = value:lust_psionic_level_species
+    add = modifier:lust_psionic_leader
+    modifier = {
+        set = 9
+        is_super_lust_psionic_leader = yes
+    }
+    min = 0
+    max = 9
+    modifier = {
+        add = 1
+        has_any_chosen_one_leader_trait = yes
+    }
 }
 
 lust_psionic_level = {
-	add = value:lust_psionic_level_leader
-	add = modifier:lust_psionic_additional_leader
-	modifier = {
-		add = 1
-		is_ruler = yes
-		owner = {
-			has_valid_civic = civic_lust_psionic_fire
-		}
-	}
-	modifier = {
-		set = 16
-		has_leader_flag = K_god
-	}
-	modifier = {
-		set = 22
-		has_leader_flag = S_god
-	}
-	add = owner.modifier:lust_psionic_additional
-	max = 66
-	modifier = {
-		set = 66
-		has_leader_flag = legendary_Slaaanesh_girl
-	}
-}
-
-lust_psionic_level_job = {
-	add = value:lust_psionic_level_species
-	add = owner.modifier:lust_psionic_additional
+    add = value:lust_psionic_level_leader
+    add = modifier:lust_psionic_additional_leader
+    modifier = {
+        add = 1
+        is_ruler = yes
+        owner = {
+            has_valid_civic = civic_lust_psionic_fire
+        }
+    }
+    add = owner.modifier:lust_psionic_additional
+    max = 66
+    modifier = {
+        set = 66
+        has_leader_flag = legendary_Slaaanesh_girl
+    }
 }
 
 lust_psionic_level_gain = {
-	add = value:lust_psionic_level
-	pow = 3
-	ceiling = yes
-	mult = 0.02
-	add = value:lust_psionic_level
+    add = value:lust_psionic_level
+    pow = 3
+    ceiling = yes
+    mult = 0.02
+    add = value:lust_psionic_level
+}
+
+lust_psionic_level_job = {
+    add = value:lust_psionic_level_species
+    add = owner.modifier:lust_psionic_additional
 }
 
 lust_psionic_level_job_gain = {
-	add = value:lust_psionic_level_job
-	pow = 3
-	ceiling = yes
-	mult = 0.02
-	add = value:lust_psionic_level_job
+    modifier = {
+        exists = leader
+        leader.species = {
+            is_same_species = owner_main_species
+        }
+        add = leader.value:lust_psionic_level_job
+    }
+    modifier = {
+        if = {
+            limit = { exists = leader }
+            leader.species = {
+                NOT = { is_same_species = owner_main_species }
+            }
+        }
+        owner.ruler.species = {
+            is_same_species = owner_main_species
+        }
+        add = owner.ruler.value:lust_psionic_level_job
+    }
+    pow = 3
+    ceiling = yes
+    mult = 0.02
+    modifier = {
+        exists = leader
+        leader.species = {
+            is_same_species = owner_main_species
+        }
+        add = leader.value:lust_psionic_level_job
+    }
+    modifier = {
+        if = {
+            limit = { exists = leader }
+            leader.species = {
+                NOT = { is_same_species = owner_main_species }
+            }
+        }
+        owner.ruler.species = {
+            is_same_species = owner_main_species
+        }
+        add = owner.ruler.value:lust_psionic_level_job
+    }
 }
 
 lust_psionic_level_pow = {
-	base = $BASE$
-	pow = value:lust_psionic_level
+    base = $BASE$
+    pow = value:lust_psionic_level
 }
 
 #岗位数目
 num_MGHG_jobs = {
-	complex_trigger_modifier = {
-		trigger = num_assigned_jobs
-		parameters = {
-			job = $JOB$
-		}
-		mode = add
-		mult = 0.01
-	}
-	[[MULT]
-		mult = $MULT$
-	]
-	[[MAX]
-		max = $MAX$
-	]
-	[[FLOOR]
-		floor = $FLOOR$
-	]
+    complex_trigger_modifier = {
+        trigger = num_assigned_jobs
+        parameters = {
+            job = $JOB$
+        }
+        mode = add
+        mult = 0.01
+    }
+    [[MULT]
+        mult = $MULT$
+    ]
+    [[MAX]
+        max = $MAX$
+    ]
+    [[FLOOR]
+        floor = $FLOOR$
+    ]
 }
 
 #劳动力数目
-num_MGHG_workfore = {
-	complex_trigger_modifier = {
-		trigger = count_owned_workforce
-		parameters = {
-			limit = {
-				has_job_type = $JOB$
-			}
-		}
-		mode = add
-	}
-	[[MULT]
-		mult = $MULT$
-	]
-	[[MIN]
-		min = $MIN$
-	]
-	[[MAX]
-		min = $MAX$
-	]
+num_MGHG_workforce = {
+    complex_trigger_modifier = {
+        trigger = count_owned_workforce
+        parameters = {
+            limit = {
+                has_job_type = $JOB$
+            }
+        }
+        mode = add
+        mult = 0.01
+    }
+    [[MULT]
+        mult = $MULT$
+    ]
+    [[MIN]
+        min = $MIN$
+    ]
+    [[MAX]
+        max = $MAX$
+    ]
 }
 
 #妓女产出加成
 whores_mult = {
-	[[BASE]
-		add = $BASE$
-	]
-	add = value:scripted_modifier_mult|MODIFIER|planet_whores_produces_mult|
-	add = value:scripted_modifier_mult|MODIFIER|planet_harlots_produces_mult|
-	subtract = 1
-	[[MIN]
-		min = $MIN$
-	]
-	[[MAX]
-		max = $MAX$
-	]
+    [[BASE]
+        add = $BASE$
+    ]
+    add = value:scripted_modifier_mult|MODIFIER|planet_whores_produces_mult|
+    add = value:scripted_modifier_mult|MODIFIER|planet_harlots_produces_mult|
+    subtract = 1
+    [[MIN]
+        min = $MIN$
+    ]
+    [[MAX]
+        max = $MAX$
+    ]
 }
 
 #性奴产出加成
 sex_slaves_mult = {
-	[[BASE]
-		add = $BASE$
-	]
-	add = value:scripted_modifier_mult|MODIFIER|planet_sex_slaves_produces_mult|
-	add = value:scripted_modifier_mult|MODIFIER|planet_harlots_produces_mult|
-	subtract = 1
-	[[MIN]
-		min = $MIN$
-	]
-	[[MAX]
-		max = $MAX$
-	]
+    [[BASE]
+        add = $BASE$
+    ]
+    add = value:scripted_modifier_mult|MODIFIER|planet_sex_slaves_produces_mult|
+    add = value:scripted_modifier_mult|MODIFIER|planet_harlots_produces_mult|
+    subtract = 1
+    [[MIN]
+        min = $MIN$
+    ]
+    [[MAX]
+        max = $MAX$
+    ]
 }
 
 #名媛产出加成
 courtesan_mult = {
-	[[BASE]
-		add = $BASE$
-	]
-	add = value:scripted_modifier_mult|MODIFIER|planet_courtesan_produces_mult|
-	add = value:scripted_modifier_mult|MODIFIER|planet_harlots_produces_mult|
-	subtract = 1
-	[[MIN]
-		min = $MIN$
-	]
-	[[MAX]
-		max = $MAX$
-	]
+    [[BASE]
+        add = $BASE$
+    ]
+    add = value:scripted_modifier_mult|MODIFIER|planet_courtesan_produces_mult|
+    add = value:scripted_modifier_mult|MODIFIER|planet_harlots_produces_mult|
+    subtract = 1
+    [[MIN]
+        min = $MIN$
+    ]
+    [[MAX]
+        max = $MAX$
+    ]
 }
 
 #领袖数目
 num_trait_leader = {
-	complex_trigger_modifier = {
-		trigger = count_owned_leader
-		parameters = {
-			limit = {
-				has_trait = $TRAIT$
-			}
-		}
-		mode = add
-	}
+    complex_trigger_modifier = {
+        trigger = count_owned_leader
+        parameters = {
+            limit = {
+                has_trait = $TRAIT$
+            }
+        }
+        mode = add
+    }
 }
 
 #资源收入
 monthly_resource_mult = {
-	complex_trigger_modifier = {
-		trigger = resource_revenue_compare
-		parameters = {
-			resource = $RESOURCE$
-		}
-		mode = add
-	}
-	[[MULT]
-		mult = $MULT$
-	]
-	[[FACTOR]
-		factor = $FACTOR$
-	]
-	[[MIN]
-		min = $MIN$
-	]
-	[[MAX]
-		max = $MAX$
-	]
+    complex_trigger_modifier = {
+        trigger = resource_revenue_compare
+        parameters = {
+            resource = $RESOURCE$
+        }
+        mode = add
+    }
+    [[MULT]
+        mult = $MULT$
+    ]
+    [[FACTOR]
+        factor = $FACTOR$
+    ]
+    [[MIN]
+        min = $MIN$
+    ]
+    [[MAX]
+        max = $MAX$
+    ]
 }
 
 #资源结余
 resource_stockpile = {
-	complex_trigger_modifier = {
-		trigger = resource_stockpile_compare
-		parameters = {
-			resource = $RESOURCE$
-		}
-		mode = add
-	}
-	[[MULT]
-		mult = $MULT$
-	]
+    complex_trigger_modifier = {
+        trigger = resource_stockpile_compare
+        parameters = {
+            resource = $RESOURCE$
+        }
+        mode = add
+    }
+    [[MULT]
+        mult = $MULT$
+    ]
 }
-
 
 #地块数目
 num_specific_deposits = {
+    complex_trigger_modifier = {
+        trigger_scope = planet
+        trigger = count_deposits
+        parameters = {
+            type = $DEPOSIT$
+        }
+        mode = add
+    }
+    [[MULT]
+        mult = $MULT$
+    ]
+    [[FLOOR]
+        floor = $FLOOR$
+    ]
+}
+
+#舰船消耗
+ship_cost = {
+    base = $COST$
+    mult = $MULT$
+    [[FACTOR]
+        mult = $FACTOR$
+    ]
+}
+
+#城市区划数量
+num_city_districts = {
+    complex_trigger_modifier = {
+        trigger = num_districts
+        potential = {
+            exists = owner
+            owner = {
+                is_regular_empire = yes
+            }
+        }
+        parameters = {
+            type = district_city
+        }
+        mode = add
+    }
+    complex_trigger_modifier = {
+        trigger = num_districts
+        potential = {
+            has_deposit = d_crashed_slaver_ship
+        }
+        parameters = {
+            type = district_crashed_slaver_ship
+        }
+        mode = add
+    }
+    complex_trigger_modifier = {
+        trigger = num_districts
+        potential = {
+            has_modifier = resort_colony
+        }
+        parameters = {
+            type = district_resort
+        }
+        mode = add
+    }
+    complex_trigger_modifier = {
+        trigger = num_districts
+        potential = {
+            has_modifier = penal_colony
+        }
+        parameters = {
+            type = district_prison
+        }
+        mode = add
+    }
+    complex_trigger_modifier = {
+        trigger = num_districts
+        potential = {
+            has_modifier = slave_colony
+        }
+        parameters = {
+            type = district_slave
+        }
+        mode = add
+    }
+    complex_trigger_modifier = {
+        trigger = num_districts
+        potential = {
+            exists = owner
+            owner = {
+                is_hive_empire = yes
+            }
+        }
+        parameters = {
+            type = district_hive
+        }
+        mode = add
+    }
+    complex_trigger_modifier = {
+        trigger = num_districts
+        potential = {
+            exists = owner
+            owner = {
+                is_machine_empire = yes
+            }
+        }
+        parameters = {
+            type = district_nexus
+        }
+        mode = add
+    }
+    complex_trigger_modifier = {
+        trigger = num_districts
+        potential = {
+            is_planet_class = pc_city
+        }
+        parameters = {
+            type = district_arcology_housing
+        }
+        mode = add
+    }
+    complex_trigger_modifier = {
+        trigger = num_districts
+        potential = {
+            is_planet_class = pc_habitat
+        }
+        parameters = {
+            type = district_hab_housing
+        }
+        mode = add
+    }
+    complex_trigger_modifier = {
+        trigger = num_districts
+        potential = {
+            is_planet_class = pc_ringworld_habitable
+            exists = owner
+            owner = {
+                is_regular_empire = yes
+            }
+        }
+        parameters = {
+            type = district_rw_city
+        }
+        mode = add
+    }
+    complex_trigger_modifier = {
+        trigger = num_districts
+        potential = {
+            is_planet_class = pc_ringworld_habitable
+            exists = owner
+            owner = {
+                is_hive_empire = yes
+            }
+        }
+        parameters = {
+            type = district_rw_hive
+        }
+        mode = add
+    }
+    complex_trigger_modifier = {
+        trigger = num_districts
+        potential = {
+            is_planet_class = pc_ringworld_habitable
+            exists = owner
+            owner = {
+                is_machine_empire = yes
+            }
+        }
+        parameters = {
+            type = district_rw_nexus
+        }
+        mode = add
+    }
+    complex_trigger_modifier = {
+        trigger = num_districts
+        potential = {
+            exists = owner
+            owner = {
+                is_wilderness_empire = yes
+            }
+        }
+        parameters = {
+            type = district_craglands
+        }
+        mode = add
+    }
+    complex_trigger_modifier = {
+        trigger = num_districts
+        potential = {
+            is_planet_class = pc_ark
+        }
+        parameters = {
+            type = district_ark_city
+        }
+        mode = add
+    }
+    complex_trigger_modifier = {
+        trigger = num_districts
+        potential = {
+            exists = owner
+            owner = {
+                has_menace_perk = menp_behemoth_mind_meld
+            }
+            is_capital = yes
+        }
+        parameters = {
+            type = district_mindlink
+        }
+        mode = add
+    }
+    complex_trigger_modifier = {
+        trigger = num_districts
+        potential = {
+            is_planet_class = pc_lust_shrouded
+        }
+        parameters = {
+            type = district_shr_promiscuous
+        }
+        mode = add
+    }
+}
+
+scaling_planet_job = {
+    base = 1
+    [[MULT]
+        mult = $MULT$
+    ]
+    modifier = {
+        is_planet_class = pc_habitat
+        factor = owner.value:hab_void_dweller_jobs
+    }
+    modifier = {
+        is_planet_class = pc_ark
+        factor = 2
+    }
+    modifier = {
+        OR = {
+            is_planet_class = pc_city
+            is_planet_class = pc_hive
+            is_planet_class = pc_machine
+            is_planet_class = pc_nanotech
+            AND = {
+                is_lust_shrouded_planet = yes
+                owner = {
+                    has_technology = tech_lust_psionic_theory
+                    has_finished_psionic_tradition = yes
+                }
+            }
+        }
+        factor = 3
+    }
+    modifier = {
+        is_planet_class = pc_ringworld_habitable
+        factor = 5
+    }
+}
+
+num_city_jobs = {
+    add = value:num_city_districts
+    mult = value:scaling_planet_job
+}
+
+num_city_modifier_jobs = {
+    base = 1
+    mult = value:num_city_districts
+    mult = modifier:$MODIFIER$
+}
+
+# 魔物娘科技研究选项概率倍率（Country 作用域；无加成 = 1.0，理念 +100% = 2.0，内阁 +10% = 1.1，两者 = 2.1）
+monster_girl_tech_chance_mult = {
+	add = value:scripted_modifier_mult|MODIFIER|monster_girl_tech_chance_mult|
+}
+
+# 最近完成的魔物娘科技基础科研花费 × 2（Country 作用域；非魔物娘科技 / 无 cost 科技 = 0；不含难度与帝国修正）
+monster_girl_tech_refund_unity = {
+	base = 0
+	modifier = {
+		add = 2000
+		OR = {
+			last_increased_tech = tech_non_conservation_sexual_energy_theorem
+			last_increased_tech = tech_sex_pheromone
+			last_increased_tech = tech_sexual_behavior_imitation
+			last_increased_tech = tech_sexual_energy_engine
+			last_increased_tech = tech_sexual_mania
+		}
+	}
+	modifier = {
+		add = 2500
+		OR = {
+			last_increased_tech = tech_sexual_energy_array
+			last_increased_tech = tech_sexual_energy_stabilization
+			last_increased_tech = tech_sexual_pleasure_signal
+			last_increased_tech = tech_sexual_synaptic_network
+			last_increased_tech = tech_sexualism
+		}
+	}
+	modifier = {
+		add = 3000
+		OR = {
+			last_increased_tech = tech_advanced_sexual_energy_circuit
+			last_increased_tech = tech_chemical_signal_sex
+			last_increased_tech = tech_courtesan
+			last_increased_tech = tech_egg_membrane_penetrator
+			last_increased_tech = tech_Gynoid_courtesan
+			last_increased_tech = tech_hive_courtesan
+			last_increased_tech = tech_holy_footjob
+			last_increased_tech = tech_sex_neural_network_algorithm
+			last_increased_tech = tech_sexual_energy_purification
+			last_increased_tech = tech_sexual_industrial_facility
+			last_increased_tech = tech_snake_ovipositor
+			last_increased_tech = tech_tentacle_box
+			last_increased_tech = tech_winding_sex
+			last_increased_tech = tech_wrap_sex
+		}
+	}
+	modifier = {
+		add = 4000
+		OR = {
+			last_increased_tech = tech_compulsory_sex_education
+			last_increased_tech = tech_hive_sexual_desire_analysis
+			last_increased_tech = tech_lust_mass_energy_equation
+			last_increased_tech = tech_sex_data_analysis
+			last_increased_tech = tech_sexual_energy_material
+		}
+	}
+	modifier = {
+		add = 5000
+		OR = {
+			last_increased_tech = tech_lust_particles
+			last_increased_tech = tech_sex_assessment_system
+			last_increased_tech = tech_sex_gene_expression
+			last_increased_tech = tech_sexual_energy_accelerator
+			last_increased_tech = tech_sexuality_data_streaming
+		}
+	}
+	modifier = {
+		add = 6000
+		OR = {
+			last_increased_tech = tech_advanced_sexual_energy_component
+			last_increased_tech = tech_ancient_monster_girl_gene_analysis
+			last_increased_tech = tech_expand_Gynoid_whores
+			last_increased_tech = tech_expand_hive_whores
+			last_increased_tech = tech_hormonal_stimulation
+			last_increased_tech = tech_intensive_sexual_industry
+			last_increased_tech = tech_lust_quantum_AI
+			last_increased_tech = tech_lust_quantum_mechanics
+			last_increased_tech = tech_mucus_supplement_pack
+			last_increased_tech = tech_nipple_massage
+			last_increased_tech = tech_sexual_desire_compression
+			last_increased_tech = tech_sexual_energy_snake_scale
+			last_increased_tech = tech_sexy_white_silk
+			last_increased_tech = tech_thorough_cloaca
+			last_increased_tech = tech_voluntary_whore
+		}
+	}
+	modifier = {
+		add = 8000
+		OR = {
+			last_increased_tech = tech_lust_psionic_theory
+			last_increased_tech = tech_sexual_energy_amplifier
+			last_increased_tech = tech_sexual_energy_source_research
+			last_increased_tech = tech_sexual_slave_worker_drone
+			last_increased_tech = tech_sexual_slavery_industry_legalization
+			last_increased_tech = tech_shroud_cognition
+			last_increased_tech = tech_simulated_sexual_slave
+		}
+	}
+	modifier = {
+		add = 10000
+		OR = {
+			last_increased_tech = tech_depth_simulated_sexual_slave
+			last_increased_tech = tech_hive_sexual_slave_incubation
+			last_increased_tech = tech_lust_space_theory
+			last_increased_tech = tech_sexual_slave_industry
+			last_increased_tech = tech_sexual_slave_training
+		}
+	}
+	modifier = {
+		add = 12000
+		OR = {
+			last_increased_tech = tech_bolus_swallowing
+			last_increased_tech = tech_gynoid_masturbator_cup
+			last_increased_tech = tech_handjob_slave
+			last_increased_tech = tech_holy_nipple_ring
+			last_increased_tech = tech_lust_bacteria_inoculation
+			last_increased_tech = tech_lust_electronic_brain
+			last_increased_tech = tech_lust_Gynoid_sisters
+			last_increased_tech = tech_lust_sisters
+			last_increased_tech = tech_lust_subspace_knowledge
+			last_increased_tech = tech_masturbation_signals
+			last_increased_tech = tech_micro_cum_amplifier
+			last_increased_tech = tech_slime_condom
+			last_increased_tech = tech_snake_tail_massage_stick
+			last_increased_tech = tech_what_is_love
+		}
+	}
+	modifier = {
+		add = 16000
+		OR = {
+			last_increased_tech = tech_lust_powerer_gene_analysis
+			last_increased_tech = tech_mechanical_cell
+			last_increased_tech = tech_sexual_energy_conservation_theory
+		}
+	}
+	modifier = {
+		add = 20000
+		OR = {
+			last_increased_tech = tech_extract_lust_subspace_material
+			last_increased_tech = tech_lust_subspace_radiation_torch
+			last_increased_tech = tech_lust_zero_point_theory
+			last_increased_tech = tech_public_cum_dump
+		}
+	}
+	modifier = {
+		add = 24000
+		OR = {
+			last_increased_tech = tech_cell_synthetic_worker
+			last_increased_tech = tech_comprehensive_cyber_worker
+			last_increased_tech = tech_liquefy
+			last_increased_tech = tech_lust_subspace_radiation
+			last_increased_tech = tech_lust_subspace_radiation_exposure_experiment
+			last_increased_tech = tech_mechanical_cell_body
+			last_increased_tech = tech_mechanical_cell_pussy
+			last_increased_tech = tech_semen_bath
+			last_increased_tech = tech_sensual_snake_eyes
+			last_increased_tech = tech_synthetic_angel
+			last_increased_tech = tech_synthetic_lamia
+			last_increased_tech = tech_synthetic_slime
+		}
+	}
+	modifier = {
+		add = 32000
+		OR = {
+			last_increased_tech = tech_female_livestock_treatment_institutionalization
+			last_increased_tech = tech_lewd_princess_eyes
+			last_increased_tech = tech_lewd_princess_gate
+			last_increased_tech = tech_lewd_princess_industrial_revolution
+			last_increased_tech = tech_lewd_princess_world_shaping
+		}
+	}
+	modifier = {
+		add = 40000
+		OR = {
+			last_increased_tech = tech_hive_lewd_princess_researcher
+			last_increased_tech = tech_lewd_princess_oiran
+			last_increased_tech = tech_lust_subspace_spiritual_communication
+			last_increased_tech = tech_ship_stationed_lewd_princess
+		}
+	}
+	modifier = {
+		add = 48000
+		OR = {
+			last_increased_tech = tech_ancestral_mucus_container
+			last_increased_tech = tech_holy_light
+			last_increased_tech = tech_holy_pregnant
+			last_increased_tech = tech_lamia_petrifaction_eyes
+			last_increased_tech = tech_lewd_princess_desire
+			last_increased_tech = tech_lewd_virgin_princess
+			last_increased_tech = tech_lust_link
+			last_increased_tech = tech_lust_subspace_traversal_theory
+			last_increased_tech = tech_sexual_radiation_interference
+			last_increased_tech = tech_snake_oiran
+		}
+	}
+	modifier = {
+		add = 64000
+		OR = {
+			last_increased_tech = tech_lewd_princess_gene
+			last_increased_tech = tech_lust_subspace_stabilization
+			last_increased_tech = tech_synthetic_lewd_virgin_princess
+		}
+	}
+	modifier = {
+		add = 80000
+		OR = {
+			last_increased_tech = tech_advanced_lust_prosthesis
+			last_increased_tech = tech_lewd_princess_gene_extension
+			last_increased_tech = tech_lust_subspace_consciousness_shaping
+		}
+	}
+	modifier = {
+		add = 96000
+		OR = {
+			last_increased_tech = tech_lust_grinder
+			last_increased_tech = tech_lust_grinder_bio
+			last_increased_tech = tech_lust_shroud_guard
+		}
+	}
+}
+
+# 星球 / 殖民地非主族人口数（Planet / Colony 作用域；4.x pop amount 100 = 1，已换算为人口数）
+non_main_species_pops = {
 	complex_trigger_modifier = {
-		trigger_scope = planet
-		trigger = count_deposits
+		trigger = count_owned_pop_amount
 		parameters = {
-			type = $DEPOSIT$
+			limit = {
+				NOT = { is_same_species = owner_main_species }
+			}
 		}
 		mode = add
-		[[MULT]
-			mult = $MULT$
-		]
+		mult = 0.01
 	}
 }

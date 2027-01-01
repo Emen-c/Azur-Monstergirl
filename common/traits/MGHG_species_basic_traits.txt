@@ -1,0 +1,1526 @@
+# species_potential_add = {}
+# show the trait to add to species when genemodding or randomizing traits.
+# Scopes are this = species, from = country performing the modification.
+# default = always=yes
+
+# species_possible_remove = {}
+# allow to remove the trait when genemodding.
+# Scopes are this = species, from = country performing the modification.
+# default = always=yes
+
+#尼德霍格的馈赠
+trait_you_are_monster_girl = {
+	cost = 0
+	icon = "gfx/interface/icons/traits/basic_traits/trait_you_are_monster_girl.dds"
+	category = normal
+	initial = yes
+	species_potential_add = {
+		always = no
+	}
+	species_possible_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	randomized = no
+
+	opposites = {
+		"trait_dickman"
+		"trait_lamia"
+		"trait_angel"
+		"trait_Gynoid"
+		"trait_slime"
+		"trait_succubus"
+		"trait_vampire"
+		"trait_zombie_girl"
+		"trait_angel_fallen"
+		"trait_dragon"
+		"trait_elf_girl"
+		"trait_fox"
+		"trait_alraune"
+		"trait_golem"
+		"trait_inf_girl"
+		"trait_saint"
+		"trait_azur_a1"
+		"trait_azurlanegirls"
+	}
+
+	allowed_archetypes = {
+		BIOLOGICAL
+		LITHOID
+		MACHINE
+		ELF
+		Magical_Bitch
+		Magical_Girl
+		Lust_Girl
+		TENTACLE
+		LOVEMACHINE
+		NYTO
+		EILD
+		WARSHIPGIRL
+		SHENHAI
+		UNITED_FLEET
+		KANSEN
+	}
+	tags = { positive basic special }
+
+	sorting_priority = 30
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = traits/trait_resource
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.3
+		}
+	}
+
+	modifier = {
+		pop_bonus_workforce_mult = 0.05
+		planet_mg_pops_lust_crystal_upkeep_add = 0.3
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+	slave_cost = {
+		trade = 1000
+	}
+	assembly_score = {
+		base = 0.5
+	}
+
+}
+
+#魔人
+trait_dickman = {
+	cost = 0
+	category = normal
+	initial = no
+	sorting_priority = 30
+
+	icon = gfx/interface/icons/traits/basic_traits/trait_dickman.dds
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	randomized = no
+
+	ai_weight = {
+		weight = 0
+	}
+	slave_cost = {
+		trade = 1000
+	}
+
+	triggered_planet_growth_habitability_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_ascension_perk = ap_live_long_and_prosper
+			}
+		}
+		logistic_growth_mult = 0.2
+		bonus_pop_growth_mult = 0.2
+	}
+
+	opposites = { "trait_charismatic" "trait_weak" "trait_delicious"}
+
+	allowed_archetypes = { PRESAPIENT BIOLOGICAL }
+	tags = { positive organic species dickman basic blocks_leaders special }
+
+	modifier = {
+		pop_livestock_bonus_workforce_mult = -1
+		pop_ejaculators_bonus_workforce_mult = 1
+		pop_cat_ruler_bonus_workforce_mult = -1
+		pop_cat_specialist_bonus_workforce_mult = -1
+		pop_cat_worker_bonus_workforce_mult = 1
+		enforcer_jobs_bonus_workforce_mult = 1
+		soldier_jobs_bonus_workforce_mult = 1
+		habitability_floor_add = 0.8
+		planet_pops_upkeep_mult = -1
+		logistic_growth_mult = 2
+		pop_housing_usage_mult = -1
+		pop_amenities_usage_mult = 3
+		species_empire_size_mult = 1
+		pop_government_ethic_attraction = -1
+		species_leader_exp_gain = -1
+		negative_leader_traits_species = 4
+		army_damage_mult = 2
+		army_health = 2
+		army_collateral_damage_mult = 4
+	}
+
+}
+
+#欲魔
+trait_lust_demon_S = {
+
+	inline_script = {
+		script = traits/MGHG_base_lust_demon_trait
+		COST = 0
+		SPECIES = lust_demon_S
+	}
+
+	modifier = {
+		pop_ethic_pacifist_attraction_mult = 10
+		pop_ethic_egalitarian_attraction_mult = 5
+		species_empire_size_mult = 0.5
+		harlot_jobs_bonus_workforce_mult = 1
+		army_health = 6
+		armies_cost_mult = 10
+		armies_upkeep_mult = 10
+		army_disengage_chance_mult = -1
+		pop_livestock_bonus_workforce_mult = -1
+		planet_lust_demon_lust_crystal_upkeep_add = 20
+		planet_mg_pops_lust_crystal_upkeep_add = 1
+		planet_mg_pops_energy_upkeep_add = -1
+	}
+
+}
+
+trait_lust_demon_N = {
+
+	inline_script = {
+		script = traits/MGHG_base_lust_demon_trait
+		COST = 0
+		SPECIES = lust_demon_N
+	}
+
+	modifier = {
+		pop_ethic_xenophile_attraction_mult = 10
+		pop_ethic_spiritualist_attraction_mult = 5
+		species_empire_size_mult = 0.5
+		logistic_growth_mult = -10
+		bonus_pop_growth_mult = -10
+		erotic_technician_jobs_bonus_workforce_mult = 1
+		erotic_miner_jobs_bonus_workforce_mult = 1
+		erotic_farmer_jobs_bonus_workforce_mult = 1
+		erotic_biologist_jobs_bonus_workforce_mult = 1
+		army_damage_mult = 2
+		army_health = 14
+		armies_cost_mult = 10
+		armies_upkeep_mult = 10
+		pop_livestock_bonus_workforce_mult = -1
+		planet_lust_demon_lust_crystal_upkeep_add = 20
+		planet_mg_pops_lust_crystal_upkeep_add = 1
+		planet_mg_pops_energy_upkeep_add = -1
+	}
+
+}
+
+trait_lust_demon_K = {
+
+	inline_script = {
+		script = traits/MGHG_base_lust_demon_trait
+		COST = 0
+		SPECIES = lust_demon_K
+	}
+
+	modifier = {
+		pop_ethic_militarist_attraction_mult = 10
+		pop_ethic_authoritarian_attraction_mult = 5
+		species_empire_size_mult = 0.5
+		logistic_growth_mult = -10
+		bonus_pop_growth_mult = -10
+		erotic_enforcers_jobs_bonus_workforce_mult = 1
+		erotic_soldier_jobs_bonus_workforce_mult = 1
+		erotic_foundry_jobs_bonus_workforce_mult = 1
+		lewd_princess_maker_jobs_bonus_workforce_mult = 1
+		army_collateral_damage_mult = 8
+		army_damage_mult = 8
+		army_health = 8
+		armies_cost_mult = 10
+		armies_upkeep_mult = 10
+		army_disengage_chance_mult = -1
+		pop_livestock_bonus_workforce_mult = -1
+		planet_lust_demon_lust_crystal_upkeep_add = 20
+		planet_mg_pops_lust_crystal_upkeep_add = 1
+		planet_mg_pops_energy_upkeep_add = -1
+	}
+
+}
+
+trait_lust_demon_T = {
+
+	inline_script = {
+		script = traits/MGHG_base_lust_demon_trait
+		COST = 0
+		SPECIES = lust_demon_T
+	}
+
+	modifier = {
+		pop_ethic_xenophobe_attraction_mult = 10
+		pop_ethic_materialist_attraction_mult = 5
+		species_empire_size_mult = 0.5
+		logistic_growth_mult = -10
+		bonus_pop_growth_mult = -10
+		erotic_artisan_jobs_bonus_workforce_mult = 1
+		erotic_researcher_jobs_bonus_workforce_mult = 1
+		army_damage_mult = 9
+		army_health = 4
+		armies_cost_mult = 10
+		armies_upkeep_mult = 10
+		pop_livestock_bonus_workforce_mult = -1
+		planet_lust_demon_lust_crystal_upkeep_add = 20
+		planet_mg_pops_lust_crystal_upkeep_add = 1
+		planet_mg_pops_energy_upkeep_add = -1
+	}
+
+}
+
+#圣姬
+trait_saint = {
+	cost = 0
+	category = normal
+	initial = no
+	sorting_priority = 30
+
+	icon = gfx/interface/icons/traits/basic_traits/trait_saint.dds
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	randomized = no
+
+	allowed_archetypes = { BIOLOGICAL }
+	localized_tags = {
+		SPECIES_TRAIT_SAINT
+	}
+	tags = { positive organic species saint basic special }
+
+	resources = {
+		category = planet_pops_traits
+		produces = {
+			unity = 1
+		}
+	}
+
+	opposites = { "trait_fleeting" "trait_enduring" "trait_venerable" "trait_pathogenic_genes" "trait_unruly" "trait_repugnant" "trait_humanoid_existential_iteroparity" "trait_humanoid_psychological_infertility" "trait_rapid_breeders" "trait_fertile" "trait_slow_breeders" "trait_plantoid_budding" "trait_tiyanki" "trait_egg_laying" trait_incubator }
+
+	immortal_leaders = yes
+	infertile = yes
+
+	modifier = {
+		leader_species_weight_mult = 0.15
+		leader_skill_add = 1
+		pop_bonus_workforce_mult = 0.15
+		army_damage_mult = 0.5
+		army_health = 0.5
+		planet_mg_pops_unity_produces_add = 1
+		bonus_pop_growth_from_pops = 0.02
+		pop_resettlement_cost_mult = 3.5
+		pop_slave_happiness = -1
+		pop_housing_usage_mult = 0.2
+		planet_pops_upkeep_mult = 0.5
+	}
+
+	triggered_planet_pop_group_modifier_for_species = {
+		divide_over_pop_groups = no
+		bonus_pop_growth = 0.02
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+	slave_cost = {
+		trade = 1000
+	}
+	assembly_score = {
+		base = 0.5
+	}
+}
+
+trait_saint_fallen_basic = {
+	cost = 0
+	category = normal
+	initial = no
+	sorting_priority = 30
+
+	icon = gfx/interface/icons/traits/basic_traits/trait_saint_fallen.dds
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+	species_possible_merge_remove = {
+		always = no
+	}
+	randomized = no
+
+	allowed_archetypes = { BIOLOGICAL }
+	localized_tags = {
+		SPECIES_TRAIT_SAINT_F
+	}
+	tags = { positive organic species saint_f basic special }
+
+	resources = {
+		category = planet_pops_traits
+		produces = {
+			unity = 0.5
+		}
+		upkeep = {
+			lust_crystal = 1
+			food = 0.2
+		}
+	}
+
+	opposites = {}
+
+	modifier = {
+		leader_species_weight_mult = 0.15
+		logistic_growth_mult = -0.5
+		leader_skill_add = 1
+		pop_bonus_workforce_mult = 0.15
+		army_damage_mult = 1
+		planet_mg_pops_unity_produces_add = 0.5
+		planet_mg_pops_lust_crystal_upkeep_add = 1
+		planet_mg_pops_food_upkeep_add = 0.2
+		planet_pops_consumer_goods_upkeep_mult = 0.3
+		pop_amenities_usage_mult = 0.3
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+	slave_cost = {
+		trade = 1000
+	}
+	assembly_score = {
+		base = 0.5
+	}
+}
+
+#拉米亚
+trait_lamia = {
+
+	allowed_archetypes = { BIOLOGICAL }
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+	}
+	tags = { positive organic species lamia basic special }
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = traits/trait_resource
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+	}
+
+	modifier = {
+		pop_ethic_xenophile_attraction_mult = 0.5
+		leader_lifespan_add = -10
+		logistic_growth_mult = 0.1
+		erotic_trader_jobs_bonus_workforce_mult = 0.25
+		erotic_bureaucrat_jobs_bonus_workforce_mult = 0.2
+		planet_pops_food_upkeep_mult = -0.1
+		pop_environment_tolerance = -0.05
+		pop_housing_usage_add = 0.1
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_trait
+		COST = 0
+		SPECIES = lamia
+	}
+
+}
+
+#机械拉米亚
+trait_LAMIA_robot = {
+
+	localized_tags = {
+		SPECIES_TRAIT_LAMIA
+	}
+	tags = { positive machine species lamia basic special }
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+	}
+
+	modifier = {
+		pop_ethic_xenophile_attraction_mult = 0.5
+		pop_bonus_workforce_mult = 0.15
+		erotic_trader_jobs_bonus_workforce_mult = 0.25
+		erotic_bureaucrat_jobs_bonus_workforce_mult = 0.2
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_robotic_trait
+		COST = 3
+		SPECIES = lamia
+	}
+
+}
+
+#天使
+trait_angel = {
+
+	opposites = { "trait_rapid_breeders" "trait_enduring" "trait_venerable" "trait_fleeting" }
+	
+	allowed_archetypes = { BIOLOGICAL }
+	localized_tags = {
+		SPECIES_TRAIT_ANGEL
+	}
+	tags = { positive organic species angel basic special }
+
+	immortal_leaders = yes
+
+	resources = {
+		category = planet_pops_traits
+		produces = {
+			trigger = {
+				exists = owner
+				owner = {
+					OR = {
+						has_valid_civic = civic_divine_ethnic_group
+						has_valid_civic = civic_divine_ethnic_group_corporate
+						has_valid_civic = civic_divine_ethnic_group_hive
+					}
+				}
+			}
+			unity = 0.5
+		}
+		inline_script = {
+			script = traits/trait_resource
+		}
+		upkeep = {
+			energy = 0.6
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.2
+		}
+	}
+
+	modifier = {
+		leader_species_weight_mult = 0.15
+		pop_ethic_spiritualist_attraction_mult = 0.5
+		spiritualist_pop_bonus_workforce_mult = 0.1
+		materialist_pop_bonus_workforce_mult = -0.1
+		logistic_growth_mult = -0.2
+		army_damage_mult = 0.2
+		army_health = 0.3
+		leader_skill_add = 1
+		negative_leader_traits_species = -1
+		leaders_upkeep_mult = -0.1
+		lust_psionic_species = 1
+		pop_bonus_workforce_mult = 0.1
+		erotic_researcher_jobs_bonus_workforce_mult = -0.1
+		whore_jobs_bonus_workforce_mult = -0.2
+		planet_mg_pops_energy_upkeep_add = 0.6
+		planet_mg_pops_lust_crystal_upkeep_add = 0.2
+	}
+
+	triggered_pop_group_modifier = {
+		pop_bonus_workforce_mult = 0.1
+		mult = value:pop_ethic_percentage_value|ETHIC|spiritualist|
+	}
+
+	triggered_pop_group_modifier = {
+		pop_bonus_workforce_mult = -0.1
+		mult = value:pop_ethic_percentage_value|ETHIC|materialist|
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_trait
+		COST = 0
+		SPECIES = angel
+	}
+
+}
+
+#机械天使
+trait_ANGEL_robot = {
+
+	localized_tags = {
+		SPECIES_TRAIT_ANGEL
+	}
+	tags = { positive machine species angel basic special }
+
+	resources = {
+		category = planet_pops_traits
+		upkeep = {
+			energy = 0.6
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.2
+		}
+	}
+
+	modifier = {
+		leader_species_weight_mult = 0.15
+		pop_ethic_spiritualist_attraction_mult = 0.5
+		spiritualist_pop_bonus_workforce_mult = 0.1
+		materialist_pop_bonus_workforce_mult = -0.1
+		army_damage_mult = 0.2
+		army_health = 0.3
+		leader_skill_add = 1
+		negative_leader_traits_species = -1
+		leaders_upkeep_mult = -0.1
+		lust_psionic_species = 1
+		pop_bonus_workforce_mult = 0.2
+		erotic_researcher_jobs_bonus_workforce_mult = -0.1
+		whore_jobs_bonus_workforce_mult = -0.1
+		planet_mg_pops_energy_upkeep_add = 0.6
+		planet_mg_pops_lust_crystal_upkeep_add = 0.2
+	}
+
+	triggered_pop_group_modifier = {
+		pop_bonus_workforce_mult = 0.1
+		mult = value:pop_ethic_percentage_value|ETHIC|spiritualist|
+	}
+
+	triggered_pop_group_modifier = {
+		pop_bonus_workforce_mult = -0.1
+		mult = value:pop_ethic_percentage_value|ETHIC|materialist|
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_robotic_trait
+		COST = 3
+		SPECIES = angel
+	}
+
+}
+
+#机娘
+trait_Gynoid = {
+	cost = 0
+	category = robotic
+	initial = no
+	sorting_priority = 30
+	icon = "gfx/interface/icons/traits/basic_traits/trait_Gynoid.dds"
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	randomized = no
+
+	allowed_archetypes = { MACHINE ROBOT }
+
+	localized_tags = {
+		SPECIES_TRAIT_GYNOID
+	}
+	tags = { positive machine species gynoid basic special }
+
+	triggered_planet_growth_habitability_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_ascension_perk = ap_live_long_and_prosper
+			}
+		}
+		planet_pop_assembly_mult = 0.2
+	}
+	
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+	}
+
+	modifier = {
+		pop_bonus_workforce_mult = 0.1
+		roboticist_jobs_bonus_workforce_mult = -0.1
+		planet_pops_upkeep_mult = 0.05
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+	slave_cost = {
+		trade = 1000
+	}
+	assembly_score = {
+		base = 1000
+	}
+
+}
+
+#史莱姆娘
+trait_slime = {
+
+	allowed_archetypes = { BIOLOGICAL }
+	localized_tags = {
+		SPECIES_TRAIT_SLIME
+	}
+	tags = { positive organic species slime basic special }
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = traits/trait_resource
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+	}
+
+	modifier = {
+		bonus_pop_growth_mult = 0.1
+		planet_pops_food_upkeep_mult = 0.1
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_trait
+		COST = -4
+		SPECIES = slime
+	}
+
+}
+
+#机械史莱姆娘
+trait_SLIME_robot = {
+
+	localized_tags = {
+		SPECIES_TRAIT_SLIME
+	}
+	tags = { positive machine species slime basic special }
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+	}
+
+	modifier = {
+		pop_bonus_workforce_mult = 0.1
+		planet_pop_assembly_mult = 0.4
+		planet_pops_energy_upkeep_mult = 0.1
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_robotic_trait
+		COST = 3
+		SPECIES = slime
+	}
+
+}
+
+#魅魔
+trait_succubus = {
+
+	opposites = { "trait_enduring" "trait_venerable" "trait_fleeting" "trait_emotionless" }
+
+	allowed_archetypes = { BIOLOGICAL }
+	localized_tags = {
+		SPECIES_TRAIT_SUCCUBUS
+	}
+	tags = { positive organic species succubus basic special }
+
+	immortal_leaders = yes
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = traits/trait_resource
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 1
+		}
+	}
+
+	modifier = {
+		leader_species_weight_mult = 0.15
+		pop_ethic_authoritarian_attraction_mult = 0.5
+		logistic_growth_mult = 0.2
+		army_damage_mult = 0.3
+		army_health = 0.2
+		leader_skill_add = 1
+		lust_psionic_species = 1
+		pop_bonus_workforce_mult = 0.1
+		species_empire_size_mult = 0.1
+		pop_amenities_usage_add = 0.45
+		planet_pops_upkeep_mult = 0.15
+		planet_mg_pops_lust_crystal_upkeep_add = 1
+	}
+
+	triggered_planet_growth_habitability_modifier = {
+		logistic_growth_mult = 0.004
+		mult = value:var_mm|VAR|trigger:free_amenities|MULT|0.01|ROUND|yes|MAX|100|MIN|-100|
+	}
+
+	custom_tooltip_with_modifiers = mod_planet_succubus_trait_mult
+
+	inline_script = {
+		script = traits/MGHG_base_trait
+		COST = 0
+		SPECIES = succubus
+	}
+
+}
+
+#机械魅魔
+trait_SUCCUBUS_robot = {
+
+	localized_tags = {
+		SPECIES_TRAIT_SUCCUBUS
+	}
+	tags = { positive machine species succubus basic special }
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 1
+		}
+	}
+
+	modifier = {
+		leader_species_weight_mult = 0.15
+		pop_ethic_authoritarian_attraction_mult = 0.5
+		army_damage_mult = 0.3
+		army_health = 0.2
+		leader_skill_add = 1
+		lust_psionic_species = 1
+		pop_bonus_workforce_mult = 0.3
+		species_empire_size_mult = 0.1
+		pop_amenities_usage_add = 0.15
+		planet_pops_upkeep_mult = 0.05
+		planet_mg_pops_lust_crystal_upkeep_add = 1
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_robotic_trait
+		COST = 3
+		SPECIES = succubus
+	}
+
+}
+
+#吸血鬼
+trait_vampire = {
+	
+	opposites = { "trait_plantoid_budding" "trait_tiyanki" }
+
+	allowed_archetypes = { BIOLOGICAL }
+	localized_tags = {
+		SPECIES_TRAIT_VAMPIRE
+	}
+	tags = { positive organic species vampire basic special }
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = traits/trait_resource
+		}
+		upkeep = {
+			food = 0.6
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+	}
+	
+	modifier = {
+		army_damage_mult = 0.3
+		army_health = 0.2
+		leader_skill_add = 1
+		species_leader_exp_gain = 0.2
+		erotic_biologist_jobs_bonus_workforce_mult = 0.15
+		pop_cat_specialist_bonus_workforce_mult = 0.3
+		species_empire_size_mult = 0.1
+		negative_leader_traits_species = 1
+		planet_mg_pops_food_upkeep_add = 0.6
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	custom_tooltip_with_modifiers = trait_vampire_tooltip
+
+	inline_script = {
+		script = traits/MGHG_base_trait
+		COST = 0
+		SPECIES = vampire
+	}
+
+}
+
+#机械吸血鬼
+trait_VAMPIRE_robot = {
+
+	localized_tags = {
+		SPECIES_TRAIT_VAMPIRE
+	}
+	tags = { positive machine species vampire basic special }
+
+	resources = {
+		category = planet_pops_traits
+		upkeep = {
+			food = 0.6
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.6
+		}
+	}
+
+	modifier = {
+		army_damage_mult = 0.3
+		army_health = 0.2
+		leader_skill_add = 1
+		species_leader_exp_gain = 0.2
+		erotic_biologist_jobs_bonus_workforce_mult = 0.15
+		pop_cat_specialist_bonus_workforce_mult = 0.35
+		species_empire_size_mult = 0.1
+		negative_leader_traits_species = 1
+		planet_mg_pops_food_upkeep_add = 0.6
+		planet_mg_pops_lust_crystal_upkeep_add = 0.6
+	}
+
+	custom_tooltip_with_modifiers = trait_vampire_robot_tooltip
+
+	inline_script = {
+		script = traits/MGHG_base_robotic_trait
+		COST = 3
+		SPECIES = vampire
+	}
+
+}
+
+#僵尸娘
+trait_zombie_girl = {
+
+	opposites = { "trait_enduring" "trait_venerable" "trait_fleeting" }
+
+	allowed_archetypes = { BIOLOGICAL }
+	localized_tags = {
+		SPECIES_TRAIT_ZOMBIE
+	}
+	tags = { positive organic species zombie basic special }
+
+	infertile = yes
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = traits/trait_resource
+		}
+		upkeep = {
+			food = 0.25
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 1
+		}
+	}
+
+	modifier = {
+		erotic_worker_jobs_bonus_workforce_mult = 0.3
+		planet_mg_pops_food_upkeep_add = 0.25
+		planet_mg_pops_lust_crystal_upkeep_add = 1
+		species_empire_size_mult = -0.15
+		army_health = -0.1
+	}
+
+	custom_tooltip_with_modifiers = trait_zombie_girl_tooltip
+
+	triggered_pop_group_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				OR = {
+					has_ascension_perk = ap_mechromancy
+					is_monster_girl_species = {
+						SPECIES = VAMPIRE
+					}
+				}
+			}
+		}
+		species_empire_size_mult = -0.5
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_trait
+		COST = 0
+		SPECIES = zombie_girl
+	}
+
+}
+
+#堕天使
+trait_angel_fallen = {
+	
+	opposites = { "trait_rapid_breeders" "trait_repugnant" "trait_enduring" "trait_venerable" "trait_fleeting" }
+	
+	allowed_archetypes = { BIOLOGICAL }
+	localized_tags = {
+		SPECIES_TRAIT_ANGEL_F
+	}
+	tags = { positive organic species angel_fallen basic special }
+
+	immortal_leaders = yes
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = traits/trait_resource
+		}
+		upkeep = {
+			energy = 0.4
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+	}
+
+	modifier = {
+		pop_ethic_materialist_attraction_mult = 0.5
+		logistic_growth_mult = -0.2
+		army_damage_mult = 0.3
+		army_health = 0.2
+		leader_skill_add = 1
+		scientist_skill_add = 1
+		species_leader_exp_gain = 0.2
+		lust_psionic_species = 1
+		erotic_researcher_jobs_bonus_workforce_mult = 0.3
+		species_empire_size_mult = 0.15
+		leaders_upkeep_mult = 0.1
+		negative_leader_traits_species = 1
+		planet_mg_pops_energy_upkeep_add = 0.4
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_trait
+		COST = 0
+		SPECIES = angel_fallen
+	}
+
+}
+
+#机械堕天使
+trait_ANGEL_F_robot = {
+
+	localized_tags = {
+		SPECIES_TRAIT_ANGEL_F
+	}
+	tags = { positive machine species angel_fallen basic special }
+
+	resources = {
+		category = planet_pops_traits
+		upkeep = {
+			energy = 0.4
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+	}
+
+	modifier = {
+		pop_ethic_materialist_attraction_mult = 0.5
+		army_damage_mult = 0.3
+		army_health = 0.2
+		leader_skill_add = 1
+		scientist_skill_add = 1
+		species_leader_exp_gain = 0.3
+		lust_psionic_species = 1
+		pop_bonus_workforce_mult = 0.1
+		erotic_researcher_jobs_bonus_workforce_mult = 0.3
+		species_empire_size_mult = 0.15
+		leaders_upkeep_mult = 0.1
+		negative_leader_traits_species = 1
+		planet_mg_pops_energy_upkeep_add = 0.4
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_robotic_trait
+		COST = 3
+		SPECIES = angel_fallen
+	}
+
+}
+
+#龙娘
+trait_dragon = {
+
+	opposites = { "trait_rapid_breeders" }
+
+	allowed_archetypes = { BIOLOGICAL }
+	localized_tags = {
+		SPECIES_TRAIT_DRAGON
+	}
+	tags = { positive organic species dragon basic special }
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = traits/trait_resource
+		}
+		upkeep = {
+			food = 0.8
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+	}
+
+	modifier = {
+		leader_species_weight_mult = 0.15
+		leader_lifespan_add = 100
+		logistic_growth_mult = -0.5
+		planet_pops_produces_mult = 0.2
+		army_damage_mult = 0.8
+		army_health = 0.6
+		soldier_jobs_bonus_workforce_mult = 0.3
+		leader_skill_add = 1
+		commander_skill_add = 1
+		pop_bonus_workforce_mult = 0.15
+		pop_cat_worker_bonus_workforce_mult = 0.3
+		species_empire_size_mult = 0.2
+		pop_housing_usage_mult = 0.2
+		planet_mg_pops_food_upkeep_add = 0.8
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_trait
+		COST = 0
+		SPECIES = dragon
+	}
+
+}
+
+#机械龙娘
+trait_DRAGON_robot = {
+
+	localized_tags = {
+		SPECIES_TRAIT_DRAGON
+	}
+	tags = { positive machine species dragon basic special }
+
+	resources = {
+		category = planet_pops_traits
+		upkeep = {
+			energy = 0.8
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+	}
+
+	modifier = {
+		leader_species_weight_mult = 0.15
+		planet_pops_produces_mult = 0.2
+		army_damage_mult = 0.8
+		army_health = 0.6
+		soldier_jobs_bonus_workforce_mult = 0.3
+		leader_skill_add = 1
+		commander_skill_add = 2
+		pop_bonus_workforce_mult = 0.15
+		pop_cat_worker_bonus_workforce_mult = 0.3
+		species_empire_size_mult = 0.2
+		pop_housing_usage_mult = 0.2
+		planet_mg_pops_energy_upkeep_add = 0.8
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_robotic_trait
+		COST = 3
+		SPECIES = dragon
+	}
+
+}
+
+#精灵
+trait_elf_girl = {
+
+	opposites = { "trait_rapid_breeders" "trait_repugnant" }
+
+	allowed_archetypes = { BIOLOGICAL }
+	localized_tags = {
+		SPECIES_TRAIT_ELF_GIRL
+	}
+	tags = { positive organic species elf_girl basic special }
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = traits/trait_resource
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+	}
+
+	modifier = {
+		leader_species_weight_mult = 0.15
+		leader_lifespan_add = 100
+		logistic_growth_mult = -0.25
+		army_damage_mult = 0.25
+		army_health = 0.25
+		leader_skill_add = 1
+		farmer_jobs_bonus_workforce_mult = 0.15
+		erotic_biologist_jobs_bonus_workforce_mult = 0.3
+		planet_pops_upkeep_mult = 0.1
+		leaders_upkeep_mult = 0.1
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	custom_tooltip_with_modifiers = trait_elf_girl_tooltip
+
+	triggered_planet_growth_habitability_modifier = {
+		potential = {
+			always = yes
+		}
+		logistic_growth_mult = 0.03
+		mult = value:natural_value
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			exists = colony
+		}
+		pop_bonus_workforce_mult = 0.03
+		mult = colony.value:natural_value
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_trait
+		COST = 0
+		SPECIES = elf_girl
+	}
+
+}
+
+#机械精灵
+trait_ELF_GIRL_robot = {
+
+	localized_tags = {
+		SPECIES_TRAIT_ELF_GIRL
+	}
+	tags = { positive machine species elf_girl basic special }
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+	}
+
+	modifier = {
+		leader_species_weight_mult = 0.15
+		army_damage_mult = 0.25
+		army_health = 0.25
+		leader_skill_add = 1
+		pop_bonus_workforce_mult = 0.1
+		farmer_jobs_bonus_workforce_mult = 0.15
+		erotic_biologist_jobs_bonus_workforce_mult = 0.3
+		planet_pops_upkeep_mult = 0.1
+		leaders_upkeep_mult = 0.1
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	custom_tooltip_with_modifiers = trait_elf_girl_tooltip
+
+	triggered_pop_group_modifier = {
+		potential = {
+			exists = colony
+		}
+		pop_bonus_workforce_mult = 0.03
+		mult = colony.value:natural_value
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_robotic_trait
+		COST = 3
+		SPECIES = elf_girl
+	}
+
+}
+
+#狐娘
+trait_fox = {
+
+	opposites = { "trait_repugnant" }
+
+	allowed_archetypes = { BIOLOGICAL }
+	localized_tags = {
+		SPECIES_TRAIT_FOX
+	}
+	tags = { positive organic species fox basic special }
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = traits/trait_resource
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+	}
+
+	modifier = {
+		leader_lifespan_add = 20
+		influential_jobs_bonus_workforce_mult = 0.2
+		harlot_jobs_bonus_workforce_mult = 0.1
+		erotic_trader_jobs_bonus_workforce_mult = 0.25
+		planet_pops_upkeep_mult = 0.15
+		leaders_upkeep_mult = 0.1
+		trait_fox_modifier = 0.5
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_trait
+		COST = 0
+		SPECIES = fox
+	}
+
+}
+
+#机械狐娘
+trait_FOX_robot = {
+
+	localized_tags = {
+		SPECIES_TRAIT_FOX
+	}
+	tags = { positive machine species fox basic special }
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+	}
+
+	modifier = {
+		army_health = 0.2
+		pop_bonus_workforce_mult = 0.1
+		influential_jobs_bonus_workforce_mult = 0.3
+		harlot_jobs_bonus_workforce_mult = 0.25
+		erotic_trader_jobs_bonus_workforce_mult = 0.25
+		planet_pops_upkeep_mult = 0.15
+		leaders_upkeep_mult = 0.1
+		trait_fox_modifier = 0.3
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_robotic_trait
+		COST = 3
+		SPECIES = fox
+	}
+
+}
+
+#爱娜温
+trait_alraune = {
+
+	opposites = { "trait_repugnant" }
+
+	allowed_archetypes = { BIOLOGICAL }
+	localized_tags = {
+		SPECIES_TRAIT_ALRAUNE
+	}
+	tags = { positive organic species alraune basic special }
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = traits/trait_resource
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+		produces = {
+			food = 0.1
+		}
+	}
+
+	modifier = {
+		leader_lifespan_add = 40
+		army_health = 0.4
+		pop_environment_tolerance = 0.2
+		logistic_growth_mult = -0.2
+		pop_resettlement_cost_mult = 0.7
+		planet_monster_girl_pops_food_produces_add = 0.1
+		trait_alraune_modifier = 0.005
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	triggered_pop_group_modifier = {
+		potential = {
+			colony = {
+				habitable_planet_not_urban = yes
+				habitability = {
+					value >= 1
+					who = prev
+				}
+			}
+		}
+		pop_bonus_workforce_mult = 0.5
+		mult = value:alraune_habitability
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_trait
+		COST = 0
+		SPECIES = alraune
+	}
+
+}
+
+#机械爱娜温
+trait_ALRAUNE_robot = {
+
+	localized_tags = {
+		SPECIES_TRAIT_ALRAUNE
+	}
+	tags = { positive machine species alraune basic special }
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+		produces = {
+			energy = 0.2
+		}
+	}
+
+	modifier = {
+		army_health = 1
+		pop_environment_tolerance = 0.1
+		pop_bonus_workforce_mult = 0.15
+		pop_resettlement_cost_mult = 0.35
+		planet_monster_girl_pops_energy_produces_add = 0.2
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_robotic_trait
+		COST = 3
+		SPECIES = alraune
+	}
+
+}
+
+trait_golem = {
+
+	allowed_archetypes = { LITHOID }
+	localized_tags = {
+		SPECIES_TRAIT_GOLEM
+	}
+	tags = { positive organic species golem basic special }
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = traits/trait_resource
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+	}
+	
+	modifier = {
+		army_damage_mult = 0.2
+		soldier_jobs_bonus_workforce_mult = 0.15
+		worker_and_simple_drone_cat_bonus_workforce_mult = 0.15
+		harlot_jobs_bonus_workforce_mult = -0.1
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_trait
+		COST = 0
+		SPECIES = golem
+	}
+}
+
+trait_inf_girl = {
+
+	allowed_archetypes = { BIOLOGICAL }
+	localized_tags = {
+		SPECIES_TRAIT_INF_GIRL
+	}
+	tags = { positive organic species inf_girl basic special }
+
+	resources = {
+		category = planet_pops_traits
+		inline_script = {
+			script = traits/trait_resource
+		}
+		inline_script = {
+			script = upkeeps/lust_crystal_trait_upkeep
+			AMOUNT = 0.4
+		}
+	}
+
+	modifier = {
+		technician_jobs_bonus_workforce_mult = 0.3
+		foundry_jobs_bonus_workforce_mult = 0.3
+		harlot_jobs_bonus_workforce_mult = -0.2
+		planet_mg_pops_lust_crystal_upkeep_add = 0.4
+	}
+
+	inline_script = {
+		script = traits/MGHG_base_trait
+		COST = 0
+		SPECIES = inf_girl
+	}
+}

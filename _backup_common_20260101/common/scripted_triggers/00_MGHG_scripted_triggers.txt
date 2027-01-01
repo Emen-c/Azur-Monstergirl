@@ -1,0 +1,1449 @@
+#是否是魔物娘
+is_monster_girl = {
+	optimize_memory
+	OR = {
+		is_species_class = LUST_DEMON_S
+		is_species_class = LUST_DEMON_N
+		is_species_class = LUST_DEMON_K
+		is_species_class = LUST_DEMON_T
+		is_common_monster_girl = yes
+	}
+}
+
+is_common_monster_girl = {
+	optimize_memory
+	OR = {
+		has_trait = trait_you_are_monster_girl
+		is_species_class = LAMIA
+		is_species_class = ANGEL
+		is_species_class = GYNOID
+		is_species_class = GYNOID_ROBOT
+		is_species_class = SLIME
+		is_species_class = SUCCUBUS
+		is_species_class = VAMPIRE
+		is_species_class = ZOMBIE
+		is_species_class = ANGEL_F
+		is_species_class = DRAGON
+		is_species_class = ELF_GIRL
+		is_species_class = GOLEM
+		is_species_class = INF_GIRL
+		is_species_class = Azur_Lane_R
+		is_species_class = Azur_Lane_k
+	}
+}
+
+is_machine_monster_girl = {
+	optimize_memory
+	OR = {
+		AND = {
+			has_trait = trait_you_are_monster_girl
+			OR = {
+				has_trait = trait_machine_unit
+				has_trait = trait_mechanical
+			}
+		}
+		is_species_class = GYNOID
+		is_species_class = GYNOID_ROBOT
+	}
+}
+
+is_organic_monster_girl = {
+	optimize_memory
+	OR = {
+		AND = {
+			has_trait = trait_you_are_monster_girl
+			NOR = {
+				has_trait = trait_machine_unit
+				has_trait = trait_mechanical
+			}
+		}
+		is_species_class = LAMIA
+		is_species_class = ANGEL
+		is_species_class = SLIME
+		is_species_class = SUCCUBUS
+		is_species_class = VAMPIRE
+		is_species_class = ZOMBIE
+		is_species_class = ANGEL_F
+		is_species_class = DRAGON
+		is_species_class = ELF_GIRL
+		is_species_class = GOLEM
+		is_species_class = INF_GIRL
+		is_species_class = Azur_Lane_R
+		is_species_class = Azur_Lane_k
+	}
+}
+
+is_lithoid_monster_girl = {
+	optimize_memory
+	OR = {
+		AND = {
+			has_trait = trait_you_are_monster_girl
+			has_trait = trait_lithoid
+		}
+		is_species_class = GOLEM
+	}
+}
+
+is_infernal_monster_girl = {
+	optimize_memory
+	OR = {
+		AND = {
+			has_trait = trait_you_are_monster_girl
+			has_trait = trait_infernal
+		}
+		is_species_class = INF_GIRL
+	}
+}
+
+#是魔物娘物种
+is_monster_girl_species = {
+	optimize_memory
+	OR = {
+		is_species_class = $SPECIES$
+		has_trait = trait_$SPECIES$_robot
+	}
+}
+
+#是否不朽魔物娘物种
+is_immortal_monster_gril_species = {
+	optimize_memory
+	OR = {
+		is_species_class = ANGEL
+		is_species_class = SUCCUBUS
+		is_species_class = ANGEL_F
+		is_species_class = Azur_Lane_R
+		is_species_class = Azur_Lane_k
+		AND = {
+			is_machine_monster_girl = yes
+			has_trait = trait_robot_immortality
+		}
+	}
+}
+
+is_monster_girl_renown_leader = {
+	optimize_memory
+	OR = {
+		has_trait = leader_trait_renown_lamia
+		has_trait = leader_trait_renown_angel
+		has_trait = leader_trait_renown_gynoid
+	}
+}
+
+#资源建筑可用
+can_use_by_monster_girl_resource = {
+	optimize_memory
+	exists = owner
+	owner = {
+		is_monster_girl = yes
+	}
+	NOT = {
+		has_modifier = resort_colony
+	}
+}
+
+#高级建筑可用
+can_use_by_monster_girl_advanced = {
+	optimize_memory
+	exists = owner
+	owner = {
+		is_monster_girl = yes
+	}
+	NOR = {
+		has_modifier = resort_colony
+		has_modifier = slave_colony
+		has_modifier = penal_colony
+	}
+}
+
+#舒适度建筑可用
+can_use_by_monster_girl_resort = {
+	optimize_memory
+	exists = owner
+	owner = {
+		is_monster_girl = yes
+	}
+	NOR = {
+		has_modifier = slave_colony
+		has_modifier = penal_colony
+	}
+}
+
+#能使用超级机器人特质
+can_do_super_robot_modding = {
+	optimize_memory
+	hidden_trigger = { exists = from }
+	from = {
+		has_technology = tech_advanced_lust_prosthesis
+	}
+	is_monster_girl = yes
+	OR = {
+		is_archetype = MACHINE
+		is_archetype = ROBOT
+		has_trait = trait_cybernetic
+	}
+}
+
+can_do_super_species_robot_modding = {
+	optimize_memory
+	OR = {
+		AND = {
+			is_species_class = $SPECIES$
+			has_trait = trait_cybernetic
+		}
+		has_trait = trait_$SPECIES$_robot
+	}
+	from = {
+		has_technology = tech_advanced_lust_prosthesis
+	}
+}
+
+#是淫姬基因领袖
+is_lewd_princess_gene_leader = {
+	optimize_memory
+	OR = {
+		has_trait = leader_trait_Kherne
+		has_trait = leader_trait_Tseentch
+		has_trait = leader_trait_Nurgler
+		has_trait = leader_trait_Slaaanesh
+		has_trait = leader_trait_lewd_princess
+	}
+}
+
+#是传奇淫姬领袖
+is_legendary_lewd_princess_leader = {
+	optimize_memory
+	OR = {
+		has_leader_flag = legendary_Tseentch
+		has_leader_flag = legendary_Nurgler
+		has_leader_flag = legendary_Kherne
+		has_leader_flag = legendary_Slaaanesh
+	}
+}
+
+#殖民地设置
+has_harlots_designation = {
+	optimize_memory
+	OR = {
+		has_designation = col_harlots
+		has_designation = col_habitat_harlots
+		has_designation = col_capital_harlots
+	}
+}
+
+has_sex_slaves_designation = {
+	optimize_memory
+	if = {
+		limit = {
+			is_regular_empire = yes
+		}
+		OR = {
+			has_designation = col_sexual_slave
+			has_designation = col_capital_slaves
+			AND = {
+				owner = {
+					is_regular_empire = yes
+				}
+				has_designation = col_habitat_sexual_slave
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			is_hive_empire = yes
+		}
+		OR = {
+			has_designation = col_hive_sexual_slave
+			AND = {
+				owner = {
+					is_hive_empire = yes
+				}
+				has_designation = col_habitat_sexual_slave
+			}
+		}
+	}
+	else = {
+		OR = {
+			has_designation = col_sexual_slave_drone
+			AND = {
+				owner = {
+					is_machine_empire = yes
+				}
+				has_designation = col_habitat_sexual_slave
+			}
+		}
+	}
+}
+
+has_lewd_princesses_designation = {
+	optimize_memory
+	OR = {
+		has_designation = col_lewd_princess
+		has_designation = col_habitat_lewd_princess
+	}
+}
+
+has_sexual_religion_designation = {
+	optimize_memory
+	OR = {
+		has_designation = col_Aeranzfi
+		has_designation = col_Reyep
+		has_designation = col_Boranty
+		has_designation = col_Anthena
+		has_designation = col_Belphegor
+		has_designation = col_Nephthy
+		has_designation = col_Ishetar
+	}
+}
+
+#先驱者标志
+has_MGHG_precursor_intro = {
+	optimize_memory
+	OR = {
+		has_country_flag = lamia_intro
+		has_country_flag = angel_intro
+		has_country_flag = gynoid_intro
+		has_country_flag = slime_intro
+		# Still in the early stages of 'On the Shoulders of Giants'
+		AND = {
+			has_origin = origin_shoulders_of_giants
+			NOT = { has_country_flag = origin_shoulders_closure }
+		}
+	}
+}
+
+#魔物娘初始特质
+has_monster_girl_starting_trait = {
+	optimize_memory
+	OR = {
+		has_trait = leader_trait_masochism
+		has_trait = leader_trait_pregnancy_enthusiasts
+		has_trait = leader_trait_emphasize_semen
+		has_trait = leader_trait_slut
+		has_trait = leader_trait_vixen
+		has_trait = leader_trait_anal_laxity
+		has_trait = leader_trait_paedophilia
+	}
+}
+
+#淫能亲和
+is_sexual_energy_affinity = {
+	optimize_memory
+	OR = {
+		is_monster_girl = yes
+		has_trait = trait_dickman
+		has_trait = trait_sexual_energy_affinity
+		has_trait = trait_sexual_energy_affinity_robot
+	}
+}
+
+is_sex_mind_species = {
+	optimize_memory
+	species = {
+		OR = {
+			has_trait = trait_succubus
+			has_trait = trait_SUCCUBUS_robot
+			has_trait = trait_sex_addicts
+			has_trait = trait_masochistic_constitution
+			has_trait = trait_sadism_constitution
+			has_trait = trait_promiscuous
+			has_trait = trait_spermophilia
+			has_trait = trait_whorer
+			has_trait = trait_psycho_girl
+			has_trait = trait_sex_servant
+			has_trait = trait_big_dick_worship
+		}
+	}
+}
+
+is_sex_addiction_leader = {
+	optimize_memory
+	OR = {
+		has_trait_tier1or2or3 = {
+			TRAIT = leader_trait_ten_thousand_exp
+		}
+		has_trait_tier1or2or3 = {
+			TRAIT = leader_trait_masochism
+		}
+		has_trait_tier1or2or3 = {
+			TRAIT = leader_trait_raising_big_dick
+		}
+		has_trait_tier1or2or3 = {
+			TRAIT = leader_trait_pregnancy_enthusiasts
+		}
+		has_trait_tier1or2 = {
+			TRAIT = leader_trait_sex_addict
+		}
+		has_trait_tier1or2 = {
+			TRAIT = leader_trait_slut
+		}
+	}
+}
+
+is_slave_leader = {
+	optimize_memory
+	OR = {
+		has_trait_tier1or2or3 = {
+			TRAIT = leader_trait_parttime_sex_slaves
+		}
+		has_trait_tier1or2or3 = {
+			TRAIT = leader_trait_mother_daughter_slave
+		}
+		has_trait_tier1or2or3 = {
+			TRAIT = leader_trait_free_sex_slaves
+		}
+		has_trait = leader_trait_public_sex_slaves
+		has_trait = leader_trait_public_sex_slaves_gestalt
+		has_trait = leader_trait_private_sex_slaves
+		has_background_job = sexual_slave
+		has_background_job = sexual_slave_drone
+		has_background_job = public_cum_dump
+		has_background_job = frenzy_harlot
+		has_background_job = lust_pregnancy
+	}
+}
+
+is_super_lust_psionic_leader = {
+	optimize_memory
+	OR = {
+		has_trait = leader_trait_super_lust_powerer
+		has_trait = leader_trait_super_lust_powerer_2
+		has_trait = leader_trait_lewd_princess
+		has_any_chosen_one_leader_trait = yes
+		species = { is_archetype = LUST_DEMON }
+	}
+}
+
+is_lewd_demon_princess = {
+	optimize_memory
+	OR = {
+		has_trait = leader_trait_Tseentch_princess
+		has_trait = leader_trait_Kherne_princess
+		has_trait = leader_trait_Nurgler_princess
+		has_trait = leader_trait_Nurgler_princess_lithoid
+		has_trait = leader_trait_Nurgler_princess_machine
+		has_trait = leader_trait_Slaaanesh_princess
+		has_trait = leader_trait_Slaaanesh_princess_nc
+		has_trait = leader_trait_Baigei_princess
+	}
+}
+
+is_futa_monster_girl = {
+	optimize_memory
+	species = {
+		OR = {
+			has_trait = trait_angel
+			has_trait = trait_ANGEL_robot
+			has_trait = trait_angel_fallen
+			has_trait = trait_ANGEL_F_robot
+			has_trait = trait_futanari
+			has_trait = trait_hidden_futa
+			has_trait = trait_huge_penis_futa
+		}
+	}
+}
+
+has_dick_leader = {
+	optimize_memory
+	OR = {
+		AND = {
+			species = {
+				OR = {
+					is_archetype = BIOLOGICAL
+					is_archetype = LITHOID
+				}
+				is_monster_girl = no
+			}
+			gender = male
+		}
+		species = {
+			OR = {
+				is_futa_monster_girl = yes
+				has_trait = trait_succubus
+				has_trait = trait_SUCCUBUS_robot
+			}
+		}
+	}
+}
+
+has_dick_species = {
+	optimize_memory
+	species = {
+		OR = {
+			AND = {
+				OR = {
+					is_archetype = BIOLOGICAL
+					is_archetype = LITHOID
+				}
+				NOT = { species_gender = female }
+				is_monster_girl = no
+			}
+			is_futa_monster_girl = yes
+			has_trait = trait_succubus
+			has_trait = trait_SUCCUBUS_robot
+		}
+	}
+}
+
+has_renowed_portrait = {
+	optimize_memory
+	OR = {
+		species_portrait = par_renown_01
+		species_portrait = par_renown_02
+		species_portrait = par_renown_03
+		species_portrait = par_renown_04
+		species_portrait = par_renown_05
+		species_portrait = par_renown_06
+		species_portrait = par_renown_07
+		species_portrait = par_renown_08
+		species_portrait = par_renown_09
+		species_portrait = par_renown_10
+		species_portrait = par_renown_11
+		species_portrait = par_renown_12
+		species_portrait = par_renown_13
+		species_portrait = par_renown_14
+		species_portrait = par_renown_15
+		species_portrait = par_renown_16
+	}
+}
+
+has_MGHG_cyborg_trait = {
+	optimize_memory
+	OR = {
+		has_trait = trait_ovulation_promoter
+		has_trait = trait_MGHG_electronic_chastity_lock
+		has_trait = trait_MGHG_fast_template_cyber
+		has_trait = trait_MGHG_semen_jar_cyber
+		has_trait = trait_semen_absorbed_skin
+		has_trait = trait_advanced_sex_organ_module
+		has_trait = trait_MGHG_super_solid_skin
+	}
+}
+
+is_sex_god_leader = {
+	optimize_memory
+	OR = {
+		has_leader_flag = S_god
+		has_leader_flag = N_god
+		has_leader_flag = K_god
+		has_leader_flag = T_god
+	}
+}
+
+big_bang_range = {
+	optimize_memory
+	switch = {
+		trigger = galaxy_size
+		huge = {
+			distance = {
+				source = prevprev
+				type = euclidean
+				min_distance >= 0
+				max_distance <= 100
+			}
+		}
+		large = {
+			distance = {
+				source = prevprev
+				type = euclidean
+				min_distance >= 0
+				max_distance <= 89
+			}
+		}
+		medium = {
+			distance = {
+				source = prevprev
+				type = euclidean
+				min_distance >= 0
+				max_distance <= 77
+			}
+		}
+		small = {
+			distance = {
+				source = prevprev
+				type = euclidean
+				min_distance >= 0
+				max_distance <= 63
+			}
+		}
+		default = {
+			distance = {
+				source = prevprev
+				type = euclidean
+				min_distance >= 0
+				max_distance <= 45
+			}
+		}
+	}
+}
+
+country_use_lust_crystal = {
+	optimize_memory
+	OR = {
+		has_technology = tech_sexual_energy_discovery
+		has_technology = tech_sexual_energy_collection_instinct
+		has_technology = tech_sexual_energy_database
+		NOT = {
+			resource_expenses_compare = {
+				resource = lust_crystal
+				value = 0
+			}
+		}
+		resource_stockpile_compare = {
+			resource = lust_crystal
+			value > 0
+		}
+	}
+}
+
+country_use_best_slaves = {
+	optimize_memory
+	OR = {
+		has_sex_slaves_tech = yes
+		NOT = {
+			resource_expenses_compare = {
+				resource = best_slaves
+				value = 0
+			}
+		}
+		resource_stockpile_compare = {
+			resource = best_slaves
+			value > 0
+		}
+	}
+}
+
+has_sex_slaves_tech = {
+	if = {
+		limit = {
+			is_machine_empire = yes
+		}
+		has_technology = tech_simulated_sexual_slave
+	}
+	else_if = {
+		limit = {
+			is_hive_empire = yes
+		}
+		has_technology = tech_sexual_slave_worker_drone
+	}
+	else = {
+		has_technology = tech_sexual_slavery_industry_legalization
+	}
+}
+
+has_lewd_princess_tech = {
+	optimize_memory
+	if = {
+		limit = {
+			is_machine_empire = no
+			is_individual_machine = no
+		}
+		has_technology = tech_lewd_virgin_princess
+	}
+	else = {
+		has_technology = tech_synthetic_lewd_virgin_princess
+	}
+}
+
+country_use_lewd_princess = {
+	optimize_memory
+	OR = {
+		has_lewd_princess_tech = yes
+		NOT = {
+			resource_expenses_compare = {
+				resource = sr_lewd_princess
+				value = 0
+			}
+		}
+		resource_stockpile_compare = {
+			resource = sr_lewd_princess
+			value > 0
+		}
+	}
+}
+
+N_homesystem_trigger = {
+	optimize_memory
+	switch = {
+		trigger = galaxy_size
+		huge = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 360
+				max_distance <= 450
+			}
+		}
+		large = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 340
+				max_distance <= 425
+			}
+		}
+		medium = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 320
+				max_distance <= 400
+			}
+		}
+		small = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 260
+				max_distance <= 325
+			}
+		}
+		default = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 180
+				max_distance <= 225
+			}
+		}
+	}
+
+}
+
+K_homesystem_trigger = {
+	optimize_memory
+	switch = {
+		trigger = galaxy_size
+		huge = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 520
+				max_distance <= 650
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 360
+				max_distance <= 450
+			}
+		}
+		large = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 490
+				max_distance <= 615
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 340
+				max_distance <= 425
+			}
+		}
+		medium = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 470
+				max_distance <= 585
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 320
+				max_distance <= 400
+			}
+		}
+		small = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 380
+				max_distance <= 475
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 260
+				max_distance <= 325
+			}
+		}
+		default = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 260
+				max_distance <= 325
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 180
+				max_distance <= 225
+			}
+		}
+	}
+}
+
+T_homesystem_trigger = {
+	optimize_memory
+	switch = {
+		trigger = galaxy_size
+		huge = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 300
+			}
+			distance = {
+				source = event_target:K_World_system
+				type = euclidean
+				min_distance >= 300
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 480
+				max_distance <= 600
+			}
+		}
+		large = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 285
+			}
+			distance = {
+				source = event_target:K_World_system
+				type = euclidean
+				min_distance >= 285
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 380
+				max_distance <= 570
+			}
+		}
+		medium = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 270
+			}
+			distance = {
+				source = event_target:K_World_system
+				type = euclidean
+				min_distance >= 270
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 360
+				max_distance <= 540
+			}
+		}
+		small = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 225
+			}
+			distance = {
+				source = event_target:K_World_system
+				type = euclidean
+				min_distance >= 225
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 300
+				max_distance <= 450
+			}
+		}
+		default = {
+			distance = {
+				source = prev
+				type = euclidean
+				min_distance >= 175
+			}
+			distance = {
+				source = event_target:K_World_system
+				type = euclidean
+				min_distance >= 175
+			}
+			distance = {
+				source = event_target:N_World_system
+				type = euclidean
+				min_distance >= 220
+				max_distance <= 330
+			}
+		}
+	}
+}
+
+upload_leader_princess_leader_trigger = {
+	optimize_memory
+	owner={
+		any_owned_leader = {
+			is_councilor_type = councilor_gestalt_$COUNCILOR$
+			NOT = {
+				has_trait = leader_trait_lewd_princess_council
+			}
+			owner = {
+				any_owned_leader = {
+					is_councilor = no
+					has_trait = leader_trait_lewd_princess
+					NOR = {
+						is_leader_tier = leader_tier_legendary
+						is_leader_tier = leader_tier_renowned
+					}
+					has_base_skill >= 5
+					has_base_skill <= 7
+					leader_class = $LEADER_CLASS$
+				}
+			}
+		}
+	}
+}
+
+ship_uses_lust_grinder_components = {
+	optimize_memory
+	OR = {
+		is_ship_size = lust_grinder
+		is_ship_size = lust_grinder_bio
+	}
+}
+
+will_have_grinder_tech = {
+	optimize_memory
+	OR = {
+		OR = {
+			has_tech_option = tech_lust_grinder
+			has_tech_option = tech_lust_grinder_bio
+		}
+		has_lust_grinder_tech = yes
+	}
+}
+
+has_lust_grinder_tech = {
+	optimize_memory
+	OR = {
+		has_technology = tech_lust_grinder
+		has_technology = tech_lust_grinder_bio
+	}
+}
+
+is_gestalt_councilor = {
+	optimize_memory
+	exists = owner
+	owner = {
+		is_gestalt = yes
+	}
+	is_councilor = yes
+}
+
+check_lust_psionic_level = {
+	optimize_memory
+	check_modifier_value = {
+		modifier = lust_psionic_level
+		value >= $LEVEL$
+	}
+}
+
+check_lust_psionic_level_less = {
+	optimize_memory
+	check_modifier_value = {
+		modifier = lust_psionic_level
+		value <= $LEVEL$
+	}
+}
+
+is_or_owner_is_gestalt = {
+	if = {
+		limit = {
+			exists = owner
+		}
+		owner = {
+			is_gestalt = yes
+		}
+	}
+	else = {
+		is_gestalt = yes
+	}
+}
+
+is_or_owner_is_hive = {
+	if = {
+		limit = {
+			exists = owner
+		}
+		owner = {
+			is_hive_empire = yes
+		}
+	}
+	else = {
+		is_hive_empire = yes
+	}
+}
+
+is_or_owner_is_machine = {
+	if = {
+		limit = {
+			exists = owner
+		}
+		owner = {
+			is_machine_empire = yes
+		}
+	}
+	else = {
+		is_machine_empire = yes
+	}
+}
+
+##岗位
+politician_is_pervert_oppressor = {
+	optimize_memory
+	exists = owner
+	owner = {
+		has_valid_civic = civic_oppressive_pervert
+	}
+}
+
+sexual_slave_is_professional = {
+	optimize_memory
+	exists = owner
+	owner = {
+		is_gestalt = no
+		NOT = {
+			has_policy_flag = sexual_slavery_allowed
+		}
+	}
+}
+
+erotic_police_is_cannibalism_patrol = {
+	optimize_memory
+	exists = owner
+	owner = {
+		has_valid_civic = civic_oppressive_pervert
+		has_valid_civic = civic_self_eat
+	}
+}
+
+erotic_police_is_cannibalism_teacher = {
+	optimize_memory
+	exists = owner
+	owner = {
+		has_valid_civic = civic_self_eat
+		has_valid_civic = civic_civil_education
+	}
+}
+
+erotic_biologist_is_performer = {
+	optimize_memory
+	exists = owner
+	owner = {
+		is_machine_empire = yes
+		has_valid_civic = civic_predecessors_legacy
+		NOT = {
+			has_modifier = this_is_love
+		}
+	}
+}
+
+erotic_biologist_is_successor = {
+	optimize_memory
+	exists = owner
+	owner = {
+		is_machine_empire = yes
+		has_valid_civic = civic_predecessors_legacy
+		has_modifier = this_is_love
+	}
+}
+
+courtesan_is_erotic_priest = {
+	optimize_memory
+	exists = owner
+	owner = {
+		OR = {
+			is_spiritualist = yes
+			has_make_spiritualist_perk = yes
+		}
+	}
+}
+
+#岗位sl
+erotic_priest_is_only_priest = {
+	optimize_memory
+	OR = {
+		is_spiritualist = yes
+		has_make_spiritualist_perk = yes
+	}
+	is_death_cult_empire = no
+	is_superstitious_beliefs_empire = no
+	NOT = {
+		has_valid_civic = civic_pyrolatry
+	}
+}
+
+erotic_priest_is_only_death_priest = {
+	optimize_memory
+	is_death_cult_empire = yes
+	is_superstitious_beliefs_empire = no
+	NOT = {
+		has_valid_civic = civic_pyrolatry
+	}
+}
+
+erotic_priest_is_only_fire_dancer = {
+	optimize_memory
+	has_valid_civic = civic_pyrolatry
+	NOR = {
+		has_valid_civic = civic_superstitious_beliefs
+		has_valid_civic = civic_death_cult
+		has_valid_civic = civic_aristocratic_elite
+	}
+}
+
+erotic_priest_is_only_fire_seer = {
+	optimize_memory
+	has_valid_civic = civic_superstitious_beliefs
+	has_valid_civic = civic_pyrolatry
+	NOR = {
+		has_valid_civic = civic_death_cult
+		has_valid_civic = civic_aristocratic_elite
+	}
+}
+
+erotic_priest_is_only_pyromancer = {
+	optimize_memory
+	has_valid_civic = civic_pyrolatry
+	has_valid_civic = civic_aristocratic_elite
+	NOR = {
+		has_valid_civic = civic_superstitious_beliefs
+		has_valid_civic = civic_death_cult
+	}
+}
+
+erotic_priest_is_only_cremator = {
+	optimize_memory
+	has_valid_civic = civic_pyrolatry
+	has_valid_civic = civic_death_cult
+	NOR = {
+		has_valid_civic = civic_superstitious_beliefs
+		has_valid_civic = civic_aristocratic_elite
+	}
+}
+
+erotic_priest_is_only_superstitious_beliefs_priest = {
+	optimize_memory
+	has_valid_civic = civic_superstitious_beliefs
+	NOR = {
+		has_valid_civic = civic_death_cult
+		has_valid_civic = civic_pyrolatry
+	}
+}
+
+erotic_priest_is_only_superstitious_beliefs_priest_corporate = {
+	optimize_memory
+	has_valid_civic = civic_corporate_superstitious_beliefs
+	NOR = {
+		has_valid_civic = civic_death_cult
+		has_valid_civic = civic_pyrolatry
+	}
+}
+
+erotic_priest_is_only_corpse_reader = {
+	optimize_memory
+	has_valid_civic = civic_superstitious_beliefs
+	has_valid_civic = civic_death_cult
+	NOT = {
+		has_valid_civic = civic_pyrolatry
+	}
+}
+
+erotic_priest_is_only_corpse_broker = {
+	optimize_memory
+	has_valid_civic = civic_corporate_superstitious_beliefs
+	has_valid_civic = civic_death_cult
+	NOT = {
+		has_valid_civic = civic_pyrolatry
+	}
+}
+
+erotic_police_is_only_erotic_teacher = {
+	optimize_memory
+	has_valid_civic = civic_civil_education
+	NOT = {
+		has_valid_civic = civic_self_eat
+	}
+}
+
+erotic_police_is_only_erotic_patrol = {
+	optimize_memory
+	has_valid_civic = civic_oppressive_pervert
+	NOT = {
+		has_valid_civic = civic_self_eat
+	}
+}
+
+erotic_police_is_only_cannibalism_police = {
+	optimize_memory
+	has_valid_civic = civic_self_eat
+	NOR = {
+		has_valid_civic = civic_civil_education
+		has_valid_civic = civic_oppressive_pervert
+	}
+}
+
+erotic_police_is_only_cannibalism_patrol = {
+	optimize_memory
+	has_valid_civic = civic_oppressive_pervert
+	has_valid_civic = civic_self_eat
+}
+
+erotic_police_is_only_cannibalism_teacher = {
+	optimize_memory
+	has_valid_civic = civic_self_eat
+	has_valid_civic = civic_civil_education
+}
+
+#5
+erotic_politician_is_only_executive = {
+	optimize_memory
+	politician_is_executive = yes
+	politician_is_merchant = no
+	politician_is_noble = no
+	politician_is_high_priest = no
+	politician_is_planetary_warden = no
+	politician_is_fire_oracle = no
+	politician_is_technophant = no
+	politician_is_pervert_oppressor = no
+}
+
+erotic_politician_is_only_science_director = {
+	optimize_memory
+	politician_is_science_director = yes
+	politician_is_merchant = no
+	politician_is_noble = no
+	politician_is_high_priest = no
+	politician_is_planetary_warden = no
+	politician_is_fire_oracle = no
+	politician_is_technophant = no
+	politician_is_pervert_oppressor = no
+}
+
+#10
+politician_is_only_noble = {
+	optimize_memory
+	politician_is_noble = yes
+	politician_is_merchant = no
+	politician_is_planetary_warden = no
+	politician_is_science_director = no
+	politician_is_high_priest = no
+	politician_is_fire_oracle = no
+	politician_is_technophant = no
+	politician_is_pervert_oppressor = no
+}
+
+politician_is_only_high_priest = {
+	optimize_memory
+	politician_is_high_priest = yes
+	politician_is_merchant = no
+	politician_is_planetary_warden = no
+	politician_is_noble = no
+	politician_is_fire_oracle = no
+	politician_is_technophant = no
+	politician_is_pervert_oppressor = no
+}
+
+politician_is_only_merchant = {
+	optimize_memory
+	politician_is_merchant = yes
+	politician_is_planetary_warden = no
+	politician_is_science_director = no
+	politician_is_fire_oracle = no
+	politician_is_technophant = no
+	politician_is_pervert_oppressor = no
+}
+
+#15
+politician_is_only_planetary_warden = {
+	optimize_memory
+	politician_is_planetary_warden = yes
+	politician_is_fire_oracle = no
+	politician_is_technophant = no
+	politician_is_pervert_oppressor = no
+}
+
+#20
+politician_is_only_noble_researcher = {
+	optimize_memory
+	politician_is_noble = yes
+	politician_is_merchant = no
+	politician_is_science_director = yes
+	politician_is_only_superstitious_beliefs_high_priest = no
+	politician_is_fire_oracle = no
+	politician_is_technophant = no
+	politician_is_pervert_oppressor = no
+}
+
+politician_is_only_sacred_noble = {
+	optimize_memory
+	politician_is_noble = yes
+	politician_is_merchant = no
+	politician_is_high_priest = yes
+	politician_is_only_superstitious_beliefs_high_priest = no
+	politician_is_fire_oracle = no
+	politician_is_technophant = no
+	politician_is_pervert_oppressor = no
+}
+
+politician_is_only_visionary = {
+	optimize_memory
+	politician_is_visionary = yes
+	politician_is_only_superstitious_beliefs_high_priest = no
+	politician_is_fire_oracle = no
+	politician_is_technophant = no
+	politician_is_pervert_oppressor = no
+}
+
+politician_is_only_superstitious_beliefs_high_priest = {
+	optimize_memory
+	politician_is_superstitious_beliefs_high_priest = yes
+	politician_is_fire_oracle = no
+	politician_is_technophant = no
+	politician_is_pervert_oppressor = no
+}
+
+politician_is_only_superstitious_beliefs_high_priest_corporate = {
+	optimize_memory
+	politician_is_superstitious_beliefs_high_priest_corporate = yes
+	politician_is_augmentation_merchant = no
+	politician_is_technophant = no
+	politician_is_pervert_oppressor = no
+}
+
+politician_is_only_augmentation_merchant = {
+	optimize_memory
+	politician_is_augmentation_merchant = yes
+	politician_is_technophant = no
+	politician_is_pervert_oppressor = no
+}
+
+#25
+politician_is_only_fire_oracle = {
+	optimize_memory
+	exists = owner
+	owner = {
+		has_valid_civic = civic_pyrolatry
+		NOR = {
+			has_valid_civic = civic_exalted_priesthood
+			has_valid_civic = civic_superstitious_beliefs
+			has_valid_civic = civic_merchant_guilds
+			has_valid_civic = civic_aristocratic_elite
+			has_valid_civic = civic_oppressive_pervert
+		}
+		any_owned_species = {
+			root = { habitability = { who = prev value <= 0.5 } }
+		}
+	}
+}
+
+#26
+politician_is_only_blazewright = {
+	optimize_memory
+	exists = owner
+	owner = {
+		has_valid_civic = civic_pyrolatry
+		has_valid_civic = civic_superstitious_beliefs
+		NOR = {
+			has_valid_civic = civic_exalted_priesthood
+			has_valid_civic = civic_merchant_guilds
+			has_valid_civic = civic_aristocratic_elite
+			has_valid_civic = civic_oppressive_pervert
+		}
+		any_owned_species = {
+			root = { habitability = { who = prev value <= 0.5 } }
+		}
+	}
+}
+
+politician_is_only_radiant_priest = {
+	optimize_memory
+	exists = owner
+	owner = {
+		has_valid_civic = civic_pyrolatry
+		has_valid_civic = civic_exalted_priesthood
+		NOR = {
+			has_valid_civic = civic_superstitious_beliefs
+			has_valid_civic = civic_merchant_guilds
+			has_valid_civic = civic_aristocratic_elite
+			has_valid_civic = civic_oppressive_pervert
+		}
+		any_owned_species = {
+			root = { habitability = { who = prev value <= 0.5 } }
+		}
+	}
+}
+
+politician_is_only_pyrocrat = {
+	optimize_memory
+	exists = owner
+	owner = {
+		has_valid_civic = civic_pyrolatry
+		has_valid_civic = civic_aristocratic_elite
+		NOR = {
+			has_valid_civic = civic_exalted_priesthood
+			has_valid_civic = civic_superstitious_beliefs
+			has_valid_civic = civic_merchant_guilds
+			has_valid_civic = civic_oppressive_pervert
+		}
+		any_owned_species = {
+			root = { habitability = { who = prev value <= 0.5 } }
+		}
+	}
+}
+
+politician_is_only_ashbroker = {
+	optimize_memory
+	exists = owner
+	owner = {
+		has_valid_civic = civic_pyrolatry
+		has_valid_civic = civic_merchant_guilds
+		NOR = {
+			has_valid_civic = civic_exalted_priesthood
+			has_valid_civic = civic_superstitious_beliefs
+			has_valid_civic = civic_aristocratic_elite
+			has_valid_civic = civic_oppressive_pervert
+		}
+		any_owned_species = {
+			root = { habitability = { who = prev value <= 0.5 } }
+		}
+	}
+}
+
+#27
+politician_is_only_blazing_harbinger = {
+	optimize_memory
+	exists = owner
+	owner = {
+		has_valid_civic = civic_pyrolatry
+		has_valid_civic = civic_aristocratic_elite
+		has_valid_civic = civic_superstitious_beliefs
+		NOT = {
+			has_valid_civic = civic_oppressive_pervert
+		}
+		any_owned_species = {
+			root = { habitability = { who = prev value <= 0.5 } }
+		}
+	}
+}
+
+#30
+politician_is_only_technophant = {
+	optimize_memory
+	politician_is_technophant = yes
+	politician_is_pervert_oppressor = no
+}

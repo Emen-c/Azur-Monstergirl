@@ -1,0 +1,131 @@
+civic_tankbound_corporate = {
+    playable = { has_shroud_dlc = yes }
+    ai_playable = { has_shroud_dlc = yes }
+    description = "civic_tankbound_corporate_effects"
+    negative_description = "civic_tankbound_negative_effects"
+
+    potential = {
+        ethics = { NOT = { value = ethic_gestalt_consciousness } }
+        OR = {
+            authority = { value = auth_corporate }
+            civics = { value = civic_galactic_sovereign_megacorp }
+        }
+        civics = { NOT = { value = civic_tankbound } }
+    }
+    possible = {
+        origin = {
+            NOR = {
+                value = origin_broken_shackles
+                value = origin_payback
+                value = origin_toxic_knights
+                value = origin_clone_army
+                value = origin_primal_calling
+                value = origin_syncretic_evolution
+                value = origin_unplugged
+                value = origin_knight_oath
+                value = origin_sexual_slave
+            }
+        }
+        civics = {
+            NOR = {
+                value = civic_corporate_anglers
+                value = civic_indentured_assets
+                value = civic_private_military_companies
+                value = civic_tankbound
+            }
+        }
+        species_class = {
+            OR = {
+                value = NECROID
+                value = TOX
+                value = AQUATIC
+                value = INF
+                value = LAMIA
+                value = ANGEL
+                value = SLIME
+                value = SUCCUBUS
+                value = VAMPIRE
+                value = ANGEL_F
+                value = DRAGON
+                value = ELF_GIRL
+                value = FOX
+                value = Azur_Lane_R
+                value = Azur_Lane_k
+                value = Azur_Lane_camp_k
+            }
+        }
+    }
+
+    alternate_civic_version = civic_tankbound
+    modification = {
+        add = {
+            hidden_trigger = {
+                has_civic = civic_tankbound
+            }
+        }
+        remove = {
+            has_tradition = tr_synthetics_adopt
+        }
+    }
+
+    traits = {
+        trait = trait_tankbound
+    }
+
+    modifier = {
+        planet_automated_jobs_upkeep_mult = @civic_tankbound_job_upkeep
+        job_farmer_automated_workforce_mult = 1.0
+        job_miner_automated_workforce_mult = 1.0
+        job_technician_automated_workforce_mult = 1.0
+    }
+
+    random_weight = { base = @civic_default_random_weight }
+}
+
+civic_corporate_galvanic_symbiosis = {
+    modification = {
+        add = {
+            hidden_trigger = { has_civic = civic_galvanic_symbiosis }
+        }
+        remove = { always = no }
+    }
+    alternate_civic_version = civic_galvanic_symbiosis
+    playable = { has_infernals = yes }
+    ai_playable = { has_infernals = yes }
+    description = "civic_corporate_galvanic_symbiosis_effects"
+    potential = {
+        ethics = { NOT = { value = ethic_gestalt_consciousness } }
+        OR = {
+            authority = { value = auth_corporate }
+            civics = { value = civic_galactic_sovereign_megacorp }
+        }
+    }
+    possible = {
+        species_class = {
+            OR = {
+                value = INF
+                value = INF_GIRL
+            }
+        }
+        origin = {
+            NOT = {
+                value = origin_synthetic_fertility
+            }
+        }
+        civics = {
+            NOT = {
+                value = civic_corporate_beastmasters
+            }
+        }
+    }
+    modifier = {
+        planet_building_refund_mult = 0.75
+    }
+    random_weight = {
+        base = @civic_rare_random_weight
+        modifier = {
+            factor = 0
+            NOT = { host_has_dlc = "Infernals Species Pack" }
+        }
+    }
+}

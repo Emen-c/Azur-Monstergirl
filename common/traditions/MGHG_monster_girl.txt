@@ -1,0 +1,68 @@
+tr_monster_girl_adopt = {
+	unlocks_agenda = agenda_monster_girl
+	possible = {
+		OR = {
+			is_species_class = SUCCUBUS
+			is_species_class = VAMPIRE
+			is_species_class = ANGEL_F
+			is_species_class = DRAGON
+			is_species_class = ELF_GIRL
+			is_species_class = FOX
+			is_species_class = ALRAUNE
+			is_species_class = GOLEM
+			is_species_class = INF_GIRL
+			is_species_class = Azur_Lane_R
+			is_species_class = Azur_Lane_k
+			is_species_class = Azur_Lane_camp_k
+		}
+	}
+	modifier = {
+		planet_whores_produces_mult = 0.1
+	}
+}
+
+tr_monster_girl_finish = {
+	modifier = {
+		planet_erotic_jobs_produces_mult = 0.05
+		ascension_perks_add = 1
+	}
+}
+
+tr_early_maturity = {
+	modifier = {
+		logistic_growth_mult = 0.1
+	}
+}
+
+tr_hungry_culture = {
+	possible = {
+		has_tradition = tr_early_maturity
+	}
+	modifier = {
+		country_trade_produces_mult = 0.1
+	}
+}
+
+tr_one_night_stand = {
+	modifier = {
+		empire_size_pops_mult = -0.05
+	}
+}
+
+tr_breaking_ceremony = {
+	possible = {
+		has_tradition = tr_one_night_stand
+	}
+	modifier = {
+		pop_amenities_usage_mult = -0.1
+	}
+}
+
+tr_encourage_sex = {
+	possible = {
+		has_tradition = tr_breaking_ceremony
+	}
+	modifier = {
+		planet_stability_add = 3
+	}
+}

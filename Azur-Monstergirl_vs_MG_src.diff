@@ -1,0 +1,1401 @@
+diff --git a/common/decisions/MGHG_common_decisions.txt b/common/decisions/MGHG_common_decisions.txt
+--- a/common/decisions/MGHG_common_decisions.txt (MG v1.9.1.2 source)
++++ b/common/decisions/MGHG_common_decisions.txt (Azur-Monstergirl compat)
+@@ -1720,6 +1720,39 @@
+ 							}
+ 						}
+ 					}
++					gene_express_to_Azur_Lane_R_girl = {
++						weighted_random_owned_pop_group = {
++							limit = {
++								is_species_class = Azur_Lane_R
++								is_sapient = yes
++							}
++							species = {
++								save_event_target_as = monster_girl_gene_express_species
++							}
++						}
++					}
++					gene_express_to_Azur_Lane_k_girl = {
++						weighted_random_owned_pop_group = {
++							limit = {
++								is_species_class = Azur_Lane_k
++								is_sapient = yes
++							}
++							species = {
++								save_event_target_as = monster_girl_gene_express_species
++							}
++						}
++					}
++					gene_express_to_Azur_Lane_camp_k_girl = {
++						weighted_random_owned_pop_group = {
++							limit = {
++								is_species_class = Azur_Lane_camp_k
++								is_sapient = yes
++							}
++							species = {
++								save_event_target_as = monster_girl_gene_express_species
++							}
++						}
++					}
+ 					default = {
+ 						owner_main_species = {
+ 							save_event_target_as = monster_girl_gene_express_species
+@@ -1952,6 +1985,39 @@
+ 						weighted_random_owned_pop_group = {
+ 							limit = {
+ 								is_species_class = GOLEM
++								is_sapient = yes
++							}
++							species = {
++								save_event_target_as = monster_girl_gene_express_species
++							}
++						}
++					}
++					gene_express_to_Azur_Lane_R_girl = {
++						weighted_random_owned_pop_group = {
++							limit = {
++								is_species_class = Azur_Lane_R
++								is_sapient = yes
++							}
++							species = {
++								save_event_target_as = monster_girl_gene_express_species
++							}
++						}
++					}
++					gene_express_to_Azur_Lane_k_girl = {
++						weighted_random_owned_pop_group = {
++							limit = {
++								is_species_class = Azur_Lane_k
++								is_sapient = yes
++							}
++							species = {
++								save_event_target_as = monster_girl_gene_express_species
++							}
++						}
++					}
++					gene_express_to_Azur_Lane_camp_k_girl = {
++						weighted_random_owned_pop_group = {
++							limit = {
++								is_species_class = Azur_Lane_camp_k
+ 								is_sapient = yes
+ 							}
+ 							species = {
+
+diff --git a/common/governments/civics/00_MGHG_origins.txt b/common/governments/civics/00_MGHG_origins.txt
+--- a/common/governments/civics/00_MGHG_origins.txt (MG v1.9.1.2 source)
++++ b/common/governments/civics/00_MGHG_origins.txt (Azur-Monstergirl compat)
+@@ -48,6 +48,9 @@
+ 				value = ALRAUNE
+ 				value = GOLEM
+ 				value = INF_GIRL
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 	}
+@@ -90,6 +93,9 @@
+ 				value = ALRAUNE
+ 				value = GOLEM
+ 				value = INF_GIRL
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 	}
+@@ -139,6 +145,9 @@
+ 				value = ALRAUNE
+ 				value = GOLEM
+ 				value = INF_GIRL
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 	}
+@@ -232,6 +241,9 @@
+ 				value = ALRAUNE
+ 				value = GOLEM
+ 				value = INF_GIRL
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		civics = {
+
+diff --git a/common/governments/civics/01_MGHG_civics.txt b/common/governments/civics/01_MGHG_civics.txt
+--- a/common/governments/civics/01_MGHG_civics.txt (MG v1.9.1.2 source)
++++ b/common/governments/civics/01_MGHG_civics.txt (Azur-Monstergirl compat)
+@@ -49,6 +49,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -106,6 +109,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -159,6 +165,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -206,6 +215,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -310,6 +322,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -398,6 +413,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -447,6 +465,9 @@
+ 				value = ELF_GIRL
+ 				value = FOX
+ 				value = ALRAUNE
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -514,6 +535,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -602,6 +626,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -659,6 +686,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -712,6 +742,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -760,6 +793,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -806,6 +842,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -895,6 +934,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -963,6 +1005,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -1018,6 +1063,9 @@
+ 				value = ALRAUNE
+ 				value = GOLEM
+ 				value = INF_GIRL
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -1095,6 +1143,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -1153,6 +1204,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -1211,6 +1265,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+
+diff --git a/common/governments/civics/02_MGHG_corporate_civics.txt b/common/governments/civics/02_MGHG_corporate_civics.txt
+--- a/common/governments/civics/02_MGHG_corporate_civics.txt (MG v1.9.1.2 source)
++++ b/common/governments/civics/02_MGHG_corporate_civics.txt (Azur-Monstergirl compat)
+@@ -35,6 +35,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		authority = {
+@@ -85,6 +88,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		authority = {
+@@ -131,6 +137,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		authority = {
+@@ -172,6 +181,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		authority = {
+@@ -222,6 +234,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		authority = {
+@@ -318,6 +333,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -402,6 +420,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -453,6 +474,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -508,6 +532,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -559,6 +586,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -602,6 +632,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -645,6 +678,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -732,6 +768,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -788,6 +827,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+@@ -844,6 +886,9 @@
+ 				value = GOLEM
+ 				value = INF_GIRL
+ 				value = SAINT_F
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+ 			}
+ 		}
+ 		ethics = {
+
+diff --git a/common/governments/civics/03_MGHG_hive_civics.txt b/common/governments/civics/03_MGHG_hive_civics.txt
+--- a/common/governments/civics/03_MGHG_hive_civics.txt (MG v1.9.1.2 source)
++++ b/common/governments/civics/03_MGHG_hive_civics.txt (Azur-Monstergirl compat)
+@@ -47,6 +47,9 @@
+ 				value = ALRAUNE
+                 value = GOLEM
+                 value = INF_GIRL
++                value = Azur_Lane_R
++                value = Azur_Lane_k
++                value = Azur_Lane_camp_k
+             }
+         }
+         ethics = {
+@@ -86,6 +89,9 @@
+ 				value = ALRAUNE
+                 value = GOLEM
+                 value = INF_GIRL
++                value = Azur_Lane_R
++                value = Azur_Lane_k
++                value = Azur_Lane_camp_k
+             }
+         }
+         authority = {
+@@ -149,6 +155,9 @@
+ 				value = ELF_GIRL
+ 				value = FOX
+ 				value = ALRAUNE
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+             }
+         }
+         authority = {
+@@ -193,6 +202,9 @@
+ 				value = ELF_GIRL
+ 				value = FOX
+ 				value = ALRAUNE
++				value = Azur_Lane_R
++				value = Azur_Lane_k
++				value = Azur_Lane_camp_k
+             }
+         }
+         authority = {
+@@ -244,6 +256,9 @@
+ 				value = ALRAUNE
+                 value = GOLEM
+                 value = INF_GIRL
++                value = Azur_Lane_R
++                value = Azur_Lane_k
++                value = Azur_Lane_camp_k
+             }
+         }
+         authority = {
+@@ -285,6 +300,9 @@
+ 				value = ALRAUNE
+                 value = GOLEM
+                 value = INF_GIRL
++                value = Azur_Lane_R
++                value = Azur_Lane_k
++                value = Azur_Lane_camp_k
+             }
+         }
+         authority = {
+@@ -321,6 +339,9 @@
+ 				value = ALRAUNE
+                 value = GOLEM
+                 value = INF_GIRL
++                value = Azur_Lane_R
++                value = Azur_Lane_k
++                value = Azur_Lane_camp_k
+             }
+         }
+         authority = {
+@@ -368,6 +389,9 @@
+ 				value = ALRAUNE
+                 value = GOLEM
+                 value = INF_GIRL
++                value = Azur_Lane_R
++                value = Azur_Lane_k
++                value = Azur_Lane_camp_k
+             }
+         }
+         authority = {
+
+diff --git a/common/governments/civics/zz_MGHG_common_civics.txt b/common/governments/civics/zz_MGHG_common_civics.txt
+--- a/common/governments/civics/zz_MGHG_common_civics.txt (MG v1.9.1.2 source)
++++ b/common/governments/civics/zz_MGHG_common_civics.txt (Azur-Monstergirl compat)
+@@ -49,6 +49,9 @@
+                 value = DRAGON
+                 value = ELF_GIRL
+                 value = FOX
++                value = Azur_Lane_R
++                value = Azur_Lane_k
++                value = Azur_Lane_camp_k
+             }
+         }
+     }
+
+diff --git a/common/governments/civics/zz_MGHG_common_corporate_civics.txt b/common/governments/civics/zz_MGHG_common_corporate_civics.txt
+--- a/common/governments/civics/zz_MGHG_common_corporate_civics.txt (MG v1.9.1.2 source)
++++ b/common/governments/civics/zz_MGHG_common_corporate_civics.txt (Azur-Monstergirl compat)
+@@ -49,6 +49,9 @@
+                 value = DRAGON
+                 value = ELF_GIRL
+                 value = FOX
++                value = Azur_Lane_R
++                value = Azur_Lane_k
++                value = Azur_Lane_camp_k
+             }
+         }
+     }
+
+diff --git a/common/policies/MGHG_policies.txt b/common/policies/MGHG_policies.txt
+--- a/common/policies/MGHG_policies.txt (MG v1.9.1.2 source)
++++ b/common/policies/MGHG_policies.txt (Azur-Monstergirl compat)
+@@ -1099,6 +1099,57 @@
+ 			gene_express_to_inf_girl
+ 		}
+ 	}
++	option = {
++		name = "gene_express_to_Azur_Lane_R_girl"
++		potential = {
++			owner_main_species = {
++				NOT = {
++					is_species_class = Azur_Lane_R
++				}
++			}
++			any_owned_pop_group = {
++				is_species_class = Azur_Lane_R
++				is_sapient = yes
++			}
++		}
++		policy_flags = {
++			gene_express_to_Azur_Lane_R_girl
++		}
++	}
++	option = {
++		name = "gene_express_to_Azur_Lane_k_girl"
++		potential = {
++			owner_main_species = {
++				NOT = {
++					is_species_class = Azur_Lane_k
++				}
++			}
++			any_owned_pop_group = {
++				is_species_class = Azur_Lane_k
++				is_sapient = yes
++			}
++		}
++		policy_flags = {
++			gene_express_to_Azur_Lane_k_girl
++		}
++	}
++	option = {
++		name = "gene_express_to_Azur_Lane_camp_k_girl"
++		potential = {
++			owner_main_species = {
++				NOT = {
++					is_species_class = Azur_Lane_camp_k
++				}
++			}
++			any_owned_pop_group = {
++				is_species_class = Azur_Lane_camp_k
++				is_sapient = yes
++			}
++		}
++		policy_flags = {
++			gene_express_to_Azur_Lane_camp_k_girl
++		}
++	}
+ }
+ 
+ #奴役系淫纹
+
+diff --git a/common/script_values/MGHG_base_script_value.txt b/common/script_values/MGHG_base_script_value.txt
+--- a/common/script_values/MGHG_base_script_value.txt (MG v1.9.1.2 source)
++++ b/common/script_values/MGHG_base_script_value.txt (Azur-Monstergirl compat)
+@@ -215,6 +215,24 @@
+         add = 1
+         any_owned_pop_group = {
+             is_species_class = SAINT_F
++        }
++    }
++    modifier = {
++        add = 1
++        any_owned_pop_group = {
++            is_species_class = Azur_Lane_R
++        }
++    }
++    modifier = {
++        add = 1
++        any_owned_pop_group = {
++            is_species_class = Azur_Lane_k
++        }
++    }
++    modifier = {
++        add = 1
++        any_owned_pop_group = {
++            is_species_class = Azur_Lane_camp_k
+         }
+     }
+     [[MAX]
+
+diff --git a/common/scripted_triggers/MGHG_scripted_triggers.txt b/common/scripted_triggers/MGHG_scripted_triggers.txt
+--- a/common/scripted_triggers/MGHG_scripted_triggers.txt (MG v1.9.1.2 source)
++++ b/common/scripted_triggers/MGHG_scripted_triggers.txt (Azur-Monstergirl compat)
+@@ -36,6 +36,9 @@
+ 		is_species_class = ALRAUNE
+ 		is_species_class = GOLEM
+ 		is_species_class = INF_GIRL
++		is_species_class = Azur_Lane_R
++		is_species_class = Azur_Lane_k
++		is_species_class = Azur_Lane_camp_k
+ 	}
+ 	NOT = { has_trait = trait_geleboric_mutations }
+ }
+@@ -86,6 +89,9 @@
+ 		is_species_class = ALRAUNE
+ 		is_species_class = GOLEM
+ 		is_species_class = INF_GIRL
++		is_species_class = Azur_Lane_R
++		is_species_class = Azur_Lane_k
++		is_species_class = Azur_Lane_camp_k
+ 	}
+ }
+ 
+
+diff --git a/common/tradition_categories/00_MGHG_monster_girl.txt b/common/tradition_categories/00_MGHG_monster_girl.txt
+--- a/common/tradition_categories/00_MGHG_monster_girl.txt (MG v1.9.1.2 source)
++++ b/common/tradition_categories/00_MGHG_monster_girl.txt (Azur-Monstergirl compat)
+@@ -14,6 +14,9 @@
+ 			is_species_class = ALRAUNE
+ 			is_species_class = GOLEM
+ 			is_species_class = INF_GIRL
++			is_species_class = Azur_Lane_R
++			is_species_class = Azur_Lane_k
++			is_species_class = Azur_Lane_camp_k
+ 		}
+ 	}
+ 
+
+diff --git a/common/traditions/MGHG_monster_girl.txt b/common/traditions/MGHG_monster_girl.txt
+--- a/common/traditions/MGHG_monster_girl.txt (MG v1.9.1.2 source)
++++ b/common/traditions/MGHG_monster_girl.txt (Azur-Monstergirl compat)
+@@ -11,6 +11,9 @@
+ 			is_species_class = ALRAUNE
+ 			is_species_class = GOLEM
+ 			is_species_class = INF_GIRL
++			is_species_class = Azur_Lane_R
++			is_species_class = Azur_Lane_k
++			is_species_class = Azur_Lane_camp_k
+ 		}
+ 	}
+ 	modifier = {
+
+diff --git a/common/traits/MGHG_species_basic_traits.txt b/common/traits/MGHG_species_basic_traits.txt
+--- a/common/traits/MGHG_species_basic_traits.txt (MG v1.9.1.2 source)
++++ b/common/traits/MGHG_species_basic_traits.txt (Azur-Monstergirl compat)
+@@ -42,6 +42,8 @@
+ 		"trait_golem"
+ 		"trait_inf_girl"
+ 		"trait_saint"
++		"trait_azur_a1"
++		"trait_azurlanegirls"
+ 	}
+ 
+ 	allowed_archetypes = {
+@@ -59,6 +61,7 @@
+ 		WARSHIPGIRL
+ 		SHENHAI
+ 		UNITED_FLEET
++		KANSEN
+ 	}
+ 	tags = { positive basic special }
+ 
+
+diff --git a/common/traits/MGHG_species_traits.txt b/common/traits/MGHG_species_traits.txt
+--- a/common/traits/MGHG_species_traits.txt (MG v1.9.1.2 source)
++++ b/common/traits/MGHG_species_traits.txt (Azur-Monstergirl compat)
+@@ -23,7 +23,7 @@
+ 		always = yes
+ 	}
+ 	opposites = { "trait_difficult_to_climax" trait_tankbound }
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		GYNOID
+@@ -40,6 +40,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -91,7 +94,7 @@
+ 		is_monster_girl = yes
+ 	}
+ 	opposites = { "trait_easy_to_climax" trait_tankbound }
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		ANGEL
+@@ -108,6 +111,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -160,7 +166,7 @@
+ 		always = yes
+ 	}
+ 	opposites = { "trait_sadism_constitution" }
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT}
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -178,6 +184,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -241,7 +250,7 @@
+ 		always = yes
+ 	}
+ 	opposites = { "trait_masochistic_constitution" }
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -259,6 +268,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -332,7 +344,7 @@
+ 		always = yes
+ 	}
+ 	opposites = { "trait_haughty_harlots" "trait_thrifty" }
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -350,6 +362,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -404,7 +419,7 @@
+ 		is_monster_girl = yes
+ 	}
+ 	opposites = { "trait_meek_harlots" trait_tankbound }
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -422,6 +437,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -476,7 +494,7 @@
+ 		is_monster_girl = yes
+ 	}
+ 	opposites = { "trait_hive_mind" "trait_machine_unit" "trait_meek_harlots" "trait_haughty_harlots" "trait_psycho_girl" }
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -495,6 +513,9 @@
+ 		INF_GIRL
+ 		SAINT_F
+ 		SAINT
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -555,7 +576,7 @@
+ 		always = yes
+ 	}
+ 	opposites = { "trait_hesitant" "trait_emotionless" }
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -573,6 +594,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -629,7 +653,7 @@
+ 		is_monster_girl = yes
+ 	}
+ 	opposites = { "trait_promiscuous" "trait_emotionless" }
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -647,6 +671,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -693,7 +720,7 @@
+ 		is_monster_girl = yes
+ 	}
+ 	opposites = { "trait_promiscuous" "trait_hesitant" }
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -711,6 +738,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -766,7 +796,7 @@
+ 		always = yes
+ 	}
+ 	opposites = { "trait_dull_dog" }
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -784,6 +814,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -838,7 +871,7 @@
+ 		is_monster_girl = yes
+ 	}
+ 	opposites = { "trait_erotic_genius" }
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -856,6 +889,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -915,7 +951,7 @@
+ 		always = yes
+ 	}
+ 	opposites = { "trait_hive_mind" "trait_machine_unit" }
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT}
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -933,6 +969,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -981,7 +1020,7 @@
+ 		}
+ 		is_monster_girl = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL }
++	allowed_archetypes = { BIOLOGICAL KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -995,6 +1034,9 @@
+ 		FOX
+ 		ALRAUNE
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -1045,7 +1087,7 @@
+ 	species_possible_merge_remove = {
+ 		always = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -1063,6 +1105,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -1126,7 +1171,7 @@
+ 		}
+ 		is_monster_girl = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -1144,6 +1189,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -1197,7 +1245,7 @@
+ 	species_possible_merge_remove = {
+ 		always = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -1215,6 +1263,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -1259,7 +1310,7 @@
+ 	species_possible_merge_remove = {
+ 		always = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL LITHOID }
++	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -1275,6 +1326,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -1348,7 +1402,7 @@
+ 	species_possible_merge_remove = {
+ 		always = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL LITHOID}
++	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -1364,6 +1418,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -1433,7 +1490,7 @@
+ 		can_do_advanced_gene_modding = yes
+ 		is_monster_girl = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL LITHOID }
++	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -1449,6 +1506,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -1493,7 +1553,7 @@
+ 		}
+ 		is_monster_girl = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT}
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -1511,6 +1571,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -1558,7 +1621,7 @@
+ 		}
+ 		is_monster_girl = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		ANGEL
+@@ -1574,6 +1637,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -1628,7 +1694,7 @@
+ 	species_possible_merge_remove = {
+ 		always = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -1644,6 +1710,9 @@
+ 		FOX
+ 		ALRAUNE
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -1695,7 +1764,7 @@
+ 		}
+ 		is_monster_girl = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -1711,6 +1780,9 @@
+ 		FOX
+ 		ALRAUNE
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -1759,7 +1831,7 @@
+ 		can_do_advanced_gene_modding = yes
+ 		is_monster_girl = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL }
++	allowed_archetypes = { BIOLOGICAL KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -1773,6 +1845,9 @@
+ 		FOX
+ 		ALRAUNE
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -1817,7 +1892,7 @@
+ 	species_possible_merge_remove = {
+ 		always = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL }
++	allowed_archetypes = { BIOLOGICAL KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -1830,6 +1905,9 @@
+ 		FOX
+ 		ALRAUNE
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -1878,7 +1956,7 @@
+ 	species_possible_merge_remove = {
+ 		always = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -1896,6 +1974,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -1948,7 +2029,7 @@
+ 	species_possible_merge_remove = {
+ 		always = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL }
++	allowed_archetypes = { BIOLOGICAL KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -1962,6 +2043,9 @@
+ 		FOX
+ 		ALRAUNE
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -2021,6 +2105,7 @@
+ 	}
+ 	allowed_archetypes = {
+ 		BIOLOGICAL LITHOID MACHINE ROBOT
++		KANSEN
+ 	}
+ 	species_class = {
+ 		LAMIA
+@@ -2039,6 +2124,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -2105,7 +2193,7 @@
+ 	species_possible_merge_remove = {
+ 		always = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -2123,6 +2211,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -2186,7 +2277,7 @@
+ 		}
+ 		is_monster_girl = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -2204,6 +2295,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -2251,7 +2345,7 @@
+ 		}
+ 		is_monster_girl = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
++	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -2269,6 +2363,9 @@
+ 		GOLEM
+ 		INF_GIRL
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+@@ -2317,7 +2414,7 @@
+ 	species_possible_merge_remove = {
+ 		always = yes
+ 	}
+-	allowed_archetypes = { BIOLOGICAL }
++	allowed_archetypes = { BIOLOGICAL KANSEN }
+ 	species_class = {
+ 		LAMIA
+ 		SLIME
+@@ -2331,6 +2428,9 @@
+ 		FOX
+ 		ALRAUNE
+ 		SAINT_F
++		Azur_Lane_R
++		Azur_Lane_k
++		Azur_Lane_camp_k
+ 	}
+ 	localized_tags = {
+ 		SPECIES_TRAIT_LAMIA
+
+diff --git a/localisation/english/Azur_Monstergirl_l_english.yml b/localisation/english/Azur_Monstergirl_l_english.yml
+new file
+--- /dev/null
++++ b/localisation/english/Azur_Monstergirl_l_english.yml (Azur-Monstergirl compat, new file)
+@@ -0,0 +1,4 @@
++l_english:
++ gene_express_to_Azur_Lane_R_girl:0 "Gene Expression: Azur Lane R Kansen"
++ gene_express_to_Azur_Lane_k_girl:0 "Gene Expression: Azur Lane Kansen"
++ gene_express_to_Azur_Lane_camp_k_girl:0 "Gene Expression: Azur Lane Camp Kansen"
+
+diff --git a/localisation/simp_chinese/Azur_Monstergirl_l_simp_chinese.yml b/localisation/simp_chinese/Azur_Monstergirl_l_simp_chinese.yml
+new file
+--- /dev/null
++++ b/localisation/simp_chinese/Azur_Monstergirl_l_simp_chinese.yml (Azur-Monstergirl compat, new file)
+@@ -0,0 +1,4 @@
++l_simp_chinese:
++ gene_express_to_Azur_Lane_R_girl:0 "基因表达：碧蓝航线R舰娘"
++ gene_express_to_Azur_Lane_k_girl:0 "基因表达：碧蓝航线舰娘"
++ gene_express_to_Azur_Lane_camp_k_girl:0 "基因表达：碧蓝航线阵营舰娘"

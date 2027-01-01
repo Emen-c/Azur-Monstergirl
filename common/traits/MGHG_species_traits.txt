@@ -1,6 +1,6 @@
-#########################
-############起始特质
-#########################
+################
+#### 起始特质 倍率1
+################
 #高潮迭起
 trait_easy_to_climax = {
 	cost = 2
@@ -22,7 +22,7 @@ trait_easy_to_climax = {
 	species_possible_merge_remove = {
 		always = yes
 	}
-	opposites = { "trait_difficult_to_climax" }
+	opposites = { "trait_difficult_to_climax" trait_tankbound }
 	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
 	species_class = {
 		LAMIA
@@ -35,10 +35,14 @@ trait_easy_to_climax = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -49,16 +53,20 @@ trait_easy_to_climax = {
 		SPECIES_TRAIT_VAMPIRE
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output lust_crystal species }
+	tags = { positive organic machine pop_output }
 
 	modifier = {
-		whore_jobs_bonus_workforce_mult = 0.15
+		whore_jobs_bonus_workforce_mult = 0.2
 	}
 	slave_cost = {
-		energy = 400
+		trade = 400
 	}
 	ai_weight = {
 		weight = 2
@@ -85,7 +93,7 @@ trait_difficult_to_climax = {
 		}
 		is_monster_girl = yes
 	}
-	opposites = { "trait_easy_to_climax" }
+	opposites = { "trait_easy_to_climax" trait_tankbound }
 	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
 	species_class = {
 		LAMIA
@@ -98,10 +106,14 @@ trait_difficult_to_climax = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -112,16 +124,20 @@ trait_difficult_to_climax = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
 
-	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen vampire zombie_girl dragon elf_girl golem inf_girl pop_output lust_crystal species }
+	tags = { negative organic machine pop_output }
 	modifier = {
-		whore_jobs_bonus_workforce_mult = -0.15
+		whore_jobs_bonus_workforce_mult = -0.2
 	}
 	slave_cost = {
-		energy = -400
+		trade = -400
 	}
 	ai_weight = {
 		weight = 2
@@ -150,7 +166,7 @@ trait_masochistic_constitution = {
 		always = yes
 	}
 	opposites = { "trait_sadism_constitution" }
-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN}
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
 	species_class = {
 		LAMIA
 		SLIME
@@ -163,10 +179,14 @@ trait_masochistic_constitution = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -178,19 +198,22 @@ trait_masochistic_constitution = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
 
-	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output best_slaves species }
+	tags = { positive organic machine pop_output amenities drawbacks }
 	modifier = {
-		sexual_salve_jobs_bonus_workforce_mult = 0.1
-		pop_cat_worker_bonus_workforce_mult = 0.05
-		pop_amenities_usage_mult = 0.3
+		sexual_salve_jobs_bonus_workforce_mult = 0.15
 		lust_psionic_species = 1
+		pop_amenities_usage_mult = 0.2
 	}
 	slave_cost = {
-		energy = 200
+		trade = 200
 	}
 	ai_weight = {
 		weight = 2
@@ -240,10 +263,14 @@ trait_sadism_constitution = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -255,19 +282,23 @@ trait_sadism_constitution = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
 
-	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output species }
+	tags = { positive organic machine pop_output drawbacks }
 	modifier = {
-		pop_cat_specialist_bonus_workforce_mult = 0.05
+		army_damage_mult = 0.2
+		pop_cat_specialist_bonus_workforce_mult = 0.04
 		pop_cat_worker_bonus_workforce_mult = -0.1
-		species_leader_exp_gain = 0.15
 		lust_psionic_species = 1
 	}
 	slave_cost = {
-		energy = 200
+		trade = 200
 	}
 	ai_weight = {
 		weight = 2
@@ -326,10 +357,14 @@ trait_meek_harlots = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -341,16 +376,20 @@ trait_meek_harlots = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
 
-	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl trade species }
+	tags = { positive organic machine pop_output trade }
 	modifier = {
-		erotic_trader_jobs_bonus_workforce_mult = 0.4
+		erotic_trader_jobs_bonus_workforce_mult = 0.375
 	}
 	slave_cost = {
-		energy = 600
+		trade = 600
 	}
 	assembly_score = {
 		modifier = {
@@ -379,7 +418,7 @@ trait_haughty_harlots = {
 		}
 		is_monster_girl = yes
 	}
-	opposites = { "trait_meek_harlots" }
+	opposites = { "trait_meek_harlots" trait_tankbound }
 	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
 	species_class = {
 		LAMIA
@@ -393,10 +432,14 @@ trait_haughty_harlots = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -408,17 +451,20 @@ trait_haughty_harlots = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
 
-	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output trade species }
+	tags = { negative organic machine pop_output }
 	modifier = {
-		erotic_trader_jobs_bonus_workforce_mult = 0.1
-		whore_jobs_bonus_workforce_mult = -0.15
+		influential_jobs_bonus_workforce_mult = -0.1
 	}
 	slave_cost = {
-		energy = -200
+		trade = -200
 	}
 	ai_weight = {
 		weight = 2
@@ -461,10 +507,15 @@ trait_female_imps = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
+		SAINT
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -476,21 +527,27 @@ trait_female_imps = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_SAINT
+		SPECIES_TRAIT_ZOMBIE
 	}
 
 	forbidden_ethics = {
 		ethic_gestalt_consciousness
 	}
-	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl ethic_attraction empire_size species }
+	tags = { negative organic machine ethic_attraction empire_size upkeep }
 
 	modifier = {
-		pop_government_ethic_attraction = -0.3
+		pop_government_ethic_attraction = -0.15
 		species_empire_size_mult = 0.05
+		planet_pops_upkeep_mult = 0.05
 	}
 	slave_cost = {
-		energy = -600
+		trade = -600
 	}
 	ai_weight = {
 		weight = 2
@@ -532,10 +589,14 @@ trait_promiscuous = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -547,18 +608,22 @@ trait_promiscuous = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
 
-	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl ethic_attraction empire_size species }
+	tags = { positive organic machine pop_output amenities drawbacks}
 	modifier = {
 		harlot_jobs_bonus_workforce_mult = 0.1
 		lust_psionic_species = 1
-		pop_amenities_usage_mult = 0.1
+		pop_amenities_usage_mult = 0.2
 	}
 	slave_cost = {
-		energy = 400
+		trade = 400
 	}
 	assembly_score = {
 		modifier = {
@@ -601,10 +666,14 @@ trait_hesitant = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -616,16 +685,20 @@ trait_hesitant = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
 
-	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output species }
+	tags = { negative organic machine pop_output }
 	modifier = {
 		harlot_jobs_bonus_workforce_mult = -0.1
 	}
 	slave_cost = {
-		energy = -400
+		trade = -400
 	}
 	ai_weight = {
 		weight = 2
@@ -660,10 +733,14 @@ trait_emotionless = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -675,17 +752,21 @@ trait_emotionless = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
 
-	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output species }
+	tags = { negative organic machine pop_output }
 	modifier = {
-		harlot_jobs_bonus_workforce_mult = -0.15
+		harlot_jobs_bonus_workforce_mult = -0.1
 		lust_psionic_species = -1
 	}
 	slave_cost = {
-		energy = -800
+		trade = -800
 	}
 	ai_weight = {
 		weight = 2
@@ -728,10 +809,14 @@ trait_erotic_genius = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -743,16 +828,20 @@ trait_erotic_genius = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
 
-	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output species }
+	tags = { positive organic machine pop_output research }
 	modifier = {
 		erotic_researcher_jobs_bonus_workforce_mult = 0.15
 	}
 	slave_cost = {
-		energy = 600
+		trade = 600
 	}
 	assembly_score = {
 		modifier = {
@@ -795,10 +884,14 @@ trait_dull_dog = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -810,17 +903,22 @@ trait_dull_dog = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
 
-	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output research leader species }
+	tags = { negative organic machine pop_output research leader }
 	modifier = {
+		leader_species_weight_mult = -0.10
 		erotic_researcher_jobs_bonus_workforce_mult = -0.05
 		species_leader_exp_gain = -0.1
 	}
 	slave_cost = {
-		energy = -600
+		trade = -400
 	}
 	ai_weight = {
 		weight = 2
@@ -845,11 +943,15 @@ trait_close_toy = {
 		else = {
 			always = yes
 		}
+		from = {
+			country_uses_consumer_goods = yes
+		}
 	}
 	species_possible_merge_remove = {
 		always = yes
 	}
-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN}
+	opposites = { "trait_hive_mind" "trait_machine_unit" }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
 	species_class = {
 		LAMIA
 		SLIME
@@ -862,10 +964,14 @@ trait_close_toy = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -877,10 +983,14 @@ trait_close_toy = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { positive organic lamia slime angel angel_fallen succubus vampire dragon elf_girl golem inf_girl upkeep species }
+	tags = { positive organic happiness upkeep consumer_goods drawbacks individual }
 	forbidden_ethics = {
 		ethic_gestalt_consciousness
 	}
@@ -889,7 +999,7 @@ trait_close_toy = {
 		pop_happiness = 0.1
 	}
 	slave_cost = {
-		energy = 200
+		trade = 200
 	}
 	ai_weight = {
 		weight = 2
@@ -921,8 +1031,12 @@ trait_spermophilia = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -933,14 +1047,18 @@ trait_spermophilia = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { negative organic lamia slime angel angel_fallen succubus vampire dragon elf_girl upkeep amenities species }
+	tags = { negative organic upkeep food amenities drawbacks}
 	modifier = {
 		planet_pops_food_upkeep_mult = 0.2
 		pop_amenities_usage_mult = -0.1
 	}
 	slave_cost = {
-		energy = -200
+		trade = -200
 	}
 	ai_weight = {
 		weight = 2
@@ -982,10 +1100,14 @@ trait_whorer = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -997,27 +1119,38 @@ trait_whorer = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl production unity species }
+	tags = { positive organic machine production unity individual }
 	forbidden_ethics = {
 		ethic_gestalt_consciousness
 	}
 	randomized = no
-	opposites = { trait_hesitant trait_hive_mind trait_machine_unit }
+	opposites = { trait_hesitant trait_hive_mind trait_machine_unit trait_tankbound }
 	custom_tooltip_with_modifiers = whorer_tooltip
 
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		produces = {
 			unity = 0.2
-			mult = planet.value:whorer_unity_produces
+			mult = colony.value:whorer_unity_produces
+		}
+		produces = {
+			trade = 0.05
 		}
 	}
 
+	modifier = {
+		planet_mg_pops_trade_produces_add = 0.05
+	}
+
 	slave_cost = {
-		energy = 400
+		trade = 400
 	}
 
 	ai_weight = {
@@ -1051,10 +1184,14 @@ trait_psycho_girl = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -1066,16 +1203,20 @@ trait_psycho_girl = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl empire_size pop_output unity species }
+	tags = { negative organic machine empire_size pop_output unity }
 	modifier = {
 		species_empire_size_mult = 0.1
 		erotic_bureaucrat_jobs_bonus_workforce_mult = -0.1
 	}
 	slave_cost = {
-		energy = -600
+		trade = -600
 	}
 	ai_weight = {
 		weight = 2
@@ -1117,10 +1258,14 @@ trait_erotic_perception = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -1132,15 +1277,19 @@ trait_erotic_perception = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl empire_size pop_output unity leader species }
+	tags = { positive organic machine leader }
 	randomized = no
 	custom_tooltip_with_modifiers = erotic_perception_tooltip
 
 	slave_cost = {
-		energy = 200
+		trade = 200
 	}
 
 	ai_weight = {
@@ -1172,10 +1321,14 @@ trait_sex_energy_synthesis = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -1186,13 +1339,25 @@ trait_sex_energy_synthesis = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_growth habitability species }
+	tags = { positive organic machine pop_growth upkeep habitability }
 	custom_tooltip_with_modifiers = sex_energy_synthesis_tooltip
 	modifier = {
 		pc_nuked_habitability = 0.1
+	}
+	triggered_pop_group_modifier = {
+		potential = {
+			planet = {
+				is_planet_class = pc_nuked
+			}
+		}
+		planet_pops_lust_crystal_upkeep_mult = -1
 	}
 	triggered_planet_growth_habitability_modifier = {
 		potential = {
@@ -1203,7 +1368,7 @@ trait_sex_energy_synthesis = {
 		logistic_growth_mult = 0.1
 	}
 	slave_cost = {
-		energy = 400
+		trade = 400
 	}
 	assembly_score = {
 		modifier = {
@@ -1248,10 +1413,14 @@ trait_futanari = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -1262,16 +1431,28 @@ trait_futanari = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { positive organic lamia slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_growth food amenities species }
+	tags = { positive organic pop_output food pop_growth amenities livestock }
 	randomized = no
 
+	resources = {
+		category = planet_pops_traits
+		produces = {
+			food = 0.1
+		}
+	}
+
 	modifier = {
-		planet_erotic_farmers_food_produces_mult = 0.15
+		erotic_farmer_jobs_bonus_workforce_mult = 0.15
+		planet_monster_girl_pops_food_produces_add = 0.1
 		logistic_growth_mult = 0.05
-		pop_amenities_usage_mult = 0.1
+		pop_amenities_usage_mult = 0.2
 	}
 
 	triggered_pop_group_modifier = {
@@ -1281,11 +1462,11 @@ trait_futanari = {
 			}
 		}
 		pop_livestock_bonus_workforce_mult = 0.05
-		pop_ejaculators_bonus_workforce_mult = 0.2
+		pop_ejaculators_bonus_workforce_mult = 0.1
 	}
 
 	slave_cost = {
-		energy = 400
+		trade = 400
 	}
 	assembly_score = {
 		modifier = {
@@ -1320,10 +1501,14 @@ trait_ovulation_difficulty = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -1334,16 +1519,20 @@ trait_ovulation_difficulty = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { negative organic lamia slime angel angel_fallen succubus vampire dragon elf_girl golem inf_girl pop_growth amenities species }
+	tags = { negative organic pop_growth amenities }
 	modifier = {
 		logistic_growth_mult = -0.1
 		pop_amenities_usage_mult = 0.1
 	}
 	slave_cost = {
-		energy = -600
+		trade = -600
 	}
 	ai_weight = {
 		weight = 2
@@ -1364,7 +1553,7 @@ trait_mental_fragility = {
 		}
 		is_monster_girl = yes
 	}
-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN}
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
 	species_class = {
 		LAMIA
 		SLIME
@@ -1377,10 +1566,14 @@ trait_mental_fragility = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -1392,17 +1585,22 @@ trait_mental_fragility = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire dragon elf_girl golem inf_girl pop_output best_slaves species }
+	tags = { negative organic machine pop_output leader }
 	modifier = {
-		sexual_salve_jobs_bonus_workforce_mult = -0.1
+		leader_species_weight_mult = -0.10
+		sexual_salve_jobs_bonus_workforce_mult = -0.15
 		species_leader_exp_gain = -0.1
 	}
 
 	slave_cost = {
-		energy = -400
+		trade = -400
 	}
 	ai_weight = {
 		weight = 2
@@ -1434,10 +1632,14 @@ trait_sex_addicts = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -1448,18 +1650,23 @@ trait_sex_addicts = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { negative organic lamia slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_growth amenities leader species }
+	tags = { negative organic amenities leader pop_growth drawbacks }
 	modifier = {
-		pop_amenities_usage_mult = 0.25
-		species_leader_exp_gain = -0.25
+		leader_species_weight_mult = -0.15
+		pop_amenities_usage_mult = 0.3
+		species_leader_exp_gain = -0.3
 		logistic_growth_mult = 0.1
 		lust_psionic_species = 1
 	}
 	slave_cost = {
-		energy = -400
+		trade = -400
 	}
 	ai_weight = {
 		weight = 2
@@ -1500,8 +1707,12 @@ trait_flexible_sex_body = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -1513,15 +1724,18 @@ trait_flexible_sex_body = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl army housing pop_output species }
+	tags = { positive organic machine housing pop_output }
 	modifier = {
-		army_health = 0.2
 		pop_housing_usage_mult = -0.1
 		harlot_jobs_bonus_workforce_mult = 0.05
 	}
 	slave_cost = {
-		energy = 400
+		trade = 400
 	}
 	assembly_score = {
 		modifier = {
@@ -1563,8 +1777,12 @@ trait_delicate_sex_skin = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -1576,15 +1794,20 @@ trait_delicate_sex_skin = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { negative organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl army pop_output species }
+	tags = { negative organic machine pop_output army }
 	modifier = {
 		harlot_jobs_bonus_workforce_mult = 0.05
-		pop_cat_worker_bonus_workforce_mult = -0.05
 		army_health = -0.4
+		pop_cat_worker_bonus_workforce_mult = -0.05
+		soldier_jobs_bonus_workforce_mult = -0.15
 	}
 	slave_cost = {
-		energy = -400
+		trade = -400
 	}
 	assembly_score = {
 		modifier = {
@@ -1619,8 +1842,12 @@ trait_much_love_liquid = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -1631,7 +1858,12 @@ trait_much_love_liquid = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
+	tags = { negative organic upkeep food habitability }
 	modifier = {
 		planet_pops_lust_crystal_produces_mult = 0.1
 		planet_pops_food_upkeep_mult = 0.1
@@ -1640,7 +1872,7 @@ trait_much_love_liquid = {
 		pc_savannah_habitability = -0.15
 	}
 	slave_cost = {
-		energy = -400
+		trade = -400
 	}
 	ai_weight = {
 		weight = 2
@@ -1670,8 +1902,12 @@ trait_abundant_milk = {
 		VAMPIRE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -1682,20 +1918,24 @@ trait_abundant_milk = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
+		SPECIES_TRAIT_SAINT_F
 	}
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		produces = {
 			food = 0.1
 		}
 	}
+	tags = { positive organic pop_growth production food amenities drawbacks}
 	modifier = {
-		logistic_growth_mult = 0.1
+		logistic_growth_mult = 0.05
 		planet_monster_girl_pops_food_produces_add = 0.1
 		pop_amenities_usage_mult = 0.1
 	}
 	slave_cost = {
-		energy = 200
+		trade = 200
 	}
 	ai_weight = {
 		weight = 2
@@ -1729,10 +1969,14 @@ trait_gratification_delay = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -1744,17 +1988,20 @@ trait_gratification_delay = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output amenities housing species }
+	tags = { positive organic machine pop_output unity amenities }
 	modifier = {
 		erotic_bureaucrat_jobs_bonus_workforce_mult = 0.1
 		pop_amenities_usage_mult = -0.1
-		pop_housing_usage_mult = -0.05
 	}
 	slave_cost = {
-		energy = 400
+		trade = 400
 	}
 	assembly_score = {
 		modifier = {
@@ -1793,8 +2040,12 @@ trait_lust_humor = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -1805,22 +2056,26 @@ trait_lust_humor = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl production lust_crystal species }
+	tags = { positive organic machine production }
 
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		produces = {
 			lust_crystal = 0.2
 		}
 	}
 
 	modifier = {
-		planet_pops_lust_crystal_produces_add = 0.2
+		planet_mg_pops_lust_crystal_produces_add = 0.2
 	}
 
 	slave_cost = {
-		energy = 400
+		trade = 400
 	}
 	ai_weight = {
 		weight = 2
@@ -1849,7 +2104,8 @@ trait_sex_servant = {
 		always = yes
 	}
 	allowed_archetypes = {
-		BIOLOGICAL LITHOID MACHINE ROBOT KANSEN
+		BIOLOGICAL LITHOID MACHINE ROBOT
+		KANSEN
 	}
 	species_class = {
 		LAMIA
@@ -1863,10 +2119,14 @@ trait_sex_servant = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -1878,19 +2138,23 @@ trait_sex_servant = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output amenities empire_size species }
+	tags = { positive organic machine empire_size pop_output unity trade drawbacks }
 	opposites = { trait_whorer trait_hesitant trait_female_imps trait_haughty_harlots }
 	modifier = {
-		erotic_trader_jobs_bonus_workforce_mult = -0.25
-		species_empire_size_mult = -0.2
-		pop_amenities_usage_mult = -0.1
+		species_empire_size_mult = -0.1
+		influential_jobs_bonus_workforce_mult = 0.1
 		erotic_bureaucrat_jobs_bonus_workforce_mult = 0.1
+		trader_jobs_bonus_workforce_mult = -0.125
 	}
 	slave_cost = {
-		energy = 600
+		trade = 600
 	}
 	assembly_score = {
 		modifier = {
@@ -1922,6 +2186,9 @@ trait_sexual_accessories = {
 		else = {
 			always = yes
 		}
+		from = {
+			country_uses_consumer_goods = yes
+		}
 	}
 	species_possible_merge_remove = {
 		always = yes
@@ -1939,10 +2206,14 @@ trait_sexual_accessories = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -1954,18 +2225,21 @@ trait_sexual_accessories = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
 	forbidden_ethics = {
 		ethic_gestalt_consciousness
 	}
-	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output trade upkeep happiness species }
-	opposites = { trait_hive_mind }
+	tags = { positive organic machine pop_output upkeep consumer_goods individual }
+	opposites = { "trait_hive_mind" "trait_machine_unit" }
 	modifier = {
+		sexual_salve_jobs_bonus_workforce_mult = 0.15
 		influential_jobs_bonus_workforce_mult = 0.1
-		sexual_salve_jobs_bonus_workforce_mult = 0.1
-		erotic_trader_jobs_bonus_workforce_mult = 0.1
 		planet_pops_consumer_goods_upkeep_mult = 0.1
 	}
 	assembly_score = {
@@ -1983,7 +2257,7 @@ trait_sexual_accessories = {
 		}
 	}
 	slave_cost = {
-		energy = 200
+		trade = 200
 	}
 	ai_weight = {
 		weight = 2
@@ -2016,10 +2290,14 @@ trait_big_dick_worship = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -2031,18 +2309,23 @@ trait_big_dick_worship = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl leader amenities species }
+	tags = { negative organic machine leader amenities}
 	custom_tooltip_with_modifiers = trait_big_dick_worship_tooltip
 	modifier = {
+		leader_species_weight_mult = 0.05
 		species_leader_exp_gain = 0.1
 		leader_lifespan_add = -10
-		pop_amenities_usage_mult = 0.15
+		pop_amenities_usage_mult = 0.1
 	}
 	slave_cost = {
-		energy = -200
+		trade = -200
 	}
 	ai_weight = {
 		weight = 2
@@ -2075,10 +2358,14 @@ trait_sex_gladiator = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
 		GOLEM
 		INF_GIRL
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -2090,19 +2377,24 @@ trait_sex_gladiator = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
 		SPECIES_TRAIT_GOLEM
 		SPECIES_TRAIT_INF_GIRL
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { positive organic machine lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl golem inf_girl pop_output leader species }
+	tags = { negative organic machine pop_output leader drawbacks }
 	opposites = {
 		trait_meek_harlots trait_haughty_harlots trait_hesitant trait_masochistic_constitution trait_sex_servant
 	}
 	modifier = {
-		species_leader_exp_gain = 0.2
-		harlot_jobs_bonus_workforce_mult= -0.2
+		leader_species_weight_mult = 0.05
+		species_leader_exp_gain = 0.1
+		harlot_jobs_bonus_workforce_mult = -0.15
 	}
 	slave_cost = {
-		energy = -400
+		trade = -400
 	}
 	ai_weight = {
 		weight = 2
@@ -2133,8 +2425,12 @@ trait_aphrodisiac_gland = {
 		ZOMBIE
 		DRAGON
 		ELF_GIRL
+		FOX
+		ALRAUNE
+		SAINT_F
 		Azur_Lane_R
 		Azur_Lane_k
+		Azur_Lane_camp_k
 	}
 	localized_tags = {
 		SPECIES_TRAIT_LAMIA
@@ -2145,14 +2441,18 @@ trait_aphrodisiac_gland = {
 		SPECIES_TRAIT_ANGEL_F
 		SPECIES_TRAIT_DRAGON
 		SPECIES_TRAIT_ELF_GIRL
+		SPECIES_TRAIT_FOX
+		SPECIES_TRAIT_ALRAUNE
+		SPECIES_TRAIT_SAINT_F
+		SPECIES_TRAIT_ZOMBIE
 	}
-	tags = { positive organic lamia Gynoid Gynoid_robot slime angel angel_fallen succubus vampire zombie_girl dragon elf_girl pop_output pop_growth species }
+	tags = { positive organic pop_growth pop_output }
 	modifier = {
 		logistic_growth_mult = 0.1
 		harlot_jobs_bonus_workforce_mult = 0.05
 	}
 	slave_cost = {
-		energy = 200
+		trade = 600
 	}
 	assembly_score = {
 		modifier = {
@@ -2170,9 +2470,9 @@ trait_aphrodisiac_gland = {
 	}
 }
 
-#########################
-############机娘特质
-#########################
+################
+#### 机娘特质 倍率1
+################
 #女仆机器人
 trait_history_Gynoid_maid = {
 	cost = 0
@@ -2182,7 +2482,7 @@ trait_history_Gynoid_maid = {
 
 	species_class = { GYNOID }
 
-	tags = { positive machine Gynoid pop_output species background }
+	tags = { positive machine species gynoid pop_output background }
 
 	species_potential_add = {
 		always = no
@@ -2200,13 +2500,13 @@ trait_history_Gynoid_maid = {
 		"trait_robot_history_resourcebot"
 		"trait_robot_history_chatbot"
 		"trait_history_Gynoid_harlot"
-		"trait_histroy_Gynoid_energy"
+		"trait_history_Gynoid_energy"
 		"trait_history_Gynoid_sex"
 		"trait_history_Gynoid_birth"
 	}
 
 	modifier = {
-		whore_jobs_bonus_workforce_mult = 0.05
+		whore_jobs_bonus_workforce_mult = 0.06
 	}
 	assembly_score = {
 		modifier = {
@@ -2217,7 +2517,7 @@ trait_history_Gynoid_maid = {
 		}
 	}
 	slave_cost = {
-		energy = 750
+		trade = 0
 	}
 }
 
@@ -2229,7 +2529,7 @@ trait_history_Gynoid_harlot = {
 	allowed_archetypes = { MACHINE }
 
 	species_class = { GYNOID }
-	tags = { positive machine Gynoid pop_output species background }
+	tags = { positive machine species gynoid pop_output background }
 
 	species_potential_add = {
 		always = no
@@ -2247,7 +2547,7 @@ trait_history_Gynoid_harlot = {
 		"trait_robot_history_resourcebot"
 		"trait_robot_history_chatbot"
 		"trait_history_Gynoid_maid"
-		"trait_histroy_Gynoid_energy"
+		"trait_history_Gynoid_energy"
 		"trait_history_Gynoid_sex"
 		"trait_history_Gynoid_birth"
 	}
@@ -2264,12 +2564,12 @@ trait_history_Gynoid_harlot = {
 		}
 	}
 	slave_cost = {
-		energy = 750
+		trade = 0
 	}
 }
 
 #淫能制造机
-trait_histroy_Gynoid_energy = {
+trait_history_Gynoid_energy = {
 	cost = 0
 	category = robotic
 
@@ -2277,7 +2577,7 @@ trait_histroy_Gynoid_energy = {
 
 	species_class = { GYNOID }
 
-	tags = { positive machine Gynoid upkeep species background }
+	tags = { positive  machine species gynoid production background }
 
 	species_potential_add = {
 		always = no
@@ -2300,12 +2600,18 @@ trait_histroy_Gynoid_energy = {
 		"trait_history_Gynoid_birth"
 	}
 
+	resources = {
+		category = planet_pops_traits
+		produces = {
+			lust_crystal = 0.06
+		}
+	}
+
 	modifier = {
-		planet_pops_lust_crystal_produces_mult = 0.1
-		planet_pops_lust_crystal_upkeep_mult = -0.15
+		planet_mg_pops_lust_crystal_produces_add = 0.06
 	}
 	slave_cost = {
-		energy = 750
+		trade = 0
 	}
 }
 
@@ -2318,7 +2624,7 @@ trait_history_Gynoid_sex = {
 
 	species_class = { GYNOID }
 
-	tags = { positive machine Gynoid pop_output research species background }
+	tags = { positive machine species gynoid pop_output research background }
 
 	species_potential_add = {
 		always = no
@@ -2337,7 +2643,7 @@ trait_history_Gynoid_sex = {
 		"trait_robot_history_chatbot"
 		"trait_history_Gynoid_maid"
 		"trait_history_Gynoid_harlot"
-		"trait_histroy_Gynoid_energy"
+		"trait_history_Gynoid_energy"
 		"trait_history_Gynoid_birth"
 	}
 
@@ -2353,7 +2659,7 @@ trait_history_Gynoid_sex = {
 		}
 	}
 	slave_cost = {
-		energy = 750
+		trade = 0
 	}
 }
 
@@ -2364,7 +2670,7 @@ trait_history_Gynoid_birth = {
 
 	allowed_archetypes = { MACHINE }
 
-	tags = { positive machine Gynoid pop_growth species background }
+	tags = { positive machine species gynoid pop_growth background }
 
 	species_class = { GYNOID }
 
@@ -2385,7 +2691,7 @@ trait_history_Gynoid_birth = {
 		"trait_robot_history_chatbot"
 		"trait_history_Gynoid_maid"
 		"trait_history_Gynoid_harlot"
-		"trait_histroy_Gynoid_energy"
+		"trait_history_Gynoid_energy"
 		"trait_history_Gynoid_sex"
 	}
 
@@ -2393,44 +2699,7 @@ trait_history_Gynoid_birth = {
 		planet_pop_assembly_mult = 0.03
 	}
 	slave_cost = {
-		energy = 750
-	}
-}
-
-#古代机娘
-trait_history_Gynoid_ancient = {
-	cost = 0
-	category = robotic
-
-	allowed_archetypes = { ROBOT }
-
-	tags = { positive machine Gynoid_robot pop_output upkeep species background }
-
-	species_class = { GYNOID_ROBOT }
-
-	species_potential_add = {
-		from = {
-			is_monster_girl = yes
-			has_origin = origin_mechanists
-		}
-	}
-
-	species_possible_remove = {
-		always = yes
-	}
-
-	opposites = {}
-
-	modifier = {
-		pop_bonus_workforce_mult = 0.1
-		planet_pop_assembly_mult = 0.15
-		planet_pops_upkeep_mult = 0.2
-	}
-	assembly_score = {
-		base = 2
-	}
-	slave_cost = {
-		energy = 800
+		trade = 0
 	}
 }
 
@@ -2441,15 +2710,18 @@ trait_MGHG_fast_template = {
 	allowed_archetypes = { MACHINE ROBOT }
 	species_class = { GYNOID GYNOID_ROBOT }
 
-	tags = { positive machine Gynoid Gynoid_robot army species }
+	localized_tags = {
+		SPECIES_TRAIT_GYNOID
+	}
+	tags = { positive machine species gynoid army }
 
 	modifier = {
+		planet_pop_assembly_mult = 0.03
 		army_health = 0.4
-		armies_cost_mult = 0.05
-		armies_upkeep_mult = -0.25
+		erotic_soldier_jobs_bonus_workforce_mult = 0.15
 	}
 	slave_cost = {
-		energy = 200
+		trade = 200
 	}
 	assembly_score = {
 		modifier = {
@@ -2465,15 +2737,17 @@ trait_MGHG_semen_jar = {
 	allowed_archetypes = { MACHINE ROBOT }
 	species_class = { GYNOID GYNOID_ROBOT }
 
-	tags = { positive machine Gynoid Gynoid_robot army species }
+	localized_tags = {
+		SPECIES_TRAIT_GYNOID
+	}
+	tags = { positive machine species gynoid pop_output upkeep drawbacks }
 
 	modifier = {
 		harlot_jobs_bonus_workforce_mult = 0.05
-		pop_amenities_usage_mult = -0.1
-		planet_pops_upkeep_mult = 0.05
+		planet_pops_upkeep_mult = -0.05
 	}
 	slave_cost = {
-		energy = 200
+		trade = 200
 	}
 	assembly_score = {
 		modifier = {
@@ -2494,17 +2768,26 @@ trait_MGHG_white_mold = {
 	category = robotic
 	allowed_archetypes = { MACHINE ROBOT }
 	species_class = { GYNOID GYNOID_ROBOT }
-	tags = { positive machine Gynoid Gynoid_robot army species }
+	localized_tags = {
+		SPECIES_TRAIT_GYNOID
+	}
+	tags = { positive machine species gynoid pop_growth upkeep energy drawbacks }
 	opposites = {
 		"trait_robot_custom_made"
 		"trait_robot_mass_produced"
 	}
+	resources = {
+		category = planet_pops_traits
+		upkeep = {
+			energy = 0.1
+		}
+	}
 	modifier = {
 		planet_pop_assembly_mult = 0.2
-		planet_pops_energy_upkeep_mult = 0.05
+		planet_mg_pops_energy_upkeep_add = 0.1
 	}
 	slave_cost = {
-		energy = 200
+		trade = 200
 	}
 	assembly_score = {
 		modifier = {
@@ -2519,28 +2802,31 @@ trait_sexual_energy_verclocking = {
 	category = robotic
 	allowed_archetypes = { MACHINE ROBOT }
 	species_class = { GYNOID GYNOID_ROBOT }
-	tags = { positive machine Gynoid Gynoid_robot pop_output species }
+	localized_tags = {
+		SPECIES_TRAIT_GYNOID
+	}
+	tags = { positive machine species gynoid pop_output }
 	custom_tooltip = trait_sexual_energy_verclocking_tooltip
 	triggered_pop_group_modifier = {
 		potential = {
-			exists = planet
-			planet = {
+			exists = colony
+			colony = {
 				NOT = { has_deficit = lust_crystal }
 			}
 		}
 		pop_bonus_workforce_mult = 0.1
 	}
 	slave_cost = {
-		energy = 600
+		trade = 600
 	}
 	assembly_score = {
 		base = 1.5
 	}
 }
 
-#########################
-############高级特质
-#########################
+################
+#### 高级特质 倍率1.5
+################
 #淫能亲和
 trait_sexual_energy_affinity = {
 	cost = 1
@@ -2558,9 +2844,9 @@ trait_sexual_energy_affinity = {
 		always = yes
 	}
 	sorting_priority = 25
-
-	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
-	tags = { positive organic pop_output upkeep species }
+	
+	allowed_archetypes = { BIOLOGICAL LITHOID }
+	tags = { positive organic pop_output upkeep special }
 	initial = no
 	randomized = no
 
@@ -2588,27 +2874,29 @@ trait_sexual_energy_affinity = {
 			}
 		}
 		pop_bonus_workforce_mult = 0.05
-		pop_happiness = 0.05
+		erotic_worker_jobs_bonus_workforce_mult = 0.25
+		species_empire_size_mult = -0.25
 	}
 
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		inline_script = {
 			script = upkeeps/lust_crystal_trait_upkeep
-			AMOUNT = 0.2
+			AMOUNT = 0.1
 		}
 	}
 
 	modifier = {
 		pop_bonus_workforce_mult = 0.05
-		planet_pops_lust_crystal_upkeep_add = 0.2
+		planet_mg_pops_lust_crystal_upkeep_add = 0.1
+		pop_amenities_usage_mult = 0.05
 	}
 
 	assembly_score = {
 		base = 0.5
 	}
 	slave_cost = {
-		energy = 600
+		trade = 300
 	}
 	ai_weight = {
 		weight = 0
@@ -2633,9 +2921,9 @@ trait_sexual_energy_affinity_robot = {
 		always = yes
 	}
 	sorting_priority = 25
-
+	
 	allowed_archetypes = { ROBOT }
-	tags = { positive machine pop_output upkeep species }
+	tags = { positive machine pop_output upkeep special }
 	initial = no
 	randomized = no
 
@@ -2650,32 +2938,33 @@ trait_sexual_energy_affinity_robot = {
 	}
 
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		inline_script = {
 			script = upkeeps/lust_crystal_trait_upkeep
-			AMOUNT = 0.2
+			AMOUNT = 0.1
 		}
 	}
 
 	modifier = {
 		pop_bonus_workforce_mult = 0.05
-		planet_pops_lust_crystal_upkeep_add = 0.2
+		planet_mg_pops_lust_crystal_upkeep_add = 0.1
+		pop_amenities_usage_mult = 0.05
 	}
 
 	assembly_score = {
 		base = 0.5
 	}
 	slave_cost = {
-		energy = 600
+		trade = 300
 	}
 	ai_weight = {
 		weight = 0
 	}
 }
 
-###########################
-############基因飞升超级特质
-###########################
+################
+#### 基因飞升高级特质 倍率2
+################
 #密集排卵
 trait_intensive_ovulation = {
 	cost = 2
@@ -2694,14 +2983,14 @@ trait_intensive_ovulation = {
 	randomized = no
 	advanced_trait = yes
 	opposites = { "trait_slow_breeders" "trait_ovulation_difficulty" }
-	allowed_archetypes = { BIOLOGICAL KANSEN }
-	tags = { positive organic pop_growth upkeep species genetic_ascension }
+	allowed_archetypes = { BIOLOGICAL }
+	tags = { positive organic pop_growth upkeep drawbacks genetic_ascension }
 	modifier = {
 		logistic_growth_mult = 0.4
 		planet_pops_upkeep_mult = 0.2
 	}
 	slave_cost = {
-		energy = 800
+		trade = 800
 	}
 	ai_weight = {
 		weight = 0
@@ -2725,18 +3014,18 @@ trait_gigantic_breasts = {
 	initial = no
 	randomized = no
 	advanced_trait = yes
-	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
-	tags = { positive organic pop_output species genetic_ascension }
+	allowed_archetypes = { BIOLOGICAL LITHOID }
+	tags = { positive organic pop_output genetic_ascension }
 	custom_tooltip_with_modifiers = gigantic_breasts_tooltip
 	triggered_pop_group_modifier = {
 		potential = {
 			always = yes
 		}
 		harlot_jobs_bonus_workforce_mult = 0.01
-		mult = planet.value:gigantic_breasts_mult
+		mult = colony.value:gigantic_breasts_mult
 	}
 	slave_cost = {
-		energy = 800
+		trade = 800
 	}
 	assembly_score = {
 		modifier = {
@@ -2772,12 +3061,20 @@ trait_huge_penis_futa = {
 	randomized = no
 	advanced_trait = yes
 	opposites = { "trait_futanari" "trait_hidden_futa" }
-	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
-	tags = { positive organic pop_growth amenities food species genetic_ascension }
+	allowed_archetypes = { BIOLOGICAL LITHOID }
+	tags = { positive organic pop_output food pop_growth amenities genetic_ascension }
 	modifier = {
-		planet_erotic_farmers_food_produces_mult = 0.3
+		planet_monster_girl_pops_food_produces_add = 0.2
+		erotic_farmer_jobs_bonus_workforce_mult = 0.15
 		logistic_growth_mult = 0.1
-		pop_amenities_usage_mult = 0.2
+		pop_amenities_usage_mult = 0.4
+	}
+
+	resources = {
+		category = planet_pops_traits
+		produces = {
+			food = 0.2
+		}
 	}
 
 	triggered_pop_group_modifier = {
@@ -2798,7 +3095,7 @@ trait_huge_penis_futa = {
 		}
 	}
 	slave_cost = {
-		energy = 400
+		trade = 400
 	}
 	ai_weight = {
 		weight = 0
@@ -2822,8 +3119,8 @@ trait_virgin_birth = {
 	initial = no
 	randomized = no
 	advanced_trait = yes
-	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
-	tags = { positive organic pop_growth species genetic_ascension }
+	allowed_archetypes = { BIOLOGICAL LITHOID }
+	tags = { positive organic pop_growth genetic_ascension }
 
 	custom_tooltip_with_modifiers = trait_virgin_birth_tooltip
 
@@ -2831,8 +3128,8 @@ trait_virgin_birth = {
 
 	triggered_planet_pop_group_modifier_for_species = {
 		potential = {
-			exists = planet
-			planet = {
+			exists = colony
+			colony = {
 				NOT = { has_deficit = lust_crystal }
 			}
 		}
@@ -2841,7 +3138,7 @@ trait_virgin_birth = {
 	}
 
 	slave_cost = {
-		energy = 800
+		trade = 800
 	}
 	ai_weight = {
 		weight = 2
@@ -2850,7 +3147,7 @@ trait_virgin_birth = {
 
 #共生级群交
 trait_group_sex_symbiosis = {
-	cost = 3
+	cost = 1
 	category = advanced_genetic
 	species_potential_add = {
 		can_do_advanced_gene_modding = yes
@@ -2865,16 +3162,16 @@ trait_group_sex_symbiosis = {
 	initial = no
 	randomized = no
 	advanced_trait = yes
-	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
-	tags = { positive organic pop_growth species genetic_ascension }
+	allowed_archetypes = { BIOLOGICAL LITHOID }
+	tags = { positive organic housing genetic_ascension }
 	opposites = { trait_solitary }
 
 	modifier = {
-		pop_housing_usage_mult = -0.75
-		pop_amenities_usage_mult = 0.15
+		pop_housing_usage_mult = -0.4
+		pop_amenities_usage_mult = 0.2
 	}
 	slave_cost = {
-		energy = 1200
+		trade = 400
 	}
 	ai_weight = {
 		weight = 2
@@ -2898,15 +3195,16 @@ trait_cellular_pleasure_network = {
 	initial = no
 	randomized = no
 	advanced_trait = yes
-	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
-	tags = { positive organic pop_output leader species genetic_ascension }
+	allowed_archetypes = { BIOLOGICAL LITHOID }
+	tags = { positive organic pop_output leader genetic_ascension }
 
 	modifier = {
+		leader_species_weight_mult = 0.15
 		pop_bonus_workforce_mult = 0.05
-		species_leader_exp_gain = 0.2
+		species_leader_exp_gain = 0.3
 	}
 	slave_cost = {
-		energy = 1200
+		trade = 1200
 	}
 	assembly_score = {
 		base = 1
@@ -2933,15 +3231,15 @@ trait_captured_DNA = {
 	initial = no
 	randomized = no
 	advanced_trait = yes
-	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
-	tags = { positive organic pop_output research species genetic_ascension }
+	allowed_archetypes = { BIOLOGICAL LITHOID }
+	tags = { positive organic pop_output research genetic_ascension }
 	custom_tooltip_with_modifiers = captured_DNA_tooltip
 	triggered_pop_group_modifier = {
 		potential = {
 			always = yes
 		}
 		erotic_researcher_jobs_bonus_workforce_mult = 0.1
-		mult = planet.value:captured_DNA_mult
+		mult = colony.value:captured_DNA_mult
 	}
 	assembly_score = {
 		modifier = {
@@ -2952,16 +3250,16 @@ trait_captured_DNA = {
 		}
 	}
 	slave_cost = {
-		energy = 800
+		trade = 800
 	}
 	ai_weight = {
 		weight = 0
 	}
 }
 
-###########################
-############淫欲飞升超级特质
-###########################
+################
+#### 淫欲化身超级特质 倍率3
+################
 #媚毒
 trait_obscene_poison = {
 	cost = 2
@@ -2979,11 +3277,11 @@ trait_obscene_poison = {
 	initial = no
 	randomized = no
 	advanced_trait = yes
-	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
-	tags = { positive organic pop_output species genetic_ascension }
+	allowed_archetypes = { BIOLOGICAL LITHOID }
+	tags = { positive organic pop_output genetic_ascension }
 	modifier = {
 		pop_bonus_workforce_mult = 0.05
-		harlot_jobs_bonus_workforce_mult = 0.1
+		harlot_jobs_bonus_workforce_mult = 0.15
 	}
 	assembly_score = {
 		base = 1
@@ -2998,7 +3296,7 @@ trait_obscene_poison = {
 		}
 	}
 	slave_cost = {
-		energy = 1200
+		trade = 1200
 	}
 	ai_weight = {
 		weight = 0
@@ -3023,15 +3321,15 @@ trait_tentacle_symbiosis = {
 	initial = no
 	randomized = no
 	advanced_trait = yes
-	allowed_archetypes = { BIOLOGICAL KANSEN }
-	tags = { positive organic amenities upkeep species genetic_ascension }
+	allowed_archetypes = { BIOLOGICAL }
+	tags = { positive organic amenities upkeep food genetic_ascension }
 	modifier = {
 		pop_amenities_usage_mult = -0.4
 		planet_pops_food_upkeep_mult = 0.1
 	}
 
 	slave_cost = {
-		energy = 600
+		trade = 600
 	}
 	ai_weight = {
 		weight = 0
@@ -3057,24 +3355,25 @@ trait_girl_megalization = {
 	randomized = no
 	advanced_trait = yes
 	opposites = { "trait_weak" }
-	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
-	tags = { positive organic pop_output upkeep amenities housing empire_size army species genetic_ascension }
+	allowed_archetypes = { BIOLOGICAL LITHOID }
+	tags = { positive organic pop_output army upkeep amenities housing empire_size leader drawbacks genetic_ascension }
 	modifier = {
-		pop_bonus_workforce_mult = 0.5
+		leader_species_weight_mult = 0.15
+		pop_bonus_workforce_mult = 0.75
 		pop_cat_worker_bonus_workforce_mult = 0.5
+		soldier_jobs_bonus_workforce_mult = 0.9
+		army_damage_mult = 2
+		army_health = 2
 		planet_pops_produces_mult = 1
 		planet_pops_upkeep_mult = 1
-		pop_housing_usage_mult = 1
 		pop_amenities_usage_mult = 1
+		pop_housing_usage_mult = 1
 		species_empire_size_mult = 1
-		army_damage_mult = 3
-		army_health = 3
-		army_collateral_damage_mult = 1
 		leader_skill_add = 3
 		leaders_upkeep_mult = 1
 	}
 	slave_cost = {
-		energy = 3000
+		trade = 3000
 	}
 	assembly_score = {
 		base = 5
@@ -3101,11 +3400,11 @@ trait_love_liquid_hydrogenase = {
 	initial = no
 	randomized = no
 	advanced_trait = yes
-	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
-	tags = { positive organic production upkeep rare_resource species genetic_ascension }
+	allowed_archetypes = { BIOLOGICAL LITHOID }
+	tags = { positive organic production alloys rare_resource upkeep drawbacks genetic_ascension }
 
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		produces = {
 			alloys = 0.2
 			volatile_motes = 0.02
@@ -3114,18 +3413,22 @@ trait_love_liquid_hydrogenase = {
 		}
 		inline_script = {
 			script = upkeeps/lust_crystal_trait_upkeep
-			AMOUNT = 0.5
+			AMOUNT = 0.2
+		}
+		upkeep = {
+			minerals = 0.2
 		}
 	}
 	modifier = {
-		planet_pops_alloys_produces_add = 0.2
-		planet_pops_volatile_motes_produces_add = 0.02
-		planet_pops_exotic_gases_produces_add = 0.02
-		planet_pops_rare_crystals_produces_add = 0.02
-		planet_pops_lust_crystal_upkeep_add = 0.5
+		planet_mg_pops_alloys_produces_add = 0.2
+		planet_mg_pops_volatile_motes_produces_add = 0.02
+		planet_mg_pops_exotic_gases_produces_add = 0.02
+		planet_mg_pops_rare_crystals_produces_add = 0.02
+		planet_mg_pops_minerals_upkeep_add = 0.2
+		planet_mg_pops_lust_crystal_upkeep_add = 0.2
 	}
 	slave_cost = {
-		energy = 1200
+		trade = 1800
 	}
 	ai_weight = {
 		weight = 0
@@ -3133,9 +3436,9 @@ trait_love_liquid_hydrogenase = {
 
 }
 
-###########################
-############义体飞升通用特质
-###########################
+################
+#### 义体飞升高级特质 倍率2
+################
 #排卵促进器
 trait_ovulation_promoter = {
 	cost = 2
@@ -3152,14 +3455,14 @@ trait_ovulation_promoter = {
 	}
 	initial = no
 	randomized = no
-	allowed_archetypes = { BIOLOGICAL KANSEN }
-	tags = { positive organic pop_growth amenities species cybernetic }
+	allowed_archetypes = { BIOLOGICAL }
+	tags = { positive organic pop_growth amenities cybernetic }
 	modifier = {
 		logistic_growth_mult = 0.15
 		pop_amenities_usage_mult = -0.1
 	}
 	slave_cost = {
-		energy = 800
+		trade = 800
 	}
 	ai_weight = {
 		weight = 0
@@ -3177,13 +3480,13 @@ trait_MGHG_electronic_chastity_lock = {
 			is_robotic = yes
 		}
 	}
-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
-	tags = { positive organic pop_output empire_size species cybernetic }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
+	tags = { positive organic pop_output empire_size cybernetic }
 	initial = no
 	randomized = no
 	modifier = {
 		worker_and_simple_drone_cat_bonus_workforce_mult = 0.05
-		species_empire_size_mult = -0.1
+		species_empire_size_mult = -0.12
 	}
 	assembly_score = {
 		modifier = {
@@ -3199,7 +3502,7 @@ trait_MGHG_electronic_chastity_lock = {
 		}
 	}
 	slave_cost = {
-		energy = 800
+		trade = 800
 	}
 	ai_weight = {
 		weight = 0
@@ -3222,18 +3525,18 @@ trait_MGHG_fast_template_cyber = {
 	}
 	initial = no
 	randomized = no
-	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	allowed_archetypes = { BIOLOGICAL LITHOID }
 
-	tags = { positive organic army species cybernetic }
+	tags = { positive organic army cybernetic }
 
 	modifier = {
+		bonus_pop_growth_mult = 0.03
 		army_health = 0.4
-		armies_cost_mult = 0.05
-		armies_upkeep_mult = -0.25
+		erotic_soldier_jobs_bonus_workforce_mult = 0.15
 	}
 
 	slave_cost = {
-		energy = 200
+		trade = 400
 	}
 	assembly_score = {
 		modifier = {
@@ -3261,16 +3564,15 @@ trait_MGHG_semen_jar_cyber = {
 	}
 	initial = no
 	randomized = no
-	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	allowed_archetypes = { BIOLOGICAL LITHOID }
 
-	tags = { positive organic pop_output amenities upkeep species cybernetic }
+	tags = { positive organic pop_output upkeep cybernetic }
 	modifier = {
 		harlot_jobs_bonus_workforce_mult = 0.05
-		pop_amenities_usage_mult = -0.1
-		planet_pops_upkeep_mult = 0.05
+		planet_pops_upkeep_mult = -0.05
 	}
 	slave_cost = {
-		energy = 200
+		trade = 400
 	}
 	assembly_score = {
 		modifier = {
@@ -3304,16 +3606,16 @@ trait_semen_absorbed_skin = {
 	}
 	initial = no
 	randomized = no
-	allowed_archetypes = { BIOLOGICAL KANSEN }
+	allowed_archetypes = { BIOLOGICAL }
 
-	tags = { positive organic pop_output pop_growth upkeep species cybernetic }
+	tags = { positive organic pop_output pop_growth upkeep food cybernetic }
 	modifier = {
 		harlot_jobs_bonus_workforce_mult = 0.05
 		logistic_growth_mult = 0.1
 		planet_pops_food_upkeep_mult = -0.1
 	}
 	slave_cost = {
-		energy = 800
+		trade = 800
 	}
 	assembly_score = {
 		modifier = {
@@ -3347,24 +3649,24 @@ trait_etabolic_recycling = {
 	}
 	initial = no
 	randomized = no
-	allowed_archetypes = { BIOLOGICAL KANSEN }
+	allowed_archetypes = { BIOLOGICAL }
 
-	tags = { positive organic upkeep species cybernetic }
+	tags = { positive organic upkeep cybernetic }
 	modifier = {
 		planet_pops_upkeep_mult = -0.15
 		planet_pops_lust_crystal_upkeep_mult = -0.25
 	}
 	slave_cost = {
-		energy = 800
+		trade = 800
 	}
 	ai_weight = {
 		weight = 0
 	}
 }
 
-###########################
-############光荣进化超级特质
-###########################
+################
+#### 光荣进化超级特质 倍率3
+################
 #先进性器模组
 trait_advanced_sex_organ_module = {
 	cost = 4
@@ -3374,12 +3676,12 @@ trait_advanced_sex_organ_module = {
 	}
 	initial = no
 	randomized = no
-	allowed_archetypes = { BIOLOGICAL LITHOID ROBOT MACHINE KANSEN }
+	allowed_archetypes = { BIOLOGICAL LITHOID ROBOT MACHINE }
 
-	tags = { positive pop_output species cybernetic }
+	tags = { positive organic machine pop_output cybernetic synthetic }
 	modifier = {
-		pop_bonus_workforce_mult = 0.1
-		harlot_jobs_bonus_workforce_mult = 0.1
+		pop_bonus_workforce_mult = 0.15
+		harlot_jobs_bonus_workforce_mult = 0.15
 	}
 	assembly_score = {
 		base = 1
@@ -3394,7 +3696,7 @@ trait_advanced_sex_organ_module = {
 		}
 	}
 	slave_cost = {
-		energy = 2000
+		trade = 2400
 	}
 	ai_weight = {
 		weight = 0
@@ -3403,7 +3705,7 @@ trait_advanced_sex_organ_module = {
 
 #先进情欲电脑
 trait_advanced_erotic_computer = {
-	cost = 4
+	cost = 8
 	category = robotic
 	species_potential_add = {
 		can_do_super_robot_modding = yes
@@ -3412,10 +3714,13 @@ trait_advanced_erotic_computer = {
 	randomized = no
 	allowed_archetypes = { ROBOT MACHINE }
 
-	tags = { positive machine pop_output research species modularity }
+	localized_tags = {
+		SPECIES_TRAIT_GYNOID
+	}
+	tags = { positive machine species gynoid pop_output research modularity }
 	modifier = {
-		pop_bonus_workforce_mult = 0.1
-		erotic_researcher_jobs_bonus_workforce_mult = 0.1
+		pop_bonus_workforce_mult = 0.3
+		erotic_researcher_jobs_bonus_workforce_mult = 0.3
 	}
 	assembly_score = {
 		base = 1
@@ -3427,7 +3732,7 @@ trait_advanced_erotic_computer = {
 		}
 	}
 	slave_cost = {
-		energy = 2000
+		trade = 4800
 	}
 	ai_weight = {
 		weight = 0
@@ -3436,7 +3741,7 @@ trait_advanced_erotic_computer = {
 
 #机械生殖
 trait_MGHG_self_replication = {
-	cost = 2
+	cost = 4
 	category = robotic
 	species_potential_add = {
 		can_do_super_robot_modding = yes
@@ -3445,13 +3750,22 @@ trait_MGHG_self_replication = {
 	randomized = no
 	allowed_archetypes = { ROBOT MACHINE }
 
-	tags = { positive machine pop_growth upkeep species modularity }
+	localized_tags = {
+		SPECIES_TRAIT_GYNOID
+	}
+	tags = { positive machine species gynoid pop_growth upkeep energy modularity }
+	resources = {
+		category = planet_pops_traits
+		upkeep = {
+			energy = 0.8
+		}
+	}
 	modifier = {
-		planet_pop_assembly_mult = 0.4
-		planet_pops_energy_upkeep_mult = 0.3
+		planet_pop_assembly_mult = 1
+		planet_mg_pops_energy_upkeep_add = 0.8
 	}
 	slave_cost = {
-		energy = 1000
+		trade = 2400
 	}
 	ai_weight = {
 		weight = 0
@@ -3467,13 +3781,13 @@ trait_MGHG_super_solid_skin = {
 	}
 	initial = no
 	randomized = no
-	allowed_archetypes = { BIOLOGICAL LITHOID ROBOT MACHINE KANSEN }
+	allowed_archetypes = { BIOLOGICAL LITHOID ROBOT MACHINE }
 
-	tags = { positive pop_output species cybernetic }
+	tags = { positive organic machine pop_output drawbacks cybernetic synthetic }
 	modifier = {
-		harlot_jobs_bonus_workforce_mult = 0.15
-		pop_cat_specialist_bonus_workforce_mult = 0.2
-		pop_cat_worker_bonus_workforce_mult = -0.2
+		harlot_jobs_bonus_workforce_mult = 0.35
+		army_health = 0.6
+		pop_cat_worker_bonus_workforce_mult = -0.05
 	}
 	assembly_score = {
 		modifier = {
@@ -3501,7 +3815,7 @@ trait_MGHG_super_solid_skin = {
 		}
 	}
 	slave_cost = {
-		energy = 1000
+		trade = 1200
 	}
 	ai_weight = {
 		weight = 0
@@ -3510,7 +3824,7 @@ trait_MGHG_super_solid_skin = {
 
 #永久高潮电路
 trait_MGHG_estrous_circuit = {
-	cost = 2
+	cost = 4
 	category = robotic
 	species_potential_add = {
 		can_do_super_robot_modding = yes
@@ -3522,17 +3836,20 @@ trait_MGHG_estrous_circuit = {
 	randomized = no
 	allowed_archetypes = { ROBOT MACHINE }
 
-	tags = { positive machine pop_output happiness upkeep species modularity }
+	localized_tags = {
+		SPECIES_TRAIT_GYNOID
+	}
+	tags = { positive machine species gynoid pop_output happiness empire_size modularity individual }
 	modifier = {
-		pop_bonus_workforce_mult = 0.05
+		pop_bonus_workforce_mult = 0.1
 		pop_happiness = 0.1
-		planet_pops_consumer_goods_upkeep_mult = 0.1
+		species_empire_size_mult = -0.2
 	}
 	assembly_score = {
 		base = 0.5
 	}
 	slave_cost = {
-		energy = 1000
+		trade = 2400
 	}
 	ai_weight = {
 		weight = 0
@@ -3541,7 +3858,7 @@ trait_MGHG_estrous_circuit = {
 
 #外接性爱电路
 trait_external_sexual_route = {
-	cost = 2
+	cost = 4
 	category = robotic
 	species_potential_add = {
 		can_do_super_robot_modding = yes
@@ -3550,10 +3867,15 @@ trait_external_sexual_route = {
 	randomized = no
 	allowed_archetypes = { ROBOT MACHINE }
 
-	tags = { positive machine pop_output research species modularity }
+	localized_tags = {
+		SPECIES_TRAIT_GYNOID
+	}
+	tags = { positive machine species gynoid pop_output research upkeep modularity }
 	modifier = {
-		pop_bonus_workforce_mult = 0.05
-		erotic_physicist_jobs_bonus_workforce_mult = 0.15
+		pop_bonus_workforce_mult = 0.3
+		planet_pops_upkeep_mult = 0.15
+		enforcer_jobs_bonus_workforce_mult = -0.2
+		soldier_jobs_bonus_workforce_mult = -0.3
 	}
 	assembly_score = {
 		base = 0.5
@@ -3565,7 +3887,7 @@ trait_external_sexual_route = {
 		}
 	}
 	slave_cost = {
-		energy = 1000
+		trade = 2400
 	}
 	ai_weight = {
 		weight = 0
@@ -3574,7 +3896,7 @@ trait_external_sexual_route = {
 
 #性爱记录材料
 trait_sexual_recording_materials = {
-	cost = 2
+	cost = 4
 	category = robotic
 	species_potential_add = {
 		can_do_super_robot_modding = yes
@@ -3583,14 +3905,17 @@ trait_sexual_recording_materials = {
 	randomized = no
 	allowed_archetypes = { ROBOT MACHINE }
 
-	tags = { positive machine pop_output upkeep species modularity }
+	localized_tags = {
+		SPECIES_TRAIT_GYNOID
+	}
+	tags = { positive machine species gynoid pop_output upkeep drawbacks modularity }
 	modifier = {
-		pop_bonus_workforce_mult = 0.05
-		harlot_jobs_bonus_workforce_mult = 0.15
-		planet_pops_sr_living_metal_upkeep_add = 0.01
+		pop_bonus_workforce_mult = 0.15
+		harlot_jobs_bonus_workforce_mult = 0.25
+		planet_mg_pops_sr_living_metal_upkeep_add = 0.01
 	}
 	resources = {
-		category = planet_pops
+		category = planet_pops_traits
 		upkeep = {
 			sr_living_metal = 0.01
 		}
@@ -3608,19 +3933,113 @@ trait_sexual_recording_materials = {
 		}
 	}
 	slave_cost = {
-		energy = 1000
+		trade = 2400
 	}
 	ai_weight = {
 		weight = 0
 	}
 }
 
-#########################
-############事件特质
-#########################
+################
+#### 事件特质 无视倍率
+################
+#古代机娘
+trait_history_Gynoid_ancient = {
+	cost = 0
+	category = robotic
+	randomized = no
+
+	allowed_archetypes = { ROBOT }
+
+	tags = { positive machine species gynoid pop_output pop_growth upkeep drawbacks special }
+
+	species_class = { GYNOID_ROBOT }
+
+	species_potential_add = {
+		from = {
+			is_monster_girl = yes
+			has_origin = origin_mechanists
+		}
+	}
+
+	species_possible_remove = {
+		always = yes
+	}
+
+	opposites = {}
+
+	modifier = {
+		pop_bonus_workforce_mult = 0.1
+		planet_pop_assembly_mult = 0.1
+		planet_pops_upkeep_mult = 0.2
+	}
+	assembly_score = {
+		base = 2
+	}
+	slave_cost = {
+		trade = 800
+	}
+}
+
+#堕落圣姬
+trait_saint_fallen = {
+	cost = 0
+	category = normal
+	initial = no
+	sorting_priority = 29
+
+	icon = gfx/interface/icons/traits/basic_traits/trait_saint_fallen.dds
+
+	species_potential_add = {
+		always = no
+	}
+	species_possible_add = {
+		always = no
+	}
+	species_possible_remove = {
+		always = no
+	}
+	species_possible_merge_add = {
+		always = no
+	}
+	species_possible_merge_remove = {
+		always = no
+	}
+	randomized = no
+
+	allowed_archetypes = { BIOLOGICAL }
+	tags = { positive organic species saint_f special }
+
+	resources = {
+		category = planet_pops_traits
+		upkeep = {
+			food = 0.2
+		}
+	}
+
+	opposites = {}
+
+	modifier = {
+		planet_pops_unity_produces_mult = 0.5
+		planet_mg_pops_food_upkeep_add = 0.2
+		planet_pops_consumer_goods_upkeep_mult = 0.3
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+	slave_cost = {
+		trade = 1000
+	}
+	assembly_score = {
+		base = 0.5
+	}
+}
+
 #虚境居者
 trait_shroud_residents = {
 	cost = 0
+	category = psionic
 	sorting_priority = 25
 
 	initial = no
@@ -3636,51 +4055,43 @@ trait_shroud_residents = {
 		always = no
 	}
 
-	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
 
-	tags = { positive organic upkeep habitability species special psionic }
-	species_class = { LAMIA ANGEL SLIME SUCCUBUS VAMPIRE ANGEL_F DRAGON Azur_Lane_R Azur_Lane_k }
+	tags = { positive organic machine pop_output upkeep habitability special psionic }
+	species_class = { LAMIA GYNOID GYNOID_ROBOT ANGEL SLIME SUCCUBUS VAMPIRE ANGEL_F DRAGON ALRAUNE }
 
 	triggered_pop_group_modifier = {
 		potential = {
-			exists = planet
-			planet = {
-				is_planet_class = pc_lust_shrouded
+			exists = colony
+			colony = {
+				is_lust_shrouded_planet = yes
 			}
 		}
-		pop_bonus_workforce_mult = 0.25
+		psionic_pop_bonus_workforce_mult = 0.0125
+		lust_telepath_jobs_bonus_workforce_mult = 0.02
+		mult = colony.value:lust_psionic_level_job_gain
 	}
 
 	custom_tooltip_with_modifiers = trait_shroud_residents_tooltip
 
-	resources = {
-		category = planet_pops
-		upkeep = {
-			sr_zro = 0.1
-		}
-	}
-
 	modifier = {
 		pc_lust_shrouded_habitability = 1
-		planet_pops_sr_zro_upkeep_add = 0.1
+		planet_mg_pops_sr_zro_upkeep_add = 0.01
 	}
 
-	triggered_pop_group_modifier = {
-		potential = {
-			exists = planet
-			planet = {
-				is_planet_class = pc_lust_shrouded
-			}
+	resources = {
+		category = planet_pops_traits
+		upkeep = {
+			sr_zro = 0.01
+			mult = colony.value:lust_psionic_level_job_gain
 		}
-		telepath_jobs_bonus_workforce_mult = 0.02
-		mult = species.value:lust_psionic_level_job_gain
 	}
 
 	assembly_score = {
 		modifier = {
 			add = 2.5
 			from = {
-				is_planet_class = pc_lust_shrouded
+				is_lust_shrouded_planet = yes
 			}
 		}
 	}
@@ -3694,10 +4105,12 @@ trait_shroud_residents = {
 #情欲虚境偏好
 trait_pc_lust_shrouded_preference = {
 	cost = 0
+	category = psionic
+	randomized = no
 	icon = "gfx/interface/icons/traits/trait_shroud_residents.dds"
-	allowed_archetypes = { BIOLOGICAL PRESAPIENT LITHOID Azur_Lane_R Azur_Lane_k }
+	allowed_archetypes = { BIOLOGICAL PRESAPIENT LITHOID MACHINE ROBOT }
 
-	tags = { positive organic habitability species special psionic }
+	tags = { positive organic machine habitability special psionic }
 	species_potential_add = {
 		always = no
 	}
@@ -3730,7 +4143,7 @@ trait_cyber_Gynoid = {
 	allowed_archetypes = { ROBOT }
 	species_class = { GYNOID_ROBOT }
 
-	tags = { positive machine pop_output species special synthetic }
+	tags = { positive machine pop_output special synthetic }
 
 	modifier = {
 		harlot_jobs_bonus_workforce_mult = 0.1
@@ -3741,7 +4154,7 @@ trait_cyber_Gynoid = {
 	}
 
 	slave_cost = {
-		energy = 500
+		trade = 500
 	}
 
 	ai_weight = {
@@ -3771,9 +4184,10 @@ trait_biochemical_Gynoid = {
 	allowed_archetypes = { MACHINE ROBOT }
 	species_class = { GYNOID GYNOID_ROBOT }
 
-	tags = { positive machine pop_output species leader special synthetic }
+	tags = { positive machine pop_output leader special synthetic }
 
 	modifier = {
+		leader_species_weight_mult = 0.15
 		pop_bonus_workforce_mult = 0.1
 		species_leader_exp_gain = 0.3
 	}
@@ -3783,7 +4197,7 @@ trait_biochemical_Gynoid = {
 	}
 
 	slave_cost = {
-		energy = 1200
+		trade = 1200
 	}
 
 	ai_weight = {
@@ -3839,21 +4253,21 @@ trait_son_of_Nurgler = {
 		}
 	}
 
-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
 
-	tags = { positive organic pop_growth leader amenities upkeep species special}
+	tags = { positive organic pop_growth leader amenities special}
 
 	modifier = {
+		leader_species_weight_mult = 0.10
 		leader_lifespan_add = 7
 		logistic_growth_mult = 0.07
 		bonus_pop_growth_mult = 0.07
-		pop_amenities_usage_mult = -0.07
-		planet_pops_food_upkeep_mult = 0.07
+		pop_amenities_usage_mult = 0.07
 		lust_psionic_species = 1
 	}
 
 	slave_cost = {
-		energy = 500
+		trade = 500
 	}
 
 	ai_weight = {
@@ -3900,7 +4314,7 @@ trait_gift_from_aoi = {
 	allowed_archetypes = { MACHINE ROBOT }
 	species_class = { GYNOID GYNOID_ROBOT }
 
-	tags = { positive machine pop_output upkeep species special}
+	tags = { positive machine species gynoid pop_output upkeep special}
 
 	modifier = {
 		pop_bonus_workforce_mult = 0.1
@@ -3912,7 +4326,7 @@ trait_gift_from_aoi = {
 	}
 
 	slave_cost = {
-		energy = 2400
+		trade = 2400
 	}
 
 	ai_weight = {
@@ -3949,9 +4363,9 @@ trait_gift_from_nidehogg = {
 		}
 	}
 
-	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	allowed_archetypes = { BIOLOGICAL LITHOID }
 
-	tags = { positive organic pop_output upkeep species special}
+	tags = { positive organic pop_output pop_growth special}
 
 	modifier = {
 		pop_bonus_workforce_mult = 0.1
@@ -3964,7 +4378,7 @@ trait_gift_from_nidehogg = {
 	}
 
 	slave_cost = {
-		energy = 3200
+		trade = 3200
 	}
 
 	ai_weight = {
@@ -3989,25 +4403,24 @@ trait_Ayapana_interest = {
 		always = no
 	}
 
-	allowed_archetypes = { BIOLOGICAL LITHOID ROBOT MACHINE KANSEN }
+	allowed_archetypes = { BIOLOGICAL LITHOID ROBOT MACHINE}
 
-	tags = { positive pop_output pop_growth empire_size amenities upkeep species special}
+	tags = { positive pop_output pop_growth empire_size amenities special}
 
 	modifier = {
 		pc_nuked_habitability = 1
 		pop_bonus_workforce_mult = 1
 		founder_species_growth_mult = 1
 		species_empire_size_mult = -1
-		pop_amenities_usage_mult = 1
-		planet_pops_lust_crystal_upkeep_mult = 1
+		pop_amenities_usage_mult = -1
 	}
-
+	
 	assembly_score = {
 		base = 10
 	}
 
 	slave_cost = {
-		energy = 500
+		trade = 500
 	}
 
 	ai_weight = {
@@ -4033,17 +4446,18 @@ trait_eternal_love = {
 		always = no
 	}
 
-	allowed_archetypes = { BIOLOGICAL KANSEN }
+	allowed_archetypes = { BIOLOGICAL }
 
-	tags = { positive organic pop_output upkeep species special}
+	tags = { positive organic pop_output upkeep empire_size consumer_goods special }
 
 	modifier = {
 		pop_sex_bio_trophy_bonus_workforce_mult = 1
 		planet_pops_consumer_goods_upkeep_mult = 1
+		species_empire_size_mult = -0.5
 	}
 
 	slave_cost = {
-		energy = 0
+		trade = 0
 	}
 
 	ai_weight = {
@@ -4068,9 +4482,9 @@ trait_slave_for_dragon = {
 	}
 	sorting_priority = 15
 
-	allowed_archetypes = { BIOLOGICAL LITHOID KANSEN }
+	allowed_archetypes = { BIOLOGICAL LITHOID }
 
-	tags = { positive organic empire_size species special}
+	tags = { positive organic empire_size special}
 	opposites = { trait_dragon }
 
 	custom_tooltip_with_modifiers = trait_slave_for_dragon_tooltip
@@ -4078,14 +4492,14 @@ trait_slave_for_dragon = {
 	triggered_pop_group_modifier = {
 		potential = {
 			exists = owner
-			exists = planet
+			exists = colony
 		}
-		species_empire_size_mult = -0.1
-		mult = planet.value:num_ruler_dragon
+		species_empire_size_mult = -0.05
+		mult = colony.value:num_ruler_dragon
 	}
 
 	slave_cost = {
-		energy = 0
+		trade = 0
 	}
 
 	ai_weight = {
@@ -4110,9 +4524,9 @@ trait_best_slave = {
 		always = no
 	}
 
-	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT KANSEN }
+	allowed_archetypes = { BIOLOGICAL LITHOID MACHINE ROBOT }
 
-	tags = { positive special}
+	tags = { positive pop_output upkeep housing habitability empire_size amenities army blocks_leaders drawbacks special}
 
 	forced_happiness = yes
 
@@ -4122,30 +4536,29 @@ trait_best_slave = {
 		potential = {
 			always = yes
 		}
+		bonus_pop_growth_mult = -10
 		planet_pop_assembly_reduction = 1
 	}
 
 	modifier = {
 		pop_bonus_workforce_mult = 9
-		planet_pops_upkeep_mult = 3
+		planet_pops_upkeep_mult = 9
+		planet_mg_pops_lust_crystal_produces_add = 1
 		pop_housing_usage_mult = -1
 		pop_environment_tolerance = 1
 		species_empire_size_mult = 9
-		pop_amenities_usage_add = 12
+		pop_amenities_usage_add = 9
 		army_damage_mult = -9
 		army_health = 9
 		pop_political_power = -10
 	}
 
 	slave_cost = {
-		energy = 0
+		trade = 0
 	}
 
 	assembly_score = {
-		modifier = {
-			factor = 0
-			always = yes
-		}
+		base = 0
 	}
 
 	ai_weight = {

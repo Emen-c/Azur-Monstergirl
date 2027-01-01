@@ -27,7 +27,6 @@
 # 		base = 2
 # 	}
 # }
-
 origin_sexual_energy_history = {
 	is_origin = yes
 	icon = "gfx/interface/icons/origins/origin_sexual_energy_history.dds"
@@ -45,10 +44,13 @@ origin_sexual_energy_history = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 	}
@@ -69,9 +71,11 @@ origin_knight_oath = {
 	starting_colony = pc_nuked
 
 	possible = {
+		is_nomadic = no
 		ethics = {
 			NOR = {
 				value = ethic_fanatic_xenophobe
+				value = ethic_absolute_xenophobe
 				value = ethic_gestalt_consciousness
 			}
 		}
@@ -85,8 +89,13 @@ origin_knight_oath = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
+				value = Azur_Lane_R
+				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 	}
@@ -118,6 +127,7 @@ origin_mysterious_classics = {
 			OR = {
 				value = ethic_spiritualist
 				value = ethic_fanatic_spiritualist
+				value = ethic_absolute_spiritualist
 			}
 		}
 		species_class = {
@@ -131,15 +141,18 @@ origin_mysterious_classics = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
+				value = Azur_Lane_R
+				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 	}
 
 	modifier = {
-		all_technology_research_speed = 0.05
-		planet_researchers_upkeep_mult = 0.05
 		category_psionics_research_speed_mult = 0.35
 		category_psionics_draw_chance_mult = 2
 		add_attunement_the_instrument_of_desire = @civic_attunement1
@@ -151,8 +164,7 @@ origin_mysterious_classics = {
 	description = "origin_mysterious_classics_effects"
 	flags = { custom_start_screen }
 
-	traits = {
-	}
+	traits = {}
 
 	advanced_start = yes
 
@@ -167,6 +179,7 @@ origin_awaked_gynoid = {
 	picture = GFX_origin_awaked_gynoid
 
 	possible = {
+		is_nomadic = no
 		authority = {
 			value = auth_machine_intelligence
 		}
@@ -176,7 +189,7 @@ origin_awaked_gynoid = {
 	}
 
 	modifier = {
-		planet_harlots_produces_mult = 0.2
+		planet_harlots_produces_mult = 0.1
 		country_society_tech_research_speed = 0.15
 	}
 
@@ -201,7 +214,6 @@ origin_awaked_gynoid = {
 	}
 }
 
-
 origin_sexual_slave = {
 	is_origin = yes
 	icon = "gfx/interface/icons/origins/origin_sexual_slave.dds"
@@ -209,6 +221,7 @@ origin_sexual_slave = {
 	max_once_global = yes
 
 	possible = {
+		is_nomadic = no
 		ethics = {
 			NOT = {
 				value = ethic_gestalt_consciousness
@@ -224,10 +237,13 @@ origin_sexual_slave = {
 				value = ANGEL_F
 				value = DRAGON
 				value = ELF_GIRL
+				value = FOX
+				value = ALRAUNE
 				value = GOLEM
 				value = INF_GIRL
 				value = Azur_Lane_R
 				value = Azur_Lane_k
+				value = Azur_Lane_camp_k
 			}
 		}
 		civics = {
@@ -236,6 +252,18 @@ origin_sexual_slave = {
 				value = civic_augmentation_bazaars
 				value = civic_eager_explorers
 				value = civic_privatized_exploration
+				value = civic_tankbound
+				value = civic_tankbound_corporate
+			}
+			NOR = {
+				text = civic_tooltip_not_entropy_drinkers
+				value = civic_entropy_drinkers
+				value = civic_entropy_drinkers_corporate
+			}
+			NOR = {
+				text = civic_tooltip_not_chosen
+				value = civic_chosen
+				value = civic_corporate_chosen
 			}
 		}
 	}

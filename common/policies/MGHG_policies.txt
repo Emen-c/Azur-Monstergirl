@@ -1,5 +1,5 @@
-##########################################################################
-# Empire Policies
+################
+#### Empire Policies
 #
 # #####
 #
@@ -9,10 +9,11 @@
 #
 # #####
 #
-##########################################################################
+################
 
 #性服务从业许可
 sexual_services_license = {
+	category = economy
 	potential = {
 		is_common_monster_girl = yes
 		is_robot_empire = no
@@ -39,7 +40,7 @@ sexual_services_license = {
 			pop_cat_specialist_happiness = 0.2
 			pop_cat_worker_happiness = -0.2
 			pop_cat_civilian_happiness = -0.2
-			pop_cat_slave_happiness = -0.2
+			pop_slave_happiness = -0.2
 			planet_jobs_ruler_produces_mult = 0.15
 			planet_jobs_specialist_produces_mult = 0.05
 			planet_jobs_worker_produces_mult = -0.05
@@ -66,7 +67,7 @@ sexual_services_license = {
 			pop_cat_specialist_happiness = 0.15
 			pop_cat_worker_happiness = -0.15
 			pop_cat_civilian_happiness = -0.15
-			pop_cat_slave_happiness = -0.15
+			pop_slave_happiness = -0.15
 			planet_jobs_ruler_produces_mult = 0.05
 			planet_jobs_specialist_produces_mult = 0.05
 			planet_jobs_worker_produces_mult = -0.05
@@ -151,6 +152,7 @@ sexual_services_license = {
 
 #婚恋制度
 marriage_system = {
+	category = society
 	potential = {
 		is_common_monster_girl = yes
 		is_robot_empire = no
@@ -206,7 +208,7 @@ marriage_system = {
 			pop_cat_specialist_happiness = 0.1
 			pop_cat_worker_happiness = -0.1
 			pop_cat_civilian_happiness = -0.1
-			pop_cat_slave_happiness = -0.1
+			pop_slave_happiness = -0.1
 		}
 	}
 	option = {
@@ -287,8 +289,10 @@ marriage_system = {
 
 #宗教信仰
 sex_religious_belief = {
+	category = society
 	potential = {
 		is_fallen_empire = no
+		is_common_monster_girl = yes
 		OR = {
 			is_spiritualist = yes
 			has_make_spiritualist_perk = yes
@@ -407,10 +411,11 @@ sex_religious_belief = {
 
 #性奴管理制度
 sexual_slavery = {
+	category = society
 	potential = {
 		is_regular_empire = yes
 		is_fallen_empire = no
-		country_use_best_slaves = yes
+		has_sex_slaves_tech = yes
 	}
 
 	option = {
@@ -456,6 +461,7 @@ sexual_slavery = {
 
 #淫姬领袖
 allow_lewd_princess_leader = {
+	category = society
 	potential = {
 		is_common_monster_girl = yes
 		has_lewd_princess_tech = yes
@@ -475,7 +481,7 @@ allow_lewd_princess_leader = {
 			allow_lewd_princess_leader_limit
 		}
 		modifier = {
-			lewd_princess_leader_spawn_add = 20
+			lewd_princess_leader_spawn_add = 10
 			leaders_cost_mult = 1
 			planet_stability_add = -5
 			country_leader_cap_add = -1
@@ -487,7 +493,7 @@ allow_lewd_princess_leader = {
 			allow_lewd_princess_leader
 		}
 		modifier = {
-			lewd_princess_leader_spawn_add = 40
+			lewd_princess_leader_spawn_add = 20
 			leaders_cost_mult = 2
 			planet_stability_add = -10
 			country_leader_cap_add = -1
@@ -500,7 +506,7 @@ allow_lewd_princess_leader = {
 			allow_lewd_princess_leader_more
 		}
 		modifier = {
-			lewd_princess_leader_spawn_add = 60
+			lewd_princess_leader_spawn_add = 30
 			leaders_cost_mult = 3
 			planet_stability_add = -15
 			country_leader_cap_add = -2
@@ -527,6 +533,7 @@ allow_lewd_princess_leader = {
 
 #淫姬普及基因选择
 lewd_princess_gene_selection = {
+	category = society
 	potential = {
 		is_machine_empire = no
 		has_technology = tech_lewd_princess_gene_extension
@@ -744,6 +751,7 @@ lewd_princess_gene_selection = {
 
 #选择合成进化模板
 select_robot_portrait = {
+	category = society
 	potential = {
 		is_monster_girl = yes
 		OR = {
@@ -822,6 +830,16 @@ select_robot_portrait = {
 						SPECIES = ELF_GIRL
 					}
 				}
+				FOX = {
+					set_synthetic_evolution_species_flag = {
+						SPECIES = FOX
+					}
+				}
+				ALRAUNE = {
+					set_synthetic_evolution_species_flag = {
+						SPECIES = ALRAUNE
+					}
+				}
 				GOLEM = {
 					set_synthetic_evolution_species_flag = {
 						SPECIES = GOLEM
@@ -832,15 +850,8 @@ select_robot_portrait = {
 						SPECIES = INF_GIRL
 					}
 				}
-				Azur_Lane_k = {
-					set_synthetic_evolution_species_flag = {
-						SPECIES = Azur_Lane_k
-					}
-				}
-				Azur_Lane_R = {
-					set_synthetic_evolution_species_flag = {
-						SPECIES = Azur_Lane_R
-					}
+				SAINT_F = {
+					set_country_flag = SAINT_F
 				}
 			}
 		}
@@ -849,6 +860,7 @@ select_robot_portrait = {
 
 #魔物娘基因编辑
 monster_girl_gene_express_manage = {
+	category = society
 	potential = {
 		has_ascension_perk = ap_lust_incarnation
 		is_egalitarian = no
@@ -871,6 +883,7 @@ monster_girl_gene_express_manage = {
 }
 
 monster_girl_gene_express_wish = {
+	category = society
 	potential = {
 		has_ascension_perk = ap_lust_incarnation
 	}
@@ -1029,6 +1042,40 @@ monster_girl_gene_express_wish = {
 		}
 	}
 	option = {
+		name = "gene_express_to_fox"
+		potential = {
+			owner_main_species = {
+				NOT = {
+					is_species_class = FOX
+				}
+			}
+			any_owned_pop_group = {
+				is_species_class = FOX
+				is_sapient = yes
+			}
+		}
+		policy_flags = {
+			gene_express_to_fox
+		}
+	}
+	option = {
+		name = "gene_express_to_alraune"
+		potential = {
+			owner_main_species = {
+				NOT = {
+					is_species_class = ALRAUNE
+				}
+			}
+			any_owned_pop_group = {
+				is_species_class = ALRAUNE
+				is_sapient = yes
+			}
+		}
+		policy_flags = {
+			gene_express_to_alraune
+		}
+	}
+	option = {
 		name = "gene_express_to_golem"
 		potential = {
 			any_owned_pop_group = {
@@ -1053,8 +1100,30 @@ monster_girl_gene_express_wish = {
 		}
 	}
 	option = {
+		name = "gene_express_to_Azur_Lane_R_girl"
+		potential = {
+			owner_main_species = {
+				NOT = {
+					is_species_class = Azur_Lane_R
+				}
+			}
+			any_owned_pop_group = {
+				is_species_class = Azur_Lane_R
+				is_sapient = yes
+			}
+		}
+		policy_flags = {
+			gene_express_to_Azur_Lane_R_girl
+		}
+	}
+	option = {
 		name = "gene_express_to_Azur_Lane_k_girl"
 		potential = {
+			owner_main_species = {
+				NOT = {
+					is_species_class = Azur_Lane_k
+				}
+			}
 			any_owned_pop_group = {
 				is_species_class = Azur_Lane_k
 				is_sapient = yes
@@ -1065,21 +1134,27 @@ monster_girl_gene_express_wish = {
 		}
 	}
 	option = {
-		name = "gene_express_to_Azur_Lane_R_girl"
+		name = "gene_express_to_Azur_Lane_camp_k_girl"
 		potential = {
+			owner_main_species = {
+				NOT = {
+					is_species_class = Azur_Lane_camp_k
+				}
+			}
 			any_owned_pop_group = {
-				is_species_class = Azur_Lane_R
+				is_species_class = Azur_Lane_camp_k
 				is_sapient = yes
 			}
 		}
 		policy_flags = {
-			gene_express_to_Azur_Lane_R_girl
+			gene_express_to_Azur_Lane_camp_k_girl
 		}
 	}
 }
 
 #奴役系淫纹
 lust_mark_enslave = {
+	category = society
 	potential = {
 		has_valid_civic = civic_lust_marks_maker
 	}
@@ -1089,11 +1164,11 @@ lust_mark_enslave = {
 			lust_mark_enslave_1
 		}
 		modifier = {
-			planet_jobs_worker_produces_mult = 0.1
-			pop_slave_bonus_workforce_mult = 0.1
-			pop_cat_worker_happiness = -0.2
-			pop_cat_slave_happiness = -0.2
-			pop_cat_civilian_happiness = -0.2
+			planet_jobs_worker_produces_mult = 0.05
+			pop_slave_bonus_workforce_mult = 0.05
+			pop_cat_worker_happiness = -0.1
+			pop_slave_happiness = -0.1
+			pop_cat_civilian_happiness = -0.1
 		}
 	}
 	option = {
@@ -1105,7 +1180,7 @@ lust_mark_enslave = {
 			has_technology = tech_sexual_mania
 		}
 		modifier = {
-			planet_crime_mult = -0.6
+			planet_crime_mult = -0.3
 		}
 	}
 	option = {
@@ -1117,10 +1192,10 @@ lust_mark_enslave = {
 			has_technology = tech_compulsory_sex_education
 		}
 		modifier = {
-			pop_cat_worker_happiness = 0.3
-			pop_cat_slave_happiness = 0.3
-			pop_cat_civilian_happiness = 0.3
-			planet_stability_add = 15
+			pop_cat_worker_happiness = 0.15
+			pop_slave_happiness = 0.15
+			pop_cat_civilian_happiness = 0.15
+			planet_stability_add = 5
 		}
 	}
 	option = {
@@ -1132,15 +1207,16 @@ lust_mark_enslave = {
 			has_technology = tech_lust_powerer_gene_analysis
 		}
 		modifier = {
-			species_empire_size_mult = -0.3
-			planet_jobs_worker_produces_mult = 0.10
-			pop_slave_bonus_workforce_mult = 0.10
+			species_empire_size_mult = -0.1
+			planet_jobs_worker_produces_mult = 0.05
+			pop_slave_bonus_workforce_mult = 0.05
 		}
 	}
 }
 
 #淫乱系淫纹
 lust_mark_lascivious = {
+	category = society
 	potential = {
 		has_valid_civic = civic_lust_marks_maker
 	}
@@ -1150,7 +1226,7 @@ lust_mark_lascivious = {
 			lust_mark_lascivious_1
 		}
 		modifier = {
-			pop_amenities_usage_mult = -0.2
+			pop_amenities_usage_mult = -0.1
 		}
 	}
 	option = {
@@ -1162,7 +1238,7 @@ lust_mark_lascivious = {
 			has_technology = tech_sexual_mania
 		}
 		modifier = {
-			planet_harlots_produces_mult = 0.2
+			planet_harlots_produces_mult = 0.1
 		}
 	}
 	option = {
@@ -1174,9 +1250,9 @@ lust_mark_lascivious = {
 			has_technology = tech_compulsory_sex_education
 		}
 		modifier = {
-			species_leader_exp_gain = 0.6
-			leaders_upkeep_mult = -0.2
-			negative_leader_traits_species = 2
+			species_leader_exp_gain = 0.3
+			leaders_upkeep_mult = -0.1
+			negative_leader_traits_species = 1
 		}
 	}
 	option = {
@@ -1188,14 +1264,15 @@ lust_mark_lascivious = {
 			has_technology = tech_lust_powerer_gene_analysis
 		}
 		modifier = {
-			planet_erotic_jobs_produces_mult = 0.2
-			planet_pops_upkeep_mult = 0.1
+			planet_erotic_jobs_produces_mult = 0.1
+			planet_pops_upkeep_mult = 0.05
 		}
 	}
 }
 
 #精神系淫纹
 lust_mark_brainwashing = {
+	category = society
 	potential = {
 		has_valid_civic = civic_lust_marks_maker
 	}
@@ -1205,9 +1282,9 @@ lust_mark_brainwashing = {
 			lust_mark_brainwashing_1
 		}
 		modifier = {
-			planet_jobs_physics_research_produces_mult = 0.1
-			planet_jobs_society_research_produces_mult = 0.1
-			planet_jobs_engineering_research_produces_mult = 0.1
+			planet_jobs_physics_research_produces_mult = 0.05
+			planet_jobs_society_research_produces_mult = 0.05
+			planet_jobs_engineering_research_produces_mult = 0.05
 		}
 	}
 	option = {
@@ -1219,10 +1296,10 @@ lust_mark_brainwashing = {
 			has_technology = tech_sexual_mania
 		}
 		modifier = {
-			planet_jobs_specialist_produces_mult = 0.1
-			pop_cat_worker_happiness = -0.1
-			pop_cat_slave_happiness = -0.1
-			pop_cat_civilian_happiness = -0.1
+			planet_jobs_specialist_produces_mult = 0.05
+			pop_cat_worker_happiness = -0.05
+			pop_slave_happiness = -0.05
+			pop_cat_civilian_happiness = -0.05
 		}
 	}
 	option = {
@@ -1234,8 +1311,8 @@ lust_mark_brainwashing = {
 			has_technology = tech_compulsory_sex_education
 		}
 		modifier = {
-			planet_harlots_produces_mult = 0.2
-			pop_job_amenities_mult = 0.2
+			planet_harlots_produces_mult = 0.1
+			pop_job_amenities_mult = 0.1
 		}
 	}
 	option = {
@@ -1247,14 +1324,15 @@ lust_mark_brainwashing = {
 			has_technology = tech_lust_powerer_gene_analysis
 		}
 		modifier = {
-			all_technology_research_speed = 0.2
-			planet_researchers_upkeep_mult = 0.2
+			all_technology_research_speed = 0.1
+			planet_researchers_upkeep_mult = 0.1
 		}
 	}
 }
 
 #肉体系淫纹
 lust_mark_flesh_change = {
+	category = society
 	potential = {
 		has_valid_civic = civic_lust_marks_maker
 	}
@@ -1264,8 +1342,8 @@ lust_mark_flesh_change = {
 			lust_mark_flesh_change_1
 		}
 		modifier = {
-			planet_erotic_farmers_food_produces_mult = 0.3
-			planet_pops_food_upkeep_mult = 0.2
+			planet_erotic_farmers_food_produces_mult = 0.15
+			planet_pops_food_upkeep_mult = 0.1
 		}
 	}
 	option = {
@@ -1277,8 +1355,8 @@ lust_mark_flesh_change = {
 			has_technology = tech_sexual_mania
 		}
 		modifier = {
-			founder_species_growth_mult = 0.3
-			pop_amenities_usage_mult = 0.2
+			founder_species_growth_mult = 0.15
+			pop_amenities_usage_mult = 0.1
 		}
 	}
 	option = {
@@ -1290,7 +1368,7 @@ lust_mark_flesh_change = {
 			has_technology = tech_compulsory_sex_education
 		}
 		modifier = {
-			planet_erotic_jobs_produces_mult = 0.1
+			planet_erotic_jobs_produces_mult = 0.05
 		}
 	}
 	option = {
@@ -1302,14 +1380,15 @@ lust_mark_flesh_change = {
 			has_technology = tech_lust_powerer_gene_analysis
 		}
 		modifier = {
-			logistic_growth_mult = 0.4
-			planet_erotic_jobs_produces_mult = 0.1
-			pop_amenities_usage_mult = 0.4
+			logistic_growth_mult = 0.2
+			planet_erotic_jobs_produces_mult = 0.05
+			pop_amenities_usage_mult = 0.2
 		}
 	}
 }
 
 this_is_not_love = {
+	category = society
 	potential = {
 		has_modifier = we_will_love
 		any_owned_pop_group = {
